@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Cite the archived version of this collection and specify the module used."
+title: "Rank-LRC exploratory notes and storage-coding prototypes"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Xiaofeng
+    # orcid: "https://orcid.org/XXXX-XXXX-XXXX-XXXX"
+version: "v0.1.0-exploratory"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - rank locality
+  - finite geometry
+  - erasure coding
+  - AVX2

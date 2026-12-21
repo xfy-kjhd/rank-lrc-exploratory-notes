@@ -1,0 +1,374 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{RGB}{22,48,74}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Binary $i$-clubs and local checks}
+\fancyhead[R]{\small Research draft}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\M}{\mathsf M}
+\newcommand{\fg}{\mathcal G}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\plus}[1]{[#1]_+}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\begin{center}\Large\bfseries Binary $i$-clubs and local checks\end{center}
+\section{Local maps and the club criterion}
+Let $D=\F_{q^R}\subset K=\F_{q^{Rm}}$, $R\ge3$, and let $\sigma$ be inverse $q$-Frobenius on $D$. In every group store on a fixed $F=\F_q$ basis of $D$ the values of the map
+\[
+ z\longmapsto s z^\sigma+t z,\qquad s,t\in K.
+\]
+
+The ordinary floor is rank at least $R$ for nonzero right-only words.
+The priority floor is rank at least $2R-1$ for words with nonzero left part.
+The next criterion is recalled from the source draft, Section 5.2.
+Here $l\ge2$ and $g\ge1$ are arbitrary. Keep the same two-coefficient local spaces. Write the two global equations as $p(s,t)=0$ and $\lambda(s,t)=\mu(u,v)$ with arbitrary $K$-linear rows, $p,\mu\ne0$. Define $F$-linear maps
+\[
+ A(x)=p(x,-x^q),\qquad B(x)=\lambda(x,-x^q),\qquad
+ C(y)=\mu(y,-y^q),\qquad x\in D^l,\quad y\in D^g.
+\]
+An $i$-club here means a defining $F$-space in $K^2$ meeting one $K$-line in dimension $i$ over $F$ and every other $K$-line in dimension at most one. Its rank is its $F$-dimension. This is the geometry of a free product of two rank-one uniform $q$-matroids \cite[Thm.~87]{free}. The issue for local repair is which defining spaces arise from the actual local maps.
+
+\begin{lem}[Two copies of a trace kernel]\label{lem:twocopy}
+A tuple of local maps $s_i z^\sigma+t_i z$ has total rank at most $2R-2$ if and only if its coefficient pair is
+\[
+ \alpha(x,-x^q)+\beta(y,-y^q)
+ \qquad (x,y\text{ over }D,\quad \alpha,\beta\in K).
+\]
+For rank at most $R-1$ one copy suffices.
+\end{lem}
+\begin{proof}
+Each unscaled copy takes values in $\ker\mathrm{Tr}_{D/F}$, giving sufficiency. The $D$-span of each image equals the span of its coefficients by interpolation. If a group spans a plane it has rank $R$, since a nonzero root would make its coefficients dependent. A group outside that plane contributes at least $R-1$ further dimensions by projection. If all groups lie on lines, three $D$-independent image lines already cost $3(R-1)$. Thus the joint $D$-span has dimension at most two.
+
+In dimension one, after scaling into $D$, the two copies with multipliers $1,\eta$ for $\eta\in D\setminus F$ parametrize all pairs over $D$ by invertibility of the two equations after raising the first to the $q$th power. At rank at most $R-1$, take a nonzero trace annihilator and scale the whole tuple into the trace kernel, forcing $t_i=-s_i^q$. In dimension two, the rational annihilator under the trace of the coordinate dot product contains two $D$-independent rows. Otherwise a nonzero scalar projection would have rank at most $R-2$, impossible. Use these rows as the new coordinate functions. Each coordinate takes values in the trace kernel. The dual coordinate basis gives $\alpha,\beta$.
+\end{proof}
+
+\begin{thm}[Local realization of a club]\label{thm:club}
+The distance floors $R$ and $2R-1$ hold if and only if $A,C$ are injective and
+\[
+ \mathcal S=\{(A(x),B(x)-C(y)):x\in D^l,\ y\in D^g\}
+\]
+defines a $gR$-club of rank $(l+g)R$ with vertical heavy point. In particular $m\ge l+g$ with no syndrome restrictions. At equality put $P_f=\im A$, $U_f=\im C$, $Q_f=U_f^\perp$ under the absolute trace to $F$. Then
+\[
+ \dim_F(P_f\cap zP_f)=\dim_F(Q_f\cap zQ_f)\quad(z\in K^\times).
+\]
+Writing $k_p,k_\mu$ for the dimensions over $D$ of the spans of the coefficients in the respective rows, one has
+\[
+ k_p-l=k_\mu-g.
+\]
+\end{thm}
+\begin{proof}
+One copy in Lemma~\ref{lem:twocopy} gives exactly the injectivity condition on $C$ for the ordinary floor. If $A$ has a nontrivial kernel, take a corresponding left copy and match its shared value by a scaled right copy, contradicting priority. With both injections, the parameter pair maps injectively to $\mathcal S$. Two $F$-independent vectors on a nonvertical line produce a forbidden word by taking their $K$-dependence and using two copies. The left coefficients cannot cancel. Indeed cancellation in both slots for nonzero $x,x'$ forces $x'=d x$ with $d=d^q\in F$, which forces the vectors themselves proportional over $F$. Conversely, a forbidden word gives a dependence by the lemma. Both nonzero terms must have nonzero left parameters since the first coordinate sums to zero and $A$ is injective. A dependence already over $F$ would cancel the left parameters in both slots. This proves equivalence.
+
+For $z\notin F$ the intersection $\mathcal S\cap z\mathcal S$ is vertical. Comparing dimensions gives
+\[
+ \dim_F(P_f\cap zP_f)\le \mathrm{codim}_F(U_f+zU_f)
+ =\dim_F(Q_f\cap z^{-1}Q_f).
+\]
+Indeed the difference of any two lifts of a common first coordinate (one in each space), modulo $U_f+zU_f$, defines an injective linear map. For $z\in F^\times$ the same inequality is not needed. Summing $q^{\dim(\cdot)}-1$ over $z\notin F$ counts ordered $F$-independent pairs on each side. The count $(q^d-1)(q^d-q)$ is strictly increasing for $d\ge1$, and $\dim_F P_f=lR>1$. This gives $lR\le(m-g)R$. Equality forces termwise equality, including $z\in F^\times$ by dimension.
+
+Finally for $z\in D\setminus F$, $P_f+zP_f$ equals the entire coefficient span of $p$ by the same two-copy inversion over $D$ as in the lemma. The analogous statement holds for $U_f+zU_f$. Thus $(2l-k_p)R=(m-k_\mu)R$, proving the formula.
+\end{proof}
+\subsection{A binary obstruction without any restriction on the left}\label{sec:binary}
+
+We now solve the case of one ordinary group and two priority groups over the binary base field, for every group length. The underlying obstruction applies more generally to binary clubs. The interpretation of these sets via translation KM-arcs is classical \cite{kmarl,nap}. We use a condition on the subspace at the heavy point.
+
+Let $K=\F_{2^n}$, $n=d+i$, $i\ge2$, $d\ge3$. All perpendiculars in this subsection use the absolute trace. A binary $i$-club of rank $n$ with heavy point vertical has defining space
+\[
+ \mathcal S=\{(x,h(x)+u):x\in P,\ u\in U\},\qquad
+ \dim_{\F_2}P=d,\quad \dim_{\F_2}U=i,
+\]
+where $h:P\to K$ is binary linear. Write $Q=U^\perp$ and $V=P^\perp$.
+
+\begin{lem}[Product parity and its first correction]\label{lem:parityprod}
+After a shear $h(x)\gets h(x)+a x$, the missing finite slopes form a binary subspace $W$ of dimension $i$. Put $T=W^\perp$. For $z\ne0$ define $N_z=\#\{(x,y)\in P^\times\times Q^\times:xy=z\}$, with the superscript denoting deletion of zero. Then
+\[
+ N_z\equiv{\bf1}_{T}(z)\pmod 2,\qquad
+ \sum_{xy=z}\mathrm{Tr}_{K/\F_2}(y h(x))
+       \equiv \lceil N_z/2\rceil\pmod 2 ,
+\]
+where the sum uses the same pairs.
+\end{lem}
+\begin{proof}
+For distinct nonzero $x\in P$, the cosets $(h(x)+U)/x$ are disjoint by weight one. Their complement $W$ has size $2^i$. Translate it to contain zero by a shear. For $z\ne0$ the sum of the additive character $\chi_z(t)=(-1)^{\mathrm{Tr}_{K/\F_2}(zt)}$ on $W$ equals
+\[
+ -2^i\sum_{xy=z}(-1)^{\mathrm{Tr}_{K/\F_2}(yh(x))}
+\]
+by summing on each coset. It is a multiple of $2^i$ of absolute value at most $2^i$, and cannot be negative since $0\in W$. Thus each character sum is zero or $|W|$, including the trivial character. Orthogonality, summing over $z$, gives $2^d$ characters trivial on $W$. The binary span of $W$ therefore has size $2^i$, proving linearity. The signed sum on the right after removing the factor $-2^i$ is $-{\bf1}_{T}(z)$. Counting its negative signs proves both congruences.
+\end{proof}
+
+For an $i$-space $H$ take a binary basis $h_1,\ldots,h_i$ and columns
+$H_j=(h_1^{2^j},\ldots,h_i^{2^j})^{\mathsf T}$ with indices modulo $n$. Normalize by the invertible last $i$ columns to obtain
+$[\,C_H\mid I_i\,]$, and write $c_j(H)$ for column $j$ of $C_H$, numbered from zero. Call $c_{d-1}(H)$ full if all its entries are nonzero. Equivalently the subspace polynomial of $H$ has no zero coefficient among $X^{2^s}$ for $0\le s\le i$. Indeed the relation expressing $H_{d-1}$ in the next $i$ columns gives the polynomial after an inverse Frobenius shift and normalization. Its last coefficient cannot vanish by independence of $i$ consecutive columns.
+
+\begin{thm}[Binary heavy-point restriction]\label{thm:dense}
+If $c_{d-1}(U)$ is full, then $V$ is a scalar multiple of $U$ and
+\[
+ U\subseteq b\,\F_{2^{\gcd(n,d-2)}}\qquad\text{for some }b\in K^\times .
+\]
+In particular $\gcd(n,d-2)\ge i$. For $i\ge3$ this forces $i+2\mid n$.
+\end{thm}
+
+\begin{proof}
+We first identify the two spaces up to scale, then use the second congruence to restrict their field of definition.
+\paragraph{Step 1. Recovering the second subspace.}
+For any binary $d$-space $L$ and any $d$ indices $I\subseteq\{0,\ldots,n-1\}$, set $k=\sum_{j\in I}2^j$. The sum $\sum_{x\in L}x^k$ equals the corresponding Moore minor of a binary basis of $L$. In the expansion using binary coordinates only terms involving every coordinate survive, giving exactly the determinant in characteristic two. The first congruence of Lemma~\ref{lem:parityprod} therefore makes each minor for $T$ the product of those for $P$ and $Q$. Complementary minors give the same rule for $W,V,U$ after normalization. Indeed the Moore row spaces for perpendicular spaces are orthogonal over $K$ by the trace formula. With the last $i$ columns normalized to identity, the complementary matrix is $[I_d\mid C_H^{\mathsf T}]$, so taking ratios to the base minors removes all constants.
+
+Write $u_{rj},v_{rj}$ for entries of $C_U,C_V$, with rows numbered $0$ through $i-1$. One-column replacements give $C_W=C_U\circ C_V$ entrywise. Two-column replacements imply
+\[
+ u_{rj}u_{sk}v_{sj}v_{rk}=u_{sj}u_{rk}v_{rj}v_{sk}
+ \quad(r\ne s,\ j\ne k).
+\]
+Set $a=d-1$, $s=i-1$. Both $u_{sa},v_{sa}$ are nonzero. For either space, applying the inverse binary Frobenius to the expression for column $a$ gives
+\[
+ c_{a-1}=\sqrt{(c_a)_0}\,c_a+
+ (\sqrt{(c_a)_1},\ldots,\sqrt{(c_a)_{i-1}},0)^{\mathsf T}.
+\]
+In particular $u_{s,a-1}\ne0$. If $v_{ra}=0$, the minor identity with $j=a,k=a-1$ forces $v_{r,a-1}=0$, hence $v_{r+1,a}=0$. Iteration contradicts $v_{sa}\ne0$. Thus both columns at $a$ are full.
+
+Taking $k=a$ in the identity now gives
+$c_j(V)=\rho_j D_0 c_j(U)$ for each $j$, where $D_0$ is diagonal with entries $v_{ra}/u_{ra}$ and $\rho_j\ne0$. This follows by comparing all row pairs, also when some entries vanish. The last $i$ unit columns obey the same projective relation. Undoing normalization, one projectivity sends $[U_j]$ to $[V_j]$ for every $j$. Squaring its matrix gives another such projectivity by cyclic shift. They coincide since the last $i$ columns and column $a$ form a projective frame. Rescaling one nonzero matrix entry to one gives a binary matrix. Evaluating at column zero proves $V$ is a scalar multiple of $U$.
+
+\paragraph{Step 2. A second-order identity.}
+Rescale the first coordinate so that $P=Q$ and use Lemma~\ref{lem:parityprod} in these coordinates. Write $x_\xi$ for the element of $P$ with binary coordinate column $\xi\in\F_2^d$ in a fixed basis. The pairing $\mathrm{Tr}_{K/\F_2}(y h(x))$ has a binary matrix $B$ in these coordinates. For a function $f:\F_2^d\to K$ put
+\[
+ w(f)=\sum_\xi \xi f(\xi),\qquad
+ E(f)=\sum_{\{\xi,\eta\},\ \xi\ne\eta} f(\xi)f(\eta)
+\]
+with unordered pairs counted once. For $f(\xi)=x_\xi^k$, $k>0$, the second congruence, multiplied by $z^k$ and summed over $z\ne0$, gives
+\[
+ w(f)^{\mathsf T}B w(f)=E(f)+\Big(\sum_\xi f(\xi)\Big)^2.
+\]
+Indeed $\lceil N_z/2\rceil$ counts the unordered pairs with repetition, since squaring is injective.
+
+We will use the polarization identity
+$E(f+g)+E(f)+E(g)=(\sum f)(\sum g)+\sum fg$, which follows by expanding the unordered pairs.
+
+\paragraph{Step 3. A contradiction unless the subfield condition holds.}
+Let $L_j(\xi)=x_\xi^{2^j}$ and $G=L_0\cdots L_{d-3}$. For variable linear form $L$ over $K$ the quadratic form
+\[
+ \Phi(L)=E(GL)+w(GL)^{\mathsf T}B w(GL)
+\]
+vanishes at every $L_j$ by Step 2 since $GL_j$ has degree at most $d-1$ and sums to zero. The forms $L_0,\ldots,L_{d-1}$ are a basis. For $j\le d-3$ the product $GL_j$ reduces on binary inputs to at most $d-2$ factors using $L_j^2=L_{j+1}$, so $w(GL_j)=0$. In the polar form, the contribution of $E$ on $L_j,L_k$ is
+$\sum_\xi G^2 L_j L_k$, the determinant of the forms $L_1,\ldots,L_{d-2},L_j,L_k$. In the chosen basis it is nonzero only for the pair $\{0,d-1\}$, where it is a nonzero Moore determinant $\Delta$. The matrix term can contribute only on $\{d-2,d-1\}$. Thus
+\[
+ \Phi\Big(\sum_{j=0}^{d-1}t_j L_j\Big)
+   =t_{d-1}(\Delta t_0+\alpha t_{d-2})
+ \quad\text{for some }\alpha\in K .
+\]
+The coordinates of $L_d,\ldots,L_{n-1}$ in this basis are the columns of $C_U^{\mathsf T}$ by perpendicularity. Their last coordinates are all nonzero. Vanishing of $\Phi$ therefore forces $c_0(U)$ and $c_{d-2}(U)$ proportional. Consequently the ratio of any two nonzero elements of $U$ is fixed by $2^{d-2}$-power Frobenius. This gives the asserted subfield. Finally $\gcd(n,d-2)=\gcd(n,i+2)$, whose proper divisors are smaller than $i$ for $i\ge3$.
+\end{proof}
+
+\begin{cor}[One ordinary group over the binary base]\label{cor:binary}
+For $q=2$, $l=2$, $g=1$ and every $R\ge3$, the minimum absolute extension degree is $4R$ even with arbitrary global rows. The same degree attains the entire priority hierarchy. More generally, for any $l\ge2$, $g=1$, attaining $m=l+1$ requires the two right coefficients to be dependent over $D$.
+\end{cor}
+\begin{proof}
+At the length threshold Theorem~\ref{thm:club} gives $i=R,d=lR$. If the right coefficients are independent, after scaling we have $U=\{x+\delta x^2:x\in D\}$ with $\delta\notin D$. Put $b=\delta^{2^R-1}\ne1$. Telescoping gives
+\[
+ \sum_{j=0}^{R-1}(\delta u)^{2^j}=\delta(1+b)x
+ \qquad(u=x+\delta x^2).
+\]
+Substitution in $\delta u=\delta x+(\delta x)^2$ yields the vanishing polynomial
+\[
+ (1+b)^2\delta u+(1+b)S+S^2,\qquad
+ S=\sum_{j=0}^{R-1}(\delta u)^{2^j}.
+\]
+In powers of $\delta u$ its linear coefficient is $b(1+b)$, its intermediate coefficients are $b$ and its top coefficient is one. Thus the column in Theorem~\ref{thm:dense} is full. The required proportionality $U_0\parallel U_{d-2}$ is impossible. In a binary basis of $D$, let $e_j$ be the corresponding Moore columns with indices modulo $R$. We have $U_0=e_0+\delta e_1$ and $U_{d-2}=e_{R-2}+\delta^{2^{d-2}}e_{R-1}$. Their supports differ since $R\ge3$. This proves the general assertion. For $l=2$ the remaining case $k_\mu=1$ is excluded at $m=3$ by Corollary~5.10 (source draft). The construction of Theorem~5.1 (source draft) works at $m=4$.
+\end{proof}
+\subsection{Repeated columns and the binary weight-two case}
+
+The divisibility exception in Theorem~\ref{thm:dense} can itself be excluded. We use arbitrary subsets of Frobenius exponents in Step 3. We retain the notation there, with $P=Q$. This equality is required for the following argument.
+
+\begin{lem}[A repeated column]\label{lem:repeat}
+Suppose $P=Q$, and $I$ indexes a basis of $i$ of the Moore columns $U_j$ of $U$. Suppose $a,b$ are distinct indices outside $I$, and in that basis
+\[
+ U_a=\kappa U_r,\quad r\in I,\quad \kappa\ne0,\qquad
+ U_b=\sum_{t\in I}\nu_t U_t,\quad \nu_r\ne0.
+\]
+Then $U_{r+1}$ must be proportional to $U_r$ (indices modulo $n$), which is impossible for $i\ge2$.
+\end{lem}
+\begin{proof}
+Let $A=I\cup\{a,b\}$, let $J$ be its complement and set $G=\prod_{j\in J}L_j$. As in Step 3 the quadratic form $\Phi$ vanishes at every $L_j$. For any row $\ell$ of length $i$ over $K$, set $\lambda_j=\ell U_j$. By trace orthogonality $\sum_j\lambda_jL_j=0$. Expanding $\Phi$ at this relation yields
+\[
+ 0=\sum_{j<k}\lambda_j\lambda_k
+ \left(\det(L_{J+1},L_j,L_k)+
+ w(GL_j)^{\mathsf T}(B+B^{\mathsf T})w(GL_k)\right).
+\]
+Here $J+1$ is cyclic, and a repeated column makes a determinant zero. The polar determinant formula follows from $G^2=\prod_{j\in J+1}L_j$ on binary inputs. Also $w(GL_j)=0$ on $J$ by the repeated factor. Applying $w(G\,\cdot\,)$ to the relations given by the coordinate rows in the basis $I$ shows $w(GL_t)=\nu_t w(GL_b)$ for $t\in I\setminus\{r\}$.
+
+Choose $\ell$ with $\ell U_r=0$ but $\ell U_{r+1}\ne0$, possible if the conclusion fails. Then $\lambda_a=\lambda_r=0$. All remaining vectors in the matrix term are proportional, so that term vanishes by alternation. We calculate the determinant term explicitly. Complementary minors of the Moore matrices of $P$ and $U$ identify $\det(L_{J+1},L_j,L_k)$ with a fixed nonzero scalar times $\det U_{(A+1)\setminus\{j,k\}}$ for $j,k\in A+1$. All other pairs give zero. In the shifted basis $I+1$ the two extra columns have coordinates $\kappa^2 e_r$ and $(\nu_t^2)_{t\in I}$, with $e_r$ labeling the shifted basis vector. Write $h_t=\lambda_{t+1}$. After division by the common nonzero factor including the shifted basis determinant, the relevant groups are deletion of both extras, deletion of the first extra and one basis column, deletion of the second extra and one basis column, and deletion of two basis columns. More directly, in these four groups the sums are respectively
+\[
+ \kappa^2 h_r S,\quad \kappa^2 h_r S,\quad
+ \kappa^2 h_r S,\quad
+ \kappa^2 h_r(S+\nu_r^2 h_r),\qquad S=\sum_t\nu_t^2 h_t .
+\]
+Their sum is $\kappa^2\nu_r^2 h_r^2\ne0$, a contradiction. Consecutive Moore columns are independent for $i\ge2$.
+\end{proof}
+
+\begin{thm}[A zero coefficient is necessary]\label{thm:zero}
+For every binary $i$-club of rank $n$ with $2\le i\le n-3$, at least one intermediate coefficient of the subspace polynomial of $U$ is zero. The same holds for $V$. In particular there is no binary $2$-club of rank $n$ in $\mathrm{PG}(1,2^n)$ for any $n\ge5$.
+\end{thm}
+\begin{proof}
+If all coefficients of $U$ are nonzero, Theorem~\ref{thm:dense} permits normalization to $P=Q$ and gives $U_e$ proportional to $U_0$ where $e=\gcd(n,d-2)<n$. We have $e\ge i$. Equality would give a scaled subfield, whose subspace polynomial has just two terms. Thus $e>i$. In Lemma~\ref{lem:repeat} use $I=\{0,\ldots,i-1\}$, $a=e$, $r=0$ and $b=i$. The first coordinate of $U_i$ is nonzero by independence of consecutive Moore columns. This proves the contradiction. The same argument applies to $V$ by dualizing $\mathcal S$ under the trace of the alternating determinant on $K^2$. Every $K$-line is its own perpendicular, so its intersection dimension is unchanged by duality since $\dim_{\F_2}\mathcal S=n$. The vertical subspace of the dual is $V$.
+
+If $i=2$, the necessary zero makes $U$ a scaled copy of $\F_4$ by the two-term polynomial. Thus $n$ is even and at least six. The same is true of $V$, so we may again normalize to $P=Q$. Now take $I=\{0,1\}$ and $a=2,b=4,r=0$ in Lemma~\ref{lem:repeat}. Both extra columns are proportional to $U_0$, a contradiction.
+\end{proof}
+
+By the equivalences of \cite[Thm.~87]{free} and \cite[Thm.~2.2]{kmarl}, respectively, this excludes an ambient-degree-$n$ binary representation of the rank-one uniform free product with factor lengths $2,n-2$, and translation KM-arcs of type four over $\F_{2^n}$ for $n\ge5$. The translation assumption is essential. Neither the argument nor the conclusion concerns all KM-arcs. In the local coding problem, when $m=l+g$ and $q=2$, the subspace polynomials of both $U_f$ and $P_f^\perp$ must pass the zero-coefficient test. This is a necessary test, not a construction.
+
+\paragraph{Independent finite certificates.}
+The program \file{incidence.py} checks the mixed right rows in Corollary~\ref{cor:binary} for $R=3,4$ without using Theorems~\ref{thm:dense} or~\ref{thm:zero}. It reduces $\delta$ modulo $D^\times$ and binary Frobenius, by scaling the input and output and applying field automorphisms. The 504 and 4080 parameters reduce to 8 and 26 classes. The ratio identity of Theorem~\ref{thm:club} gives identical ratio counts for $V,U$ by taking perpendiculars. After scaling $1\in V$, enumerate additive spaces inside $U^\times/U^\times\cup\{0\}$ with the ratio inclusion. At each step take the least missing integer of a prospective target space. Its leading bit is higher than all earlier pivot bits, since otherwise a smaller missing integer is obtained by reducing at the pivots. This explains the increasing coset test. Exactly one candidate up to scaling survives in each class. The second congruence of Lemma~\ref{lem:parityprod} is linear in the entries of an arbitrary binary pairing between $P,Q$. For each class the saved product labels specify equations summing to $0=1$. As a positive control $P=U=\F_{64}$ inside $\F_{4096}$, $h(x)=\alpha x^2$ for $\alpha\notin U$, gives 4032 distinct finite slopes and passes the equations.
+\subsection{An exact binary classification when the two spaces agree up to scale}
+
+\begin{thm}[Subfield descent]\label{thm:descent}
+Fix $d\ge3$ and $n\ge d+2$. A binary $(n-d)$-club of rank $n$ with $P$ a scalar multiple of $Q$ exists if and only if
+\[
+                      d\mid n\qquad\text{or}\qquad d+1\mid n .
+\]
+More precisely, up to scaling, $P$ must be the field $\F_{2^d}$ or the absolute-trace-zero hyperplane of $\F_{2^{d+1}}$ in the respective cases.
+\end{thm}
+\begin{proof}
+Normalize $P=Q$ and write $i=n-d$. The key observation is a constraint on any two columns $U_a,U_b$ outside a basis indexed by $I$. Write $X$ for the basis matrix, $U_a=Xu$, $U_b=Xv$, and set
+\[
+                     Y=X^{[1]}(u\circ v),
+\]
+where $[1]$ squares entries and $\circ$ is entrywise multiplication. Then $Y=0$ or $Y$ is proportional to a binary vector.
+
+To see this use $A=I\cup\{a,b\}$ and $J=A^c$ in the quadratic identity in Lemma~\ref{lem:repeat}, now with arbitrary extra columns. The alternating matrix term in the pair of indices $j,k$ is a constant multiple of $\det(L_J,L_j,L_k)$. The map $L\mapsto w(GL)$ vanishes on the span of $L_J$, and on the two-dimensional quotient every alternating form is a scalar multiple of a determinant. The quotient has dimension two by complementary minors using the basis $I$. For $\lambda_j=\ell U_j$, the weighted sum over $j<k$ of these determinants is a fixed nonzero factor times
+\[
+ \sum_{t\in I}u_t v_t(\ell U_t)^2=\ell^{[1]}Y .
+\]
+Indeed, writing $h_t=\ell U_t$, each of the first three deletion groups in Lemma~\ref{lem:repeat} contributes $(\sum u_t h_t)(\sum v_t h_t)$, while deletion of two basis columns contributes that product plus $\sum u_t v_t h_t^2$. For the other determinant, using $J+1$ and $I+1$, the sum is a nonzero factor times $\ell^{[1]}Y^{[1]}$. As the full quadratic identity vanishes for every $\ell$, we get $Y^{[1]}=\rho Y$ with a scalar independent of $\ell$. This proves the observation.
+
+Take $I=\{0,\ldots,i-1\}$, $a=i$ and let $u$ be the coordinates of $U_i$. Its first entry is nonzero. At least one entry is zero by Theorem~\ref{thm:zero}, since the relation gives the monic subspace polynomial. Let $r$ be the first zero, $1\le r<i$. For any $b>i$, put $z=u\circ v$. The relation $Y^{[1]}=\rho Y$ in the squared basis reads, in coordinate $r$,
+\[
+                   z_{r-1}^2+u_r^2 z_{i-1}^2=\rho z_r .
+\]
+It follows that $v_{r-1}=0$ for every $b>i$. The coordinate row $r-1$ of the normalized Moore matrix of $U$ therefore has just two nonzero entries, at $r-1$ and $i$. Orthogonality gives proportional columns $L_{r-1},L_i$ for $P$. All ratios of nonzero elements of $P$ lie in $E=\F_{2^e}$ with $e=\gcd(n,i-r+1)<n$.
+
+Rescale $P=Q$ into $E$ by multiplying the first coordinate by a scalar and the second by its inverse. In this normalization $U=P^\perp$ contains $\ker\mathrm{Tr}_{K/E}$. Map the second coordinate by this trace and keep the first. The image in $E^2$ has dimension $e$ and vertical space $P^{\perp_E}$ of dimension $e-d$. Its finite slopes have weight at most one. Indeed if $x,x'$ are distinct nonzero first coordinates with a common projected slope $s$, take $t$ with $\mathrm{Tr}_{K/E}(t)=s$. Both $(x,tx)$ and $(x',tx')$ then belong to the original space, since the differences from lifts are vertical trace-kernel elements. This is impossible. We may repeat whenever $e-d\ge2$. Strict decrease stops at degree $d$ or $d+1$ dividing the original $n$. A binary hyperplane in the latter field is a scaled trace kernel by trace duality.
+
+Conversely take $E$ of degree $d$ or $d+1$. In degree $d$ use $(z,z^2)$ over $E$. In degree $d+1$ use $(z^2+z,z)$, whose first projection is the trace kernel and whose vertical space is $\F_2$. In each case distinct nonzero parameters with nonzero first coordinate give distinct slopes. Lift the second coordinate by taking its full inverse image under $\mathrm{Tr}_{K/E}$. A common finite slope would project to a common finite slope, so the lift has the required property. Its vertical space is $P^\perp$ by trace transitivity. This is the familiar trace lifting mechanism for clubs \cite{kmarl,nap}. The necessity is the descent argument above.
+\end{proof}
+
+\begin{cor}[Divisibility for arbitrary group counts]\label{cor:hom}
+In Theorem~\ref{thm:club} with $q=2$, attainment at $m=l+g$ under $P_f$ proportional to $Q_f$ is possible precisely when $l\mid g$. In particular, with two left groups and any odd number of right groups a length-threshold example would require nonproportional spaces.
+\end{cor}
+\begin{proof}
+Here $d=lR$ and $n=(l+g)R$. The degree-$d$ alternative implies $l\mid g$. In the other alternative $\gcd(d+1,R)=1$, so binary independent elements of $\F_{2^{d+1}}$ remain independent over $D$ by linear disjointness of finite fields of coprime degrees. The $D$-span of $P_f$ would have dimension $d=lR>2l$, impossible for a row with $2l$ coefficients.
+
+For sufficiency in the divisible case let $E=\F_{2^{lR}}$ and take the left private row with first-slot coefficients forming a $D$-basis of $E$. Take a $D$-basis of $E^{\perp_{K/D}}$ on the right, and choose the left shared row so that $B(x)=\alpha A(x)^2$ with $\mathrm{Tr}_{K/E}(\alpha)=1$. This uses just the second slot on the left. The criterion of Theorem~\ref{thm:club} is exactly the lifted $(z,z^2)$ construction, since $E^{\perp_{K/D}}=\ker\mathrm{Tr}_{K/E}$ and $Q_f=P_f=E$.
+\end{proof}
+\subsection{Removing the proportionality hypothesis}\label{sec:rigid}
+
+The hypothesis in Theorem~\ref{thm:descent} is automatic. We prove this separately to specify exactly where the binary base is needed. The argument compares three ordinary column matroids, distinct from the $q$-matroids defining the coding problem.
+
+\begin{lem}[Products of maximal minors]\label{lem:minor}
+Let $M_1,M_2,M_3$ be full-row-rank $d$ by $n$ matrices over a field of characteristic two. Suppose that each maximal minor of $M_3$ is a common nonzero constant times the product of the corresponding minors of $M_1,M_2$. Suppose also that their column matroids are cyclically invariant on the $n$ indices, and that the first two have the same partition into connected components. Then all three have that partition. Moreover the first two column configurations are projectively equivalent with labels fixed, that is, they differ by invertible row operations and nonzero column scalings.
+\end{lem}
+\begin{proof}
+The bases of the third matroid are exactly the common bases of the first two. Write $\mathcal B_j$ for the real convex hull of the incidence vectors of bases. By the integral matroid intersection theorem \cite[Thm.~6.6]{edm},
+$\mathcal B_3=\mathcal B_1\cap\mathcal B_2$, taking the face with coordinate sum $d$ of the common independent-set polytope. The uniform vector $(d/n,\ldots,d/n)$ is in the relative interior of each polytope, since it is the average of all its vertices by cyclic symmetry.
+
+Recall that the affine hull of a base polytope fixes precisely the coordinate sums on components. Indeed, normalize a basis to the identity and draw the bipartite graph of nonzero entries in the remaining columns, using the basis labels as row vertices. Its components are the matroid components: each edge belongs to a fundamental circuit and the different blocks are a direct sum. Each edge gives a difference of two bases equal up to sign to a coordinate difference. These span the space of vectors summing to zero in each component. Conversely every basis has the same component sizes. The first two affine hulls agree, since their component sizes in a basis are obtained by summing the same uniform vector. Their intersection contains a relative neighborhood of that vector in this hull. Thus the third affine hull agrees as well, proving the partition assertion.
+
+Normalize a common basis to identity in each matrix. For the remaining blocks $D_1,D_2,D_3$ the rule now holds for minors of every size with constant one, by replacing basis columns. In particular $D_3=D_1\circ D_2$. The support graph of $D_3$ is the intersection of the other two. Suppose an edge in just one graph exists. Its ends are connected in the common graph by the partition assertion. Choose such an edge with shortest common path between its ends. This path has no chord in either graph, except for the selected edge, by shortestness. On the rows and columns of the path, the common graph has one perfect matching. Adding the selected edge creates exactly one additional matching in just one graph. All matching products are nonzero, contradicting the minor rule.
+
+On this common support take the entry ratios $D_1/D_2$. On a chordless cycle let $a,b$ be the two matching products in $D_1$ and $c,e$ the corresponding products in $D_2$. The rule gives $(a+b)(c+e)=ac+be$, hence $a/c=b/e$. Thus the alternating product of ratios is one on chordless cycles and on every cycle by splitting at chords. A spanning tree in each component now gives a factorization of the ratios into row and column factors. Compensating on the basis columns proves the claimed equivalence.
+\end{proof}
+
+\begin{thm}[Binary projection rigidity]\label{thm:rigid}
+For every binary $i$-club of rank $n$ in $\mathrm{PG}(1,2^n)$ with $2\le i\le n-3$, $P$ is a scalar multiple of $Q$.
+\end{thm}
+\begin{proof}
+The ratio argument in Theorem~\ref{thm:club} uses only verticality of $\mathcal S\cap z\mathcal S$ for $z\notin\F_2$ and equality of the dimensions of $P,Q$. Thus
+$\dim(P\cap zP)=\dim(Q\cap zQ)$ for every nonzero $z$. In particular the two scalar stabilizers, with zero adjoined, are the same subfield.
+
+For a binary $d$-space $L$ use the $d$ by $n$ Moore matrix with columns $L_j$ as in Theorem~\ref{thm:dense}. Its matroid is invariant under cyclic shift by Frobenius. If it has $s$ components, they are exactly the residue classes modulo $s$, since a cyclically invariant partition is by cosets of a subgroup. Its scalar stabilizer with zero is $\F_{2^s}$. Indeed a nonzero stabilizer $\gamma$ gives a binary matrix acting by $\gamma^{2^j}$ on $L_j$, by expressing multiplication on the basis. Its eigenvalues are constant within components by the direct sum of eigenspaces. Conversely for $\gamma\in\F_{2^s}^\times$ prescribe multiplication by $\gamma^{2^j}$ on the whole span of component $j\bmod s$. This defines a linear operator since the spans are a direct sum. Its entrywise square has the same action, by shifting the columns cyclically. Its matrix is therefore binary. Acting on column zero shows that $\gamma$ stabilizes $L$.
+
+Consequently the matrices for $P,Q$ have identical component partitions. By Lemma~\ref{lem:parityprod} and the power-sum computation in Step 1 of Theorem~\ref{thm:dense}, the Moore matrices for $P,Q,T$ obey the maximal-minor rule. Lemma~\ref{lem:minor} gives a projective equivalence on each component. To see explicitly what this means over the base field, put $E=\F_{2^s}$, and choose for both spaces binary bases consisting of the products of a fixed binary basis of $E$ with an $E$-basis of the space. On indices $0,s,2s,\ldots$ the columns are the tensor product of the fixed basis column of $E$ with the $2^s$-Moore columns of their respective $E$-bases. Thus those two smaller configurations are projectively equivalent. They span dimension $d/s$ and are connected by construction.
+
+A projectivity between connected spanning labeled configurations is unique. An automorphism fixing every column line is diagonal in a basis, and the support graph forces all diagonal entries equal. Raising an equivalence matrix to the entrywise $2^s$ power gives the same projectivity by cyclic shift on these indices. Normalizing a nonzero entry to one therefore makes the whole matrix defined over $E$. Applied to the first column this identifies the two $E$-bases up to a change of basis and a common nonzero scalar. Hence $P$ and $Q$ are proportional.
+\end{proof}
+
+\begin{thm}[Binary existence and field-size consequences]\label{thm:class}
+Let $d=n-i\ge3$ and $i\ge2$.
+\begin{enumerate}
+\item There exists a binary $i$-club of rank $n$ in $\mathrm{PG}(1,2^n)$ if and only if $d\mid n$ or $(d+1)\mid n$. The first projection after moving the heavy point to the vertical line has one of the two forms of Theorem~\ref{thm:descent}. Theorem~\ref{thm:normal} below gives normal forms.
+\item In the two-coefficient local model with binary base, $l\ge2$, $g\ge1$ and $R\ge3$, the length threshold $m=l+g$ is attainable with arbitrary global checks allowed if and only if $l\mid g$. More precisely, the minimum $m$ satisfies
+\[
+ l+g+{\bf1}_{l\nmid g}\ \le\ m_{\min}\ \le\ l(1+\ceil{g/l}).
+\]
+Both bounds coincide for $g\equiv0,-1\pmod l$. In particular $m_{\min}=2+2\ceil{g/2}$ for $l=2$ and every $g$, without any restriction on the global rows. All these exact minima also hold when the entire optimal priority hierarchy is required.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Apply Theorems~\ref{thm:rigid} and~\ref{thm:descent} for the first assertion. For the second take $d=lR,i=gR$ at the threshold and use Corollary~\ref{cor:hom}. Theorem~\ref{thm:club} rules out every smaller field in the stated tower. Theorem~5.4 (source draft) supplies the upper bound for all weights.
+\end{proof}
+
+For $2\le i\le n-3$ the same divisibility alternative characterizes the existence of translation KM-arcs of type $2^i$ in $\mathrm{PG}(2,2^n)$ by \cite[Thms.~2.1--2.2]{kmarl}, and ambient-degree-$n$ representations of the binary free product of rank-one uniform factors of lengths $i,d$ by \cite[Thm.~87]{free}. No claim about other types of arcs, arbitrary base fields or shorter-rank clubs is made.
+
+\paragraph{Independent search for counterexamples to projection rigidity.}
+For $5\le n\le8$ and $3\le d\le n-2$, \file{incidence.py} enumerates binary spaces up to independent scalings of the two sides. It works on the smaller dimension using perpendiculars, which preserve equality of ratio counts by the dimension formula. Unordered pairs suffice since the product-label equations transpose under exchange. Of 2174 pairs with equal ratio counts, the necessary equations of Lemma~\ref{lem:parityprod} retain just three, one each for $(n,d)=(6,3),(8,3),(8,4)$. All three are proportional. Both nonproportional inputs and proportional inputs are included in the search. We additionally tested every pair by direct slope disjointness without relying on the parity lemma. Extend a binary basis of $P$ one column at a time, trying every image in $K/U$. After each assignment discard a branch precisely when two cosets $(h(x)+U)/x$ on the assigned span intersect. A common slope translation normalizes the first basis image to zero, and translations preserving that choice act on the second image, for which one representative per orbit suffices. Exchanging the sides is valid also for this search by alternating trace duality. The search tries 17,409,145 basis-image assignments, stopping at the first success for a pair. It finds exactly the same three pairs, with witnesses saved in \file{clubscan.json}.
+\subsection{Normal forms and inequivalent defining spaces}\label{sec:normal}
+The parameter criterion also gives an explicit list. We distinguish the defining binary spaces up to $\Gamma L(2,K)$ from their projective point sets up to $\mathrm{P}\Gamma L(2,K)$. The following classical scattered-space fact, related to Payne's classification of translation ovals \cite{payne}, is included with a matrix proof.
+
+\begin{lem}\label{lem:payne}
+A binary space of dimension $e\ge3$ in $E^2$, $E=\F_{2^e}$, meeting every $E$-line in dimension at most one, is equivalent over $E$ to
+$\{(z,z^{2^s}):z\in E\}$ with $\gcd(s,e)=1$. If the vertical line is missed, the equivalence can fix it.
+\end{lem}
+\begin{proof}
+There are exactly two missing lines by counting. Make these vertical and horizontal. The space is the graph of a binary linearized polynomial $f(z)=\sum_{j=0}^{e-1}f_jz^{2^j}$ and $f(z)/z$ permutes $E^\times$. Let $D_{rj}=f_{j-r}^{2^r}$ with indices modulo $e$. For $\lambda\ne0$ the matrix
+$D+\mathrm{diag}(\lambda^{2^r})$ kills the nonzero column of consecutive squares of a solution of $f(z)=\lambda z$. Its determinant as a polynomial in $\lambda$ is monic of degree $2^e-1$, hence is $\lambda^{2^e-1}+1$. Uniqueness of binary expansion shows that every proper nonempty principal minor of $D$ vanishes. Its directed support graph has a cycle since $\det D=1$. A shortest directed cycle has no extra internal edge, since any such edge shortens it. Its principal minor is nonzero. Thus the cycle covers all vertices and has no additional edges. The first row gives a monomial with shift coprime to $e$. Rescale the second coordinate to finish.
+\end{proof}
+
+\begin{thm}[Two lists of representatives]\label{thm:normal}
+Under Theorem~\ref{thm:class}, write $\pi_e=\mathrm{Tr}_{K/\F_{2^e}}$. Use each line of the following table only if the indicated $e$ divides $n$. The spaces in that line are the full inverse images under $(x,y)\mapsto(x,\pi_e(y))$, with $x\in E=\F_{2^e}$ and $z$ running over $E$.
+\[
+\begin{array}{ccl}
+\toprule
+ e & (x,\pi_e(y)) & \text{indices for inequivalent defining spaces}\\
+\midrule
+ d   &(z,z^{2^s})& s\in(\mathbb Z/d\mathbb Z)^\times\\
+ d+1 &(z+z^{2^s},z)& s\in(\mathbb Z/(d+1)\mathbb Z)^\times/\{\pm1\}\\
+\bottomrule
+\end{array}
+\]
+The lists are exhaustive and disjoint. Within each line all the underlying point sets are equivalent, and the two lines give distinct point-set classes if both occur.
+\end{thm}
+\begin{proof}
+By Theorems~\ref{thm:rigid} and~\ref{thm:descent} normalize $P=Q$ to the indicated field or trace kernel. The projected space using $\pi_e$ is scattered, with vertical weight zero or one, respectively. The original space is its full inverse image since it contains the vertical trace kernel. Every lower triangular equivalence over $E$ lifts to one over $K$ by choosing a preimage under $\pi_e$ for the lower-left entry. Conversely, any equivalence between normalized lifts fixes the vertical line by its unique weight. After removing the field automorphism, which preserves each displayed representative, write it as $(x,y)\mapsto(a x,c x+b y)$. Preservation of $P$ and $U$ forces $a,b\in E^\times$ since $aP=P$ and $b^{-1}P=P$. It induces the triangular equivalence with lower-left entry $\pi_e(c)$.
+
+For $e=d$ use Lemma~\ref{lem:payne} fixing the missed vertical line. A triangular equivalence between the monomial graphs forces equal shifts by independence of distinct binary Frobenius powers. For $e=d+1$ the distinguished vertical line is occupied in the projected space. Map the projection to a monomial graph. Its diagonal automorphisms $(x,y)\mapsto(t x,t^{2^s} y)$ act transitively on the nonzero graph vectors. Send the distinguished vector to $(1,1)$ and then apply $(x,y)\mapsto(x+y,x)$ to put it back on the vertical line. The composite is triangular and gives the second list. A general linear equivalence between monomial graphs of shifts $s,t$ requires
+\[
+ c z+b z^{2^s}=(a z+f z^{2^s})^{2^t}
+\]
+with invertible coefficient matrix. Comparing exponents gives $t=s$ or $t=-s$ modulo $e$. The minus sign is realized in the second list by $(x,y)\mapsto(x,y+x)$. The two branches have distinct first projections up to scaling, since their scalar stabilizers are respectively $\F_{2^d}^\times$ and $\F_2^\times$. The latter follows from the nondegenerate trace pairing on $E$ applied to its trace-zero hyperplane.
+
+For point sets, the missing finite slopes in the first branch are $\ker\pi_e$. In the second branch the missing slopes in the projected plane are $0,1$ since both coordinates and their sum are nonzero for nonvertical graph vectors. Thus the missing slopes upstairs are $\pi_e^{-1}(\F_2)$. In each case they are exactly $P^\perp$, independently of $s$. A projectivity between two such affine additive sets of size $N=2^i>2$ must fix infinity. Otherwise after affine changes the reciprocal of a coset avoiding zero is an additive coset. Its monic root polynomial has a nonzero term of degree $N-1$ by reversing a linearized polynomial plus a nonzero constant (the linear coefficient is nonzero by separability). This contradicts the exponents of an additive coset polynomial. Semilinear maps reduce to the same argument by first taking field conjugates. An affine equivalence makes the underlying additive spaces proportional after conjugation, impossible across the two branches by their different stabilizers.
+\end{proof}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{thebibliography}{99}
+\bibitem{payne} S. E. Payne. \href{https://www.bdim.eu/item?id=RLINA_1971_8_51_5_328_0}{A complete determination of translation ovoids in finite Desarguian planes}. 1971.
+\bibitem{edm} M. X. Goemans. \href{https://math.mit.edu/~goemans/18453S17/matroid-intersect-notes.pdf}{Lecture notes on matroid intersection}, MIT, 2017, Theorem 6.6.
+\bibitem{kmarl} M. De Boeck and G. Van de Voorde. A linear set view on KM-arcs. \ax{1512.04818}.
+\bibitem{nap} V. Napolitano, O. Polverino, P. Santonastaso and F. Zullo. Clubs and their applications. Preprint. \ax{2209.13339}.
+\bibitem{free} G. N. Alfarano, E. Byrne and A. Fulcher. The free product of $q$-matroids. \href{https://doi.org/10.37236/13647}{Electronic Journal of Combinatorics, 2025}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1241 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{RGB}{22,48,74}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}One-way updates and XOR repair}
+\fancyhead[R]{\small Research draft}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\M}{\mathsf M}
+\newcommand{\fg}{\mathcal G}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\plus}[1]{[#1]_+}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\begin{center}\Large\bfseries One-way updates and XOR repair\end{center}
+Let $F=\F_q\subseteq E\subseteq K$ be finite fields. Coordinates of a $K$-linear code are stored in disjoint regions. A symbol is an element of $K$. A storage block may contain many independent symbols. In a two-region systematic code the messages $u,v$ are independent and range freely. We require
+\[
+ (u,v)\longmapsto(x(u),y(u,v)),\qquad x_{I_A}=u,\quad y_{I_B}=v.
+\]
+An update of $v$ writes no coordinate of the first region. We distinguish this restriction from a bound on the number of updated parity symbols. Each group of $R=r+a$ positions keeps its prescribed checks. Local dimension is at most $r$. Local minimum distance is at least $a+1$ in the specified metric. Any $a$ missing symbols can therefore be repaired from the rest of that group. All erasures within a region may be correlated. A zone outage means loss of every coordinate there.
+
+In the Hamming model a support $S$ is a set of coordinates. In the rank model it is an $F$-subspace of $F^n$. Its size $|S|$ is cardinality or dimension respectively. Write $C[S]$ for the subcode vanishing outside $S$, respectively $C\cap S_K$ with $S_K=\Span_K S$. The rank of a word is the $F$-dimension of the span of its entries, equivalently the least size of a rational support containing it by expansion in an $F$-basis of $K$. A known rational support erasure gives the word modulo $S_K$. An unknown rank error gives a received word without the support. Rank is generally subadditive across regions, while Hamming weights add.
+
+For $C'\le C$ put
+\[
+ N_C(S)=\dim_K C[S],\quad f(S)=N_C(S)-N_{C'}(S),\quad
+ M_j(C,C')=\min_{f(S)\ge j}|S|,\quad d_j(C)=M_j(C,0).
+\]
+Use $d_0=M_0=0$ and infinity for impossible positive indices. We take $C'$ to consist of words with $u=0$. Then $f$ counts missing priority dimensions, since projection on $u$ has kernel $C'[S]$. The entire message is determined iff $N_C=0$. The least priority distance is $M_1$ and the full distance is $\min(M_1,d_1(C'))$. Two radius-$t$ balls from different priority classes cannot meet if $2t<M_1$. Conversely any difference of weight at most $2t$ splits into two weight-at-most-$t$ errors by partitioning positions or a basis of its rank support. These parameters and the general error criterion are classical \cite{km}.
+\section{XOR repair with limited reverse updates}\label{sec:storage}
+Work over a field of characteristic two. There are $g_A,g_B$ groups of common size $R\ge3$. Each has one XOR parity called its anchor. In each region reserve one additional site in a distinguished group. The other $g_i(R-1)-1$ symbols are systematic. We impose two independent extra checks in total and full distance at least three. In this section an optional reverse budget counts ordinary systematic sites whose individual updates change a priority-region parity.
+
+\paragraph{Geometry of the checks.}
+Write the two extra entries at a position as a point in the affine plane. Translate within each group to put its anchor at zero, using the XOR rows. The two reserved points must be independent by systematicity. Normalize them to $(1,0)$ and $(0,1)$ respectively. Denote their directions by $H,V$. Distance at least three is equivalent to all points being distinct within each group. An ordinary data position is active for the reverse budget iff its first coordinate is nonzero. This follows by solving the two check equations after eliminating anchors. A nonzero reverse update changes both the left reserved site and its anchor.
+
+For a loss pattern let $a,b$ in this section be the residual counts in the two regions, each the sum over groups of $(|Z_g|-1)_+$. Eliminate one lost coordinate per affected group by XOR. The remaining columns are differences from that pivot. A residual of one is a pair direction. Two residuals in a single group are dependent precisely for a collinear triple. In different groups they are dependent precisely for equal pair directions. This description is independent of pivot choice.
+
+\begin{thm}[One-way optimum for every loss pattern]\label{thm:xor}
+With zero reverse budget, full and priority recovery are possible only under the respective conditions
+\[
+ b\le1,\quad a+b\le2\qquad\text{and}\qquad
+ a\le1\ \text{or}\ (a=2,\ b=0).
+\]
+A single construction attains both tests simultaneously for arbitrary group counts over sufficiently large fields. In particular if $R=2^l$, $l\mid m$ and $(R-1)g_A\le2^m-1$, it works over $\F_{2^m}$ with no restriction on $g_B$.
+\end{thm}
+\begin{proof}
+Ordinary columns are all vertical. The residual space on the right thus has rank $\min(1,b)$. There are only two equations. Ambiguity on the left is data ambiguity because the left reserved direction is independent of the vertical direction. This proves necessity. Choose left groups with all pair directions nonvertical, disjoint across groups, with no three points in one group collinear. Take arbitrary distinct vertical points within each right group. Now the residual rank gives sufficiency. Such left groups always exist over large enough fields by choosing distinct labels $t$ and points $(t,t^2)$ with distinct nonzero differences across groups, for instance disjoint spans of independent binary labels. A pair has slope equal to its label difference. For the stated subfield case take each label set to be a different multiplicative translate of $\F_R$, with zero included. A final change of row basis normalizes the two reserved directions while preserving verticality.
+\end{proof}
+For this placement the field condition on $g_A$ is necessary for the full pattern guarantee. Each left group uses at least $R-1$ directions from one point, none vertical, and different groups cannot share a direction. There are only $2^m$ nonvertical directions. For $R=2^l$ dividing the field size with $l\mid m$, $R-1$ divides $2^m-1$ and $R>2$, giving the stated integer threshold. For $R=4$ this allows 85 left groups over a byte field. The right groups may reuse labels. For an unrestricted two-way reference the same parabola on disjoint label sets across \emph{both} regions gives full recovery exactly when $a+b\le2$.
+
+\begin{thm}[Arbitrary reverse-update positions]\label{thm:rev}
+Specify the exact active ordinary sites. In group $i$ of the right side let $L_i$ be all inactive positions including the anchor and any reserved site, and put $v=\sum_i(|Z_i\cap L_i|-1)_+$. Full recovery requires
+\[
+ a+b\le2,\qquad v\le1.
+\]
+A single scalar linear construction attains this for all patterns over a sufficiently large binary extension.
+\end{thm}
+\begin{proof}
+Every pair within $L_i$ is vertical, forcing a dependent pair of residuals when $v\ge2$. For attainment choose all left points freely, all $L_i$ points on the vertical axis and other right points freely off it. Ensure distinct points within groups. Require every pair outside the forced vertical pairs to be nonvertical, and every two such distinct pairs to have distinct directions. Each requirement excludes the zero set of a nonzero polynomial. For the determinant of two pairs this follows by fixing admissible distinct horizontal coordinates except where forced zero and varying the vertical coordinate at an endpoint belonging to only one pair. Its coefficient is the nonzero horizontal difference of the other pair. Translating anchors and normalizing afterwards preserves the properties. If $N=(g_A+g_B)\binom R2$, a field larger than $N+2\binom N2$ suffices by the degree bound on the product, using a first-coordinate difference for each unforced pair and a second-coordinate difference for each forced pair. The elementary bound follows by induction on variables using the univariate root bound. Enumerating assignments until the inequalities hold is deterministic. Two surviving residual columns can now be parallel only in the forced case.
+\end{proof}
+
+\paragraph{Optimization at any erasure weight.}
+Let $g=g_A+g_B$, $l_i=|L_i|$, $p=1+Rz$. Relative to the ceiling $a+b\le2$, the exact polynomial of unavoidable full failures for the prescribed sites is
+\[
+ z^3p^{g-1}\sum_i\binom{l_i}3+
+ z^4p^{g-2}\sum_{i<j}\binom{l_i}2\binom{l_j}2 .
+\]
+Indeed these are respectively a forced triple and two forced pairs with all other groups losing at most one. Minimizing a coefficient or any nonnegative weighted sum over allowed $l_i$ solves the full-recovery budget problem. This also permits unequal probabilities by replacing $z$ by position variables before expansion.
+
+\begin{thm}[Simultaneous counting bounds for fixed right checks]\label{thm:poly}
+Fix the right points in normalized coordinates. Write $A_j,B_j$ for generating polynomials of losses with residual count $j$ by region, with $z$ marking lost positions. For example
+\[
+ A_j=[u^j]\left(1+Rz+\sum_{i=2}^R\binom Ri z^i u^{i-1}\right)^{g_A}.
+\]
+Let $P_j$ count those $A_j$ losses containing both left reserved point and its anchor. Let $B_*$ count all right losses. For every direction $d$, let $T_d$ count right losses of residual rank one in direction $d$, and $T_{d,j}$ its part of residual count $j$. Put $P=P_1$. The following coefficientwise upper bounds for full and priority success are simultaneously attainable by choosing left points over a large enough extension.
+\begin{align*}
+ F(z)&=\sum_{i+j\le2} A_i B_j-A_0\sum_d T_{d,2}-P T_{H,1},\\
+ U(z)&=(A_0+P)B_*+(A_1-P)(B_0+\sum_d T_d)+A_2 B_0+P_2 T_H.
+\end{align*}
+Here $B_0$ in the polynomials denotes zero residual count.
+\end{thm}
+\begin{proof}
+For full recovery the two subtractions count dependent right residuals and a forced matching pair across regions. For priority recovery the subspace of left residuals changing no left data has dimension one if the reserved pair is lost and zero otherwise. Its nonzero image has direction $H$. Hence with $a=1$ that special pair is harmless, while any other left pair is lost against right rank two. With $a=2$ and positive right rank at least one left dimension is ambiguous. To keep all ambiguity off the data requires the reserved pair and right image exactly $H$ of rank one. With $a\ge3$ even the pure left kernel contains a data difference, since the reserved pair has nonzero image. These arguments give both bounds.
+Choose the left pairs other than the reserved pair to have distinct directions avoiding $H$ and all right directions. This can be done by avoiding finitely many nonzero determinant polynomials, keeping the reserved endpoints fixed and translating other groups afterwards. Each left triple is independent after elimination, and the only possible left-right collision is in direction $H$ at the reserved pair. Substitution gives equality in both formulas.
+\end{proof}
+
+To compute $P_j$ replace the distinguished factor in $A_j$ by $\sum_{i=2}^R\binom{R-2}{i-2}z^iu^{i-1}$. For $T_d$, in each right group partition points into lines parallel to $d$. Replace the term $\binom Ri$ for $i\ge2$ by $\sum_{\rm lines}\binom{|\mathrm{line}|}i$, multiply and discard residual count zero. This construction counts every positive rank-one pattern once. These formulas express the entire distribution for arbitrary lengths without enumerating all erasures.
+
+\subsection{A finite Pareto certificate as a specialization}
+Set $R=4$, $g_A=g_B=2$, and condition on five losses. In right group $i$ let $t_i$ count collinear triples, $h_i,v_i$ horizontal and vertical pairs, and $k_i$ active positions. With $t=t_1+t_2$, $l=h_1+h_2$ and $e=h_1h_2+v_1v_2$, Theorem~\ref{thm:poly} gives
+\[
+ F_5\le4032-48t-8(l+e),\qquad U_5\le4112+11t+2l .
+\]
+A triple has 48 choices of two other singleton losses, a pair of pairs has eight choices of one singleton. A right collinear triple rescues eleven nonreserved left pairs. A horizontal right pair rescues two left triples containing the reserved pair. Additional right collisions can only reduce the full count.
+
+Here is a finite proof protocol for the claimed envelope over $\F_{256}$. Partition four sites by equal first coordinates and separately by equal second coordinates. Distinctness forbids any pair common to both partitions. The second group's anchor and reserved site must share the first coordinate. These partitions fix $h_i,v_i,k_i$. Four collinear triples require all points on one line, giving either all six pairs in one axis or no axial pair. Two collinear triples force all four. Three equal coordinates force at least one triple. If neither axis contains a triple, a collinear triple must avoid all axial pairs within it. These necessary tests give a finite superset. The script \file{pareto.py} realizes every retained case using distinct class labels in the order-16 subfield, translating the anchor to zero and scaling first nonzero labels to one. It asserts equality of predicted and realized triple counts for every partition pair. There are 28 and 12 distinct signatures respectively. Scale the first coordinates of the second group to avoid all oblique cross-collisions (at most 36 forbidden scalars). The program removes dominated triples $(k_1+k_2,F_5,U_5)$ and constructs a normalized generator for each remaining point. It verifies every two-loss and five-loss test by independent generator ranks. Thus all 47 surviving bounds are attained. The evidence is a finite computer-assisted argument for this specific frontier. The preceding theorems hold independently of this computation.
+\subsection{Which sites should receive write permission?}
+Write $K$ for an integer budget between zero and $g_B(R-1)-1$. Costs count positions, independently of their write frequencies. We treat all loss patterns of a given weight equally.
+
+\begin{thm}[One allocation optimizes every full count]\label{thm:balance}
+Spend $K$ permissions, distributing them as evenly as possible over the ordinary groups. Give a smallest share to the distinguished ordinary group. This allocation maximizes the full-recovery count at every weight simultaneously over a sufficiently large field. Each optimal count has nonincreasing increments in $K$. The results hold over any field supporting the prescribed-pattern construction for the balanced allocation.
+
+For any one weight $4\le w\le g+2$, equality with this bound forces the balanced multiset and the entire full-recovery test of Theorem~\ref{thm:rev}. It also fixes priority success on every pattern, namely
+\[
+ a=0,\quad\text{or}\quad
+ a=1\ \text{and}\ (b\le1\ \text{or}\ b=v\ \text{or the left reserved pair is lost}),
+ \quad\text{or}\quad a=2,\ b=0 .
+\]
+\end{thm}
+\begin{proof}
+Increasing the permission set only reduces the forced losses. At fixed total, consider two inactive counts $x\ge y+2$ and balance them by replacing them by $x-1,y+1$. For weight three this strictly decreases the sum of triple counts. For $4\le w\le g+2$ the coefficients multiplying the two sums in the failure polynomial are positive with ratio
+\[
+ \tau=\frac{\binom{g-1}{w-3}R^{w-3}}{\binom{g-2}{w-4}R^{w-4}}
+ =\frac{R(g-1)}{w-3}\ge R.
+\]
+Divide the cost by the second coefficient. With $S$ the sum of pair counts outside these two groups, the old cost minus the new one is
+\[
+ (x-y-1)\left(\tau(x+y-2)/2+S-(x-1)y/2\right)>0.
+\]
+The distinguished lower bound of two is preserved since $x\ge3$. No full success is possible above $g+2$. Along the balanced path reduce a largest count $x$ by one. The normalized gain is $\tau\binom{x-1}{2}+(x-1)\sum_{j\ne i}\binom{l_j}2$. Both factors and the excluded-index sum are nonincreasing along the path, since the next maximum is at least $x-1$. The gain is positive until the last permissible reduction, since with $x=2$ at least two groups still have count two before a permissible step. At weight three retain only the triple term. Lower weights are constant.
+
+At equality every eligible triple and every eligible pair of pairs must pass its test. Indeed each extends to weight $w$ by singleton losses in other groups. These tests suffice at all weights. In particular all left pair directions avoid all right pair directions, including $V$. For $b\ge2$ a right image of rank one requires $b=v$. If some affected group has at least three losses including an active site, it supplies an eligible triple. Otherwise a nonforced pair from a two-loss group and a pair in another affected group give an eligible test. Conversely $b=v>0$ gives precisely the vertical image. Applying the left ambiguity argument of Theorem~\ref{thm:poly} gives the displayed criterion. In particular the reserved left pair alone can be ambiguous without losing any data.
+\end{proof}
+There is no claim about unequal position risks. Even a fixed-weight objective changes if two loss patterns of the same size carry different costs.
+
+\subsection{Explicit field sizes for arbitrary masks}
+Let $q$ denote the size of the ambient binary extension in this subsection. Put $k_i=R-l_i$ and $M=g_A+\#\{i:k_i>0\}$. Only these $M$ groups need nonvertical directions.
+
+\begin{thm}[Subfield construction and a necessary bound]\label{thm:submask}
+The full test of Theorem~\ref{thm:rev} needs at least $(R-1)g_A$ finite slopes. Each ordinary group with $k_i>0$ needs at least $R-1$ additional finite slopes if another ordinary group has a forced pair. If $\F_Q\subseteq\F_q$, the following conditions suffice:
+\[
+ Q\ge R,\qquad Q\ge R-k_i+2^{\ceil{\log_2(k_i+1)}}-1\quad(k_i>0),
+ \qquad M(Q-1)\le q-1 .
+\]
+In particular $Q\ge 2R$ always meets the local requirements. If $R=2^r$, $r\mid\log_2 q$, and every positive $k_i+1$ is a power of two, the exact condition is $M(R-1)\le q-1$.
+\end{thm}
+\begin{proof}
+Slopes must be disjoint across groups except for forced vertical pairs. Left pairs must avoid the reserved vertical pair. When another group has such a pair, all differences incident to an active site must be nonvertical and their slopes distinct by the triple test. For the final assertion a positive $k_i$ in the distinguished group might be exceptional. Even there at least one finite slope is required, and $q\equiv1\bmod (R-1)$. In fact at least $R-k_i$ are required by looking from one active site at all inactive sites. In the exceptional group $k_i\le R-2$, so this is at least two. These observations give necessity by rounding.
+
+Use a different multiplicative coset of $\F_Q^\times$ for each of the $M$ groups, by scaling second coordinates. Left points are $(t,t^2)$ for $R$ distinct subfield labels. For an ordinary group with $k>0$, take a binary subspace $W\subseteq\F_Q$ of size $2^{\ceil{\log_2(k+1)}}$. Choose $k$ distinct nonzero $t\in W$ and $R-k$ distinct $c\in(\F_Q\setminus W)\cup\{0\}$. The points are
+\[
+ (1/t,t)\quad\text{and}\quad(0,c).
+\]
+The slopes between active points and from active to inactive are $tu$ and $t(t+c)$, respectively. They are nonzero. A mixed triple with two active points would require $c=t+u$, excluded by construction. Three active points cannot be collinear either. Use distinct vertical points for each passive group. Translate anchors and normalize the reserved pair directions together. This preserves the tests and the mask.
+\end{proof}
+
+\begin{prop}[Obstruction to using exactly $R-1$ finite slopes]\label{prop:localdir}
+In one ordinary group suppose $k\ge1$, $l=R-k\ge2$, all active abscissas distinct and nonzero, and only all-inactive triples may be collinear. If the group uses exactly $R-1$ finite slopes, then $2k\le R-1$ (and $2k\le R-2$ for even $R$). For $k=2$ and $q\ge R$ the exact minimum is $R-1$ if $\gcd(R-2,q-1)>1$ and $R$ otherwise.
+\end{prop}
+\begin{proof}
+At each active point $i$, the polynomial
+\[
+ \prod_{j\ne i}\big(y_i+y_j+T(x_i+x_j)\big)=c_i D(T)
+\]
+has the same monic slope polynomial $D$, with $c_i=\prod_{j\ne i}(x_i+x_j)\ne0$. Evaluate the derivatives at the slope of an active pair $i,j$. Both products give the same nonzero value since $y_i+Tx_i=y_j+Tx_j$ there. Thus $c_i=c$ for every active point. For $f(X)=X^l\prod_{i\ {\rm active}}(X+x_i)$, the polynomial $f'(X)+c$ vanishes at all $k$ active abscissas. It is nonzero at zero and is a square in characteristic two, proving the degree bound.
+
+For $k=2$, shear to make the active line horizontal and translate its ordinate to zero. The two active points see the inactive ordinates as two scaled copies of a nonzero set of size $l$. Equality needs invariance under a nonidentity multiplier, equivalent to its order dividing $l$. Conversely use a union of orbits. When this fails, choose a primitive element $\rho$, active abscissas $1,1/\rho$, and inactive ordinates $1,\rho,\ldots,\rho^{l-1}$. The two copies overlap in $l-1$ elements. Including zero gives $R$ slopes.
+\end{proof}
+
+\begin{thm}[Exact packing for a family of masks]\label{thm:pack}
+Let $R=2^r\ge4$, $q=R^s$, and $\gcd(R-2,q-1)=1$. Allow each $k_i$ to be zero, two, or one less than a power of two. Let $n_2$ count the groups with two active sites. The exact condition for all eligible full patterns is
+\[
+ (M-n_2)(R-1)+Rn_2-2\delta\le q ,
+\]
+where $\delta=1$ precisely when the distinguished ordinary group has two active sites and every other ordinary group has $R-1$ active sites.
+\end{thm}
+\begin{proof}
+The lower bounds follow from Theorem~\ref{thm:submask} and Proposition~\ref{prop:localdir}, with the same rounding for a partially active exceptional group of Mersenne size. More explicitly, such an exception has $n_2=0$ and needs at least two finite slopes. For $\delta=1$ the two active sites can have the same abscissa. They see at least $R-2$ slopes and this suffices. Use $(1,0),(1,1)$ and the vertical ordinates $\F_R\setminus\{0,1\}$, invariant under translation by one. Translate a vertical point to zero. No other group has vertical pairs. Since $R-2>1$, rounding permits one whole punctured subfield block for this exceptional group.
+
+For $\delta=0$ we need $n_2$ whole affine $\F_R$-lines and $M-n_2$ lines each with a point removed, in the slope space $\F_q$ considered over $\F_R$. A shear translates slopes arbitrarily. Proposition~\ref{prop:localdir} applied within $\F_R$ supplies whole lines, and Theorem~\ref{thm:submask} supplies subsets of punctured lines. Partition the space into parallel lines meeting a common transversal hyperplane. Put $N=q/R-n_2$. Select $N$ points in that hyperplane containing $\lfloor N/(R-1)\rfloor$ disjoint punctured lines. This is possible because the lines through zero with zero deleted partition its nonzero points, and $q/R\equiv1\bmod(R-1)$. Use the $n_2$ lines through unselected points as whole blocks. Use each of the remaining $N$ lines with its selected point removed, then the punctured lines in the selected set. This gives $N+\lfloor N/(R-1)\rfloor=\lfloor(q-Rn_2)/(R-1)\rfloor$ disjoint punctured blocks as required.
+\end{proof}
+
+\begin{cor}[Every four-site mask, including odd extension degrees]\label{cor:four}
+For $R=4$ let $n_j=\#\{i:k_i=j\}$. Over any binary extension the full test is attainable exactly when
+\[
+ 3g_A+3(n_1+n_3)+4n_2-2\delta\le q .
+\]
+\end{cor}
+\begin{proof}
+The same lower bounds apply without the subfield. For sufficiency the inequality implies $q\ge4$. Use blocks of four finite slopes for regular $k=2$ groups first. For any $\alpha\notin\{0,1\}$ use the four points
+\[
+ (0,0),(0,1+\alpha),(1,1),(1/\alpha,1).
+\]
+The finite slopes are $0,1,\alpha,\alpha^2$ with no collinear triple. This set tiles the additive field by translates. If its binary span has dimension three its complement in the span is its translate by $1+\alpha+\alpha^2$. Otherwise it is already the span. Use a shear for each translate. For the exceptional group use $(0,0),(0,u+v),(1,u),(1,v)$ on any two available finite slopes $u,v$. Each remaining left or fully active group can use any available triple $u,v,w$ via a parallelogram with generators $(1,u),(b,bv)$, $b=(u+w)/(v+w)$. For one active site use $(1,0)$ with vertical ordinates $u,v,w$. Translate and normalize as before.
+\end{proof}
+
+\paragraph{Connection with finite geometry.}
+Suppose $R$ is a power of two and a local group with distinct active abscissas uses precisely $\F_R^\times$ as its finite slopes in subfield coordinates. For $k\ge1$ the $k$ transformed active points $(1/x_i,y_i/x_i)$ together with the origin form an arc of $k+1$ points determining exactly $k$ directions, a hyperfocused arc in the terminology of \cite{hyper}. Indeed the slopes to the origin are $y_i$ and between transformed points they are the original intercepts of active secants on the vertical axis. None is an inactive ordinate by the original slope and triple conditions. No three transformed points are collinear, by projectivity away from the vertical line and by distinct active ordinates. Hence exactly the $k$ remaining directions occur. Conversely translate one arc point to zero, choose a missing direction as vertical, invert the transform and take the complementary $R-k$ ordinates. The triple and slope conditions follow in reverse. This equivalence concerns a prescribed subfield palette. It does not classify arbitrary sets of slopes in larger fields.
+
+\subsection{Two distinct optima and the complete five-erasure tradeoff}
+For clarity define $F^\circ=[z^5]\sum_{i+j\le2}A_i B_j$ and
+\[
+ U^\circ=[z^5]\big((A_0+P)B_*+(A_1-P)(B_0+B_1)+A_2 B_0\big).
+\]
+These are generic unrestricted reference counts. In right group $i$ count collinear triples $t_i$, horizontal pairs $h_i$ and vertical pairs $v_i$. Put $t=\sum t_i$, $h=\sum h_i$ and $e=\sum_{i<j}(h_i h_j+v_i v_j)$. Then
+\begin{align}
+ F_5&\le F^\circ-R^2\binom{g-1}2t-R(g-2)(h+e),\label{eq:fivef}\\
+ U_5&\le U^\circ+\left(g_A\binom R2-1\right)t+(R-2)h.\label{eq:fiveu}
+\end{align}
+Indeed each right triple leaves two singleton groups for full recovery, and a pair of pairs leaves one. Other shared oblique slopes can only hurt. For the priority surplus only a right triple with an ordinary (nonreserved) left pair or a horizontal right pair with a left triple containing the reserved pair can contribute. Both inequalities are equalities when the only shared slopes are the axial ones counted above, all left triples pass, and only the reserved left pair is horizontal on the left, with no vertical left pair.
+
+\begin{thm}[Optimal priority count at five losses]\label{thm:stairs}
+For every $R,g_A,g_B$ and budget $K$, over sufficiently large fields,
+\[
+ \max U_5=U^\circ+\left(g_A\binom R2-1\right)g_B\binom R3
+        +(R-2)\binom R2\left\lfloor K/(R-1)\right\rfloor .
+\]
+\end{thm}
+\begin{proof}
+If a group has at least two inactive points, extend each horizontal pair to a noncollinear triple by adding an inactive point off its horizontal line. This is injective because a noncollinear triple has at most one horizontal pair. Thus $\binom R3-t_i\ge h_i$. Since $g_A\binom R2-1\ge R-2$, such a group contributes at most the all-vertical value in \eqref{eq:fiveu}. A fully active group can contribute both maxima by putting every point on a horizontal line. Use as many such groups as possible, leaving the remaining groups vertical. The distinguished group stays vertical. The left construction of Theorem~\ref{thm:poly} gives equality. The budget need not be exhausted.
+\end{proof}
+
+\begin{thm}[Complete five-loss frontier in polynomial time]\label{thm:dp}
+For $R=4$, arbitrary group counts, and $q=16^m$ with $5g_B+3g_A+2\le q-1$, the following dynamic program gives exactly all nondominated triples $(K,F_5,U_5)$, minimizing permissions and maximizing both counts. The same frontier is an upper envelope over every binary extension.
+\end{thm}
+\begin{proof}
+Use the following choices of $(t_i,h_i)$ with $v_i=\binom{4-k_i}2$.
+\[
+\begin{array}{c|l}
+ k_i & (t_i,h_i)\\\hline
+ 0 &(4,0)\\
+ 1 &(1,0),(1,1)\\
+ 2 &(0,0),(0,1),(0,2),(1,0),(1,1),(1,3)\\
+ 3 &\text{all six for } k_i=2,\ (4,0),(4,6)
+\end{array}
+\]
+The distinguished group excludes $k_i=3$. Two collinear triples force all four points onto a line. With one triple, either that line is horizontal or the outside point contributes at most one horizontal pair. Without a triple at most two horizontal pairs are possible. Three inactive points force a vertical triple. These facts exhaust all possibilities in the first two statistics. Decreasing the vertical count to its forced minimum weakly improves the bounds.
+
+Here is a simultaneous realization of the table. Let $r$ be a root of $X^4+X+1$ in $\F_{16}$. Use a dot for zero and hexadecimal digits $j$ for $r^j$. Each two-character word is a point. Include $(0,0)$ in every row. The three-digit index is $k_i t_i h_i$.
+\begin{center}\small
+\begin{tabular}{cc@{\qquad}cc@{\qquad}cc}
+\toprule
+Index&Points&Index&Points&Index&Points\\\midrule
+040&\texttt{.0 .1 .2}&210&\texttt{.b 09 a4}&302&\texttt{09 99 7.}\\
+110&\texttt{.5 .b 09}&211&\texttt{.b 09 2b}&310&\texttt{09 ac b5}\\
+111&\texttt{.9 .b 09}&213&\texttt{.9 09 79}&311&\texttt{09 3c ac}\\
+200&\texttt{.b 09 90}&300&\texttt{09 24 8e}&313&\texttt{09 39 79}\\
+201&\texttt{.b 09 8b}&301&\texttt{09 39 e1}&340&\texttt{09 b5 c6}\\
+202&\texttt{.9 09 7.}&&&346&\texttt{0. b. c.}\\\bottomrule
+\end{tabular}
+\end{center}
+Direct subtraction and division using $r^4=r+1$ gives the indicated statistics and puts all nonzero finite slopes in $S=\{r^j:j=0,2,3,6,9\}$. This can also be checked by \file{envelope.py}. The exponents run once through the residues modulo five. Therefore $\F_{16}^\times$ is tiled by three multiplicative translates of $S$. Tile each multiplicative coset in $\F_q^\times$ separately. Give each right group its own tile by scaling ordinates. Give the distinguished left group a tile using row 301, translating its unique horizontal pair to place one endpoint at zero. All remaining left groups use disjoint triples of unused nonzero slopes via the parallelogram in Corollary~\ref{cor:four}. The size condition supplies the required space. The two bounds are now equalities for every list.
+
+Process the distinguished ordinary group first. For each cumulative $(K,t,h,v)$, $v=\sum v_i$, retain the minimum $e$, starting with all zeros. The cost of appending a row is $h h_i+v v_i$, using the old sums. Future increments depend only on the state. This proves the recursion by induction. Use \eqref{eq:fivef}--\eqref{eq:fiveu} at termination and discard dominated points. With unit-cost counts there are $O(g_B^4)$ states per layer and $O(g_B^5)$ transitions. Sorting the final states by increasing $K$, then decreasing $F_5,U_5$, and maintaining prefix maxima in descending $F_5$ order costs $O(g_B^4\log(2g_B))$. Rolling storage uses $O(g_B^4)$ counts. Keeping witnesses takes additional space.
+\end{proof}
+
+\paragraph{Checks and scale.}
+The independent generator computation in \file{placement.py} compares all $12\cdot 2^{16}$ patterns for the twelve group-count masks with the previous matrices and both recovery criteria. It also checks 48,418 inactive-count multisets with region sizes included. The program \file{envelope.py} reproduces the 47 original frontier points and gives 453, 3,447 and 23,395 points for $g_A=g_B=4,8,16$, respectively. It rechecks all returned counts by direction polynomials through four groups per region, then three witnesses per larger size. These are exact combinatorial counts under five uniform losses. They measure neither the frequency of such events nor throughput.
+\subsection{Arbitrary local redundancy and global write permissions}
+We now allow $a$ local MDS checks per group of size $R>a$, $g$ groups, and $h$ extra checks. Here $a$ no longer denotes the left residual. Let $P$ be the product of the prescribed local codes. For an erasure set $Z$ put
+\[
+ d(Z)=\dim P[Z]=\sum_i (|Z_i|-a)_+.
+\]
+Allow the $j$th extra row to be supported on $S_j$. The sets may overlap arbitrarily. Write $S_J=\bigcup_{j\in J}S_j$. We count unresolved field symbols by dimension, so that $u$ unresolved symbols give $q^u$ completions for consistent observations.
+
+\begin{thm}[An erasure formula and a deterministic construction]\label{thm:arbitrary}
+The simultaneous minimum of the unresolved dimensions is
+\begin{equation}\label{eq:permissions}
+ \nu(Z)=\max_{J\subseteq[h]}\{d(Z\setminus S_J)-h+|J|\}.
+\end{equation}
+It is attained over the given field if, in addition to the existence of the local checks,
+\[
+ q>\sum_{s=1}^{h}[z^s]\left(\sum_{t=1}^{R-a}\binom{R-1}{a+t-1}z^t\right)
+ \left(1+\sum_{t=1}^{R-a}\binom{R}{a+t}z^t\right)^{g-1}.
+\]
+For fixed $R,h$ the bound is $O(g^{h-1})$ and the construction takes polynomial time. Any code correcting all sets with $\nu(Z)=0$ has this same dimension on \emph{all} sets. For a systematic information subset $I$ its projection ambiguity is then exactly $\nu(Z)-\nu(Z\setminus I)$.
+\end{thm}
+\begin{proof}
+On $P[Z\setminus S_J]$ only $h-|J|$ rows can act. For attainment first use a sufficiently large extension. With $s-1$ rows already selected write $N(Z)$ for the current shortened dimension. An additional row on $S_s$ can reduce it by one exactly when $N(Z)>N(Z\setminus S_s)$. For each such $Z$ choose a shortened vector nonzero on $S_s$ and avoid the hyperplane orthogonal to that restriction. There are finitely many tests. The new dimensions are
+\[
+ \max\{N(Z)-1,N(Z\setminus S_s)\}.
+\]
+Expanding this recursion gives \eqref{eq:permissions} at every stage, with $s$ in place of $h$. For any $Z$, a maximal independent column subset in the resulting check matrix has size $|Z|-\nu(Z)$. Any other realization correcting all eligible sets preserves this independent subset, proving rigidity. The projection identity follows by taking the kernel of projection on the shortened code.
+
+We can now implement stage $s$ over the claimed field. Inductively the previous dimensions are optimal. Only sets correctable at stage $s$ need to be tested, by rigidity for that stage. Thus $d(Z)\le s$, and groups with at most $a$ erasures can be dropped because the local shortening there is zero. Each test needs at most one hyperplane. Order the coordinates and charge a hyperplane to its last nonzero coordinate. The number charged to a fixed coordinate is bounded by the displayed sum, counting reduced erasure sets containing it. Set the entries in order. Each charged test forbids just one value given previous choices. Unallowed positions stay zero. This proves the field and time claims. The bound can be conservative since many tests coincide.
+\end{proof}
+
+\paragraph{Systematic interpretation.}
+Choose $a$ local parity sites per group. Among the remaining slots choose $h$ distinct extra parity sites $p_j$. For arbitrary permission lists $T_j$ of information sites take $S_j=\{p_j\}\cup T_j$. The parity set is eligible by matching each reserved site to its row after eliminating the local parities. Each authorized coefficient is nonzero in an optimal realization. Indeed erase the local parity sites, all $p_i$ except $p_j$, and a single $x\in T_j$. The same matching now uses $x$ at row $j$, making this an eligible set. A zero coefficient would make it fail. This implements a prescribed incidence matrix between data writes and extra parity writes. Changes to local parities must be charged separately.
+
+\paragraph{Two pools.}
+Reserve $h_A,h_B\ge1$ extra sites in the two regions, with positive data dimension in each, and $h=h_A+h_B$. The right groups have $l_i$ inactive positions including the $a$ local parity sites and all their reserved sites. All remaining right positions have permission to change left parities. Put $L$ equal to the union of the inactive sets and $v(Z)=d(Z\cap L)$. Take the first $h_A$ rows on $L^c$ and the other $h_B$ unrestricted. These constraints exactly describe the allowed class. To see necessity eliminate local parities and put the extra rows in systematic form. A right update leaves the entire left region fixed exactly when it leaves the left reserved positions fixed. Conversely the first rows have no right reserved coefficients, so invertibility of the full reserved submatrix makes their left reserved block invertible. The parity set has $d=h,v=h_B$ and is eligible. Every permission is used at the optimum, as seen by erasing all local parities, all right reserved positions and the authorized site. Hence
+\begin{equation}\label{eq:pools}
+ \nu(Z)=\max(0,d(Z)-h,v(Z)-h_B).
+\end{equation}
+
+\begin{thm}[Balancing gives stochastic dominance]\label{thm:major}
+Fix the right reserved counts $r_i$ and allow $K$ ordinary data positions to change the left region. Start at $l_i=R$ and make $K$ unit reductions, each time reducing a largest entry among those above $a+r_i$. For every loss weight $w$ and every integer $u\ge0$, this maximizes the number of patterns with at most $u$ unresolved symbols, simultaneously. This holds over fields permitting attainment for the resulting mask. The left loss set and total number of right losses can also be conditioned on separately.
+\end{thm}
+\begin{proof}
+An additional permission cannot increase \eqref{eq:pools}. Consider two right groups with inactive counts $x\ge y+2$. Reclassify one inactive position in the first as active and one active position in the second as inactive, when allowed. Hold the losses outside the two groups fixed. The remaining tests are upper bounds on the sums of the two local residuals and of the two inactive residuals. Denote these bounds by $D,B$. Negative bounds leave nothing to prove.
+
+Call the two reclassified positions marked. On the unmarked positions let $p,q$ count inactive losses and $m$ count active losses in total. No marked loss gives no change. For a change in acceptance we must have
+\[
+ (p-a)_++(q-a)_+=B.
+\]
+If both $p,q<a$, neither mark increases this sum. If both are at least $a$, erasing both marks gives no change and the two single-mark cases cancel, since either contributes one to the total residual. In the remaining cases one count is $a+B$ and the other is $j<a$. An improvement is possible when the larger count is in the first group and the first mark is erased. A loss of acceptance is possible in the reverse orientation with the second mark erased. Compare the two cases for the same $j,m$ and either one or both marks erased.
+
+The number of ways to choose the unmarked inactive losses in the favorable orientation is at least the reverse number, since
+\[
+ \binom{x-1}{a+B}\binom yj\ge\binom y{a+B}\binom{x-1}j .
+\]
+This follows by cancelling factorials, including the zero cases by feasibility. In each orientation the larger-count group already has at least $a$ losses. If the two groups lose $s$ positions altogether, the total residual is $s-2a+(a-e)_+$ where $e$ is the number lost in the smaller-count group. Thus the full test requires only a lower bound on the active losses there, equal for the two orientations. In the favorable orientation this group has $R-y-1$ unmarked active sites, versus $R-x$ in the reverse one. Among $m$ choices from the same total, enlarging the designated subset can only help. Multiplying the two comparisons proves the exchange for every weight.
+
+The algorithm stops at a vector whose reducible entries exceed no other entry by more than one. Any feasible vector of the same sum can be brought to this form by these exchanges, decreasing the sum of squares each time. The terminal entries are their lower bounds clipped upwards to a common level or one higher. Their multiset is determined by the sum, and counts depend only on that multiset. This proves the claim.
+\end{proof}
+
+\begin{thm}[Opposite order for the priority projection]\label{thm:concentrate}
+Require each competing mask to correct every pattern allowed by \eqref{eq:pools}. Fix the number of permissions used, the reserved locations and $h_A=1$. Concentrate permissions by filling the right groups in decreasing order of their available data capacities, one group at a time. This maximizes the probability of every upper bound on priority ambiguity simultaneously, for uniform losses of any weight. One can even fix the left loss set and the right loss weight. For each $h_A\ge2,h_B\ge1$ neither order dominates for all such conditional comparisons.
+\end{thm}
+\begin{proof}
+Let $I$ denote the left information positions. For fixed left losses write $D$ for their residual, $D_0$ for the residual after deleting $I$, and $b$ for the right residual. The difference of the two nullities in Theorem~\ref{thm:arbitrary} is at most $u$ exactly when
+\[
+ D-D_0\le u\quad\text{or}\quad D+b\le h+u\quad\text{or}\quad D+b-v\le h_A+u .
+\]
+For $h_A=1$ the only case where the third test matters is $D=u+1,D_0=0$, and then it requires $b=v$. At $b\le h_B$ the second test already succeeds. We therefore count $b=v$ separately for each total loss weight and right residual.
+
+Fix the other right losses, retaining only cases where their residual equals their inactive residual. Compare two groups with inactive counts $(x+1,y)$ and $(x,y+1)$ for $R>x\ge y$. We need to count their patterns with residual equal to inactive residual and strictly above a fixed threshold, at each total size $s$. A group losing more than $a$ sites must lose only inactive sites. If both groups lose more than $a$, their combined residual is $s-2a$, the minimum possible. If the threshold excludes this case, only the contributions with one or zero heavily affected groups remain. The former are nondecreasing on concentrating because $\binom{x+1}j+\binom yj\ge\binom xj+\binom{y+1}j$ for each $j>a$. The latter are constant.
+
+Otherwise we can ignore the threshold entirely. The one-group polynomial is
+\[
+ f_l=(1+z)^l+C_l,\quad C_l=\sum_{j=0}^a\left(\binom Rj-\binom lj\right)z^j,\qquad
+ f_{l+1}-f_l=zT_l,\quad T_l=\sum_{j\ge a}\binom lj z^j.
+\]
+The desired difference of products is $z(T_x f_y-T_y f_x)$. The part $T_x C_y-T_y C_x$ is nonnegative coefficientwise because $T_x\ge T_y$ and $C_y\ge C_x$. The rest follows from
+\[
+ T_x(1+z)^y-T_y(1+z)^x
+ =\sum_{i\ge a>j\ge0}\left(\binom xi\binom yj-\binom yi\binom xj\right)z^{i+j}\ge0 .
+\]
+Filling the largest capacities first gives a vector of active counts whose largest $k$ entries sum to the maximum possible for each $k$. Such a vector majorizes every feasible vector. The pair inequality applies to the numerical counts independent of the labels. For completeness, from the target vector sorted decreasingly move one unit from the first surplus entry to the next deficit entry relative to the sorted competitor, and sort again. The gap is at least two, dominance is preserved, and the sum of squares decreases. Iterate to reach the competitor.
+
+For the converse take $a=1$, one left and two right groups, $R\ge\max(h_A+2,h_B+3)$, all right reserved sites in the first group, and compare active counts $(0,2)$ and $(1,1)$. Fix left losses including data with $D=h_A-1$ and take $h_B+3$ right losses. Only patterns wholly in one right group can fail the second test at $u=0$. The third then needs at most one active loss, so the split choice wins strictly. Instead take $D=h_A$ including a data loss and $h_B+2$ right losses. Again only one-group patterns matter. They now need zero active losses, so concentration wins strictly by the strict binomial second difference. These choices are feasible for every stated pair of budgets.
+\end{proof}
+
+\begin{thm}[When do additional permissions have diminishing returns?]\label{thm:returns}
+For any fixed distribution on physical losses, the reduction in expected nondecreasing convex cost of $\nu$ is a monotone submodular function of the permission set. This includes the average number of unresolved symbols. For $h_A=1$ the same holds for the gain in the probability of $\nu\le u$ for each $u\ge0$. Under uniform fixed-weight losses the corresponding optimal gains are concave in $K$.
+
+For every fixed $h_A\ge2,h_B\ge1$ there are families for which even the optimal uniform full-success count has a strictly larger second increment than first.
+\end{thm}
+\begin{proof}
+Fix $Z$. Granting permission at a lost inactive site reduces $v$ by one if its group currently has more than $a$ inactive losses. This condition can only disappear as permissions accumulate. The floor $\max(0,d-h)$ is fixed, so a unit reduction in $\nu$ can likewise only disappear. Convexity makes its saving nonincreasing. Average over patterns. For $h_A=1$ and $d\le h+u$ a failure of $\nu\le u$ requires $v=d=h_B+u+1$. It is cured by hitting any erased position in a right group with more than $a$ losses that is eligible for reclassification. Other patterns have constant outcome. This is a coverage function. Under uniform losses the nested choices in Theorem~\ref{thm:major} give the optimal values. Each next choice maximizes the marginal among the remaining sites by the exchange inequality and symmetry. Submodularity therefore gives the claimed concavity.
+
+For the converse take one left group and two right groups, $R=2a$ and $a$ sufficiently large. Put all right reserved sites in one group. At weight $3a+h$ a full success needs every group to lose at least $a$ positions and the total residual to equal $h$. The first two permissions optimally go in different right groups. The second difference at zero, $F(2)-2F(1)+F(0)$, is
+\[
+ \binom R{a+h_A-2}B_{h_B+2}-\binom R{a+h_A-1}B_{h_B+1},\qquad
+ B_s=\sum_{j=1}^{s-1}\binom{R-1}{a+j-1}\binom{R-1}{a+s-j-1}.
+\]
+Indeed both permissions must hit erased positions in groups of positive residual. With right residual $h_B+2$ both are necessary, whereas with $h_B+1$ either suffices. Other cases cancel. Dividing by $\binom{2a}a\binom{2a-1}a^2$ gives a limit of $(h_B+1)-h_B=1$, by fixed shifts of central binomial coefficients.
+\end{proof}
+
+\paragraph{Nonuniform workloads.}
+For the submodular gains, the standard greedy guarantee is $1-(1-1/K)^K$ of the optimum gain for $K\ge1$ \cite[Thm.~4.2]{nwf}. Indeed at each step the gap is bounded by the sum of at most $K$ remaining marginal gains. Exact optimization of full success for explicitly weighted losses is NP-hard even for fixed positive $h_A,h_B$. Use one right group per graph vertex, one candidate data site per vertex and a separate reserved pair of sites (local anchor and extra parity) in each of $h_B$ additional groups. Take $a=1,R=3$ and enough left groups. For each edge erase the anchor and candidate at its endpoints. For $h_A=1$ add $h_B-1$ fixed reserved pairs. The edge is recovered exactly when covered, giving Vertex Cover. For $h_A\ge2$ add all $h_B$ fixed reserved pairs and $h_A-2$ additional anchor--candidate pairs common to every edge, in separate groups. Recovery now requires both endpoints and every common candidate. With budget $k+h_A-2$, recovering $\binom k2$ edges for $k\ge2$ is equivalent to Clique \cite{karp}. All patterns in either reduction have equal weight. The field bound in Theorem~\ref{thm:arbitrary} is polynomial for these fixed parameters.
+
+\begin{thm}[A single test weight and its worst-case sharpness]\label{thm:window}
+Assume $h$ independent extra checks on the local product are possible with the allowed row supports. At fixed permissions, meeting the full count bound at any single weight
+\[
+ h+a\min(g,h)\le w\le ag+h
+\]
+forces \eqref{eq:permissions} on all patterns, including every projection test. For $g_A\ge h$ in the two-pool model with positive data dimension in each region, the lower endpoint cannot in general be reduced.
+\end{thm}
+\begin{proof}
+An eligible set has $d\le h$. Delete its groups with at most $a$ losses, leaving at most $\min(g,h)$ groups and size at most $h+a\min(g,h)$. In a sufficiently large optimal realization its columns extend to an independent set of any size up to $ag+h$. Equality at $w$ forces every eligible set at that size to pass. The deleted losses impose no further obstruction. Rigidity in Theorem~\ref{thm:arbitrary} now applies.
+
+For sharpness take one local minimum word in each of $h$ distinct left groups, arranged so their union $Y$ contains a data position. Their sum $x$ has weight $h(a+1)$ and $d(Y)=h$. Impose the additional requirement that every extra row annihilate $x$. For any eligible $Z$ not containing $Y$, the projection of $x$ outside $L$ is independent of the projection of $P[Z]$, since it is nonzero at a missing left position. Thus any private functional restricted to $P[Z]$ can be extended to kill $x$ while still vanishing on $L$. The unrestricted rows admit the same extension. Every such $Z$ can therefore still pass simultaneously over a large field by avoiding finitely many nonzero minors in the constrained row spaces. This includes the systematic parity set. The authorized-site tests above omit all left reserved sites and all left data, hence also omit a nonzero coordinate of $x$. The mask is unchanged. Yet $Y$ fails. In particular tests at all smaller weights taken together are insufficient.
+\end{proof}
+
+\paragraph{Byte verification and counterexamples.}
+The script \file{general.py} selects check rows over $\F_{256}$ and checks all subsets by independent generator ranks in nine two-pool examples and three nonnested permission matrices. On selected erasures the recovery routine expresses each requested systematic column as a linear combination of live columns and checks the resulting operator on the entire message basis. For $R=4,a=1$ and extra parity counts $(2)$ on the left and $(1,0)$ on the right, the optimal six-loss full counts at budgets zero through two are $208,388,586$. The increments are $180$ and $198$. For left counts $(1,2)$ and right counts $(1,0)$, changing active counts from $(0,2)$ to $(1,1)$ increases priority successes among seven losses from $11\,417$ to $11\,420$, but reduces them among eight losses from $11\,982$ to $11\,907$. No conditioning on the left is needed for this reversal. The forced word example has $R=3,a=1,h=3$ and first disagrees at weight six. In addition, $495$ local exchanges through $R=11$ pass $2\,367\,585$ joint threshold comparisons. The independent checks in \file{workload.py} include $28\,672$ graph cases and $115\,668$ submodularity comparisons. For the earlier field results \file{palette.py} checks 90 packings and 133 local parameter pairs. At $R=16$ a byte supports sixteen left groups and two ordinary groups with active counts $(2,0)$, using all 256 finite slopes.
+\subsection{Bounds without linearity}
+In this subsection only, allow arbitrary functions on an alphabet of size $Q$. The $k=g(R-a)-h$ information positions are independent, any $R-a$ symbols in one group determine its other symbols, and each extra parity $p_j$ is a function of its authorized inputs $T_j$ alone. We do not assume that a field of order $Q$ exists. Use $S_j=\{p_j\}\cup T_j$ in \eqref{eq:permissions}. A pattern is eligible when $\nu=0$. Call a code maximally recoverable for these permissions if it corrects every eligible pattern. The conclusion below places such codes among almost affine codes in the sense of \cite[Def.~9]{almost}.
+
+\begin{thm}[Projection sizes forced by write permissions]\label{thm:nonlinear}
+On erasing $Z$ there are at most $Q^{k-\nu(Z)}$ distinct observations. For uniform inputs even the best full-message guess succeeds with probability at most $Q^{-\nu(Z)}$. Under maximal recoverability, every possible observation has exactly $Q^{\nu(Z)}$ completions, with precisely $Q^{\nu(Z)-\nu(Z\setminus I)}$ possible values on any requested subset $I$ of coordinates, all equally frequent.
+\end{thm}
+\begin{proof}
+Fix $J\subseteq[h]$. Reveal also $S_J$ to the observer. The entries of $S_J$ have at most $Q^{|S_J|-|J|}$ possible assignments, since they include the inputs of those $|J|$ checks. In a group with $s_i$ revealed sites from $S_J$ and $e_i$ sites erased outside $S_J$, the other observations have at most
+$Q^{\min(R-a,R-e_i)-s_i}$ possibilities for each assignment. Indeed $s_i\le R-a$, and these sites extend to a determining set of size $R-a$. Multiplying gives the exponent $g(R-a)-|J|-d(Z\setminus S_J)$. Minimize over $J$. One guess per observation proves the probability bound.
+
+Use an auxiliary optimal linear realization over any sufficiently large field, irrespective of $Q$. Such local MDS constraints exist, for example by Vandermonde evaluation. The known coordinates outside $Z$ contain $k-\nu(Z)$ independent generator columns. Extend them to an information set of size $k$ in that realization. Its complement is eligible, so in our possibly nonlinear code the $k$ symbols on this information set determine the entire message. They thus run through every possible $k$-tuple once. The independent subset alone gives the upper bound number of observations, with $Q^{\nu(Z)}$ completions each. Further observed symbols cannot split a fiber. Apply the result again after revealing $I$ to obtain the last assertion.
+\end{proof}
+
+In the two-pool setting take each left reserved symbol to depend on all left data and the authorized right positions, and each right reserved symbol on all data. Formula~\eqref{eq:permissions} reduces to \eqref{eq:pools} also in this systematic description. For a nonempty selection of only left checks the remaining local dimension is at most $v+h_A-|J|$ with equality at all left checks. Selecting any right check leaves only local and unselected reserved positions, giving at most $h-|J|$. Hence the balancing bound also optimizes the full guessing probability for uniform messages whenever the target linear construction fits. The concentration conclusion holds within the entire maximally recoverable class. The single-weight certification argument extends because eligibility and extension of independent sets may be tested in the auxiliary linear realization.
+
+\begin{thm}[Exact alphabet threshold for four-site XOR groups]\label{thm:xornonlinear}
+Take symbols in the additive group of binary strings of fixed length, so $Q$ is a power of two. With one XOR per four-site group and one extra parity per region, the necessary and sufficient condition of Corollary~\ref{cor:four} is unchanged even for nonlinear global parity functions.
+\end{thm}
+\begin{proof}
+Sufficiency follows from the linear construction. Let $C$ be a maximally recoverable code. Inside the ambient XOR product of size $Q^2|C|$, associate to each within-group pair $e$ the set $N_e$ of words obtained from a codeword by adding the same nonzero string at both endpoints. Since every pair is correctable, $N_e$ avoids $C$ and has size $B=|C|(Q-1)$. Distinct such sets are disjoint whenever the union of their pairs is eligible, because a collision gives two codewords agreeing outside that union. Call a pair forced when both sites are inactive in a right group. Only two forced pairs can collide across groups.
+
+Forced pairs in different groups have identical neighbor sets. Indeed erasing both pairs gives $Q$ completions by Theorem~\ref{thm:nonlinear}. Within a fiber, the difference at one endpoint of either pair takes all $Q$ values, because the two changes on that pair must agree by XOR and the other pair alone is correctable. This identifies the two neighbor sets. In particular, if two groups contain forced pairs, the common forced neighbor set avoids every unforced neighbor set by using a representative in a different group.
+
+Every left group and every fully active right group supplies $3B$ neighbors on three edges incident to one vertex, with no overlap by the triple test. A right group with one active site gives $3B$ by using that site as center. Its forced neighbors also avoid these edges even if there is no second group with a forced pair. Indeed a fully erased group of this type has the same fiber size $Q$ as its inactive triple, so its active site cannot change between two codewords agreeing off that group.
+
+Consider a right group with two active sites and a forced pair available in some other group. All five unforced edges together give at least $4B$ neighbors. Any overlap inside the group requires disjoint edges because every triple is eligible. The only possibilities are the two partitions into cross pairs, each connecting an active to an inactive position. Two different codewords agreeing off the group cannot realize both partitions. Otherwise, by XOR, their four coordinate differences would all be the same nonzero string. This would also give an overlap of the active pair with the forced pair, already excluded. At most $Q-1$ other codewords agree with a given codeword off this group, by the triple test. Each unordered pair of codewords gives at most two overlapping neighbors, one for each side of its single possible partition. The total number of duplications is thus at most $B$, as asserted.
+
+If $\delta=0$, include one forced neighbor set, which exists at the reserved right pair. Along with $C$ the disjoint counts give
+\[
+ Q^2|C|\ \ge\ |C|+\big(1+3g_A+3(n_1+n_3)+4n_2\big)B.
+\]
+When $\delta=1$ the exceptional group contributes $3B$ by its star alone, with no separate forced set counted. This subtracts $2B$ from the right side. Division by $B$ proves exactly the stated criterion.
+\end{proof}
+
+\paragraph{Nonadditive check.}
+The script \file{nonlinear.py} uses one group per region, two copies of a four-letter construction, and a nonlinear offset from the first layer into the second left parity and its XOR anchor. The right extra parity does not need this offset. Once the first layer is recovered the offset can be removed from the surviving second layer. The code contains zero and is not closed under XOR. The script enumerates $65\,536$ messages for all 256 erasure sets, including priority fiber counts, and checks four disjoint neighbor sets directly. The two cross partitions are also checked separately on nonzero XOR differences through alphabet size 64.
+\subsection{Exact alphabets beyond subfield group sizes}\label{sec:packing}
+Write $Q=2^m$ and retain one XOR per group and one additional check per region. All the lower bounds here allow nonlinear global functions. A full group means a left group or a right group with $R-1$ active sites. A single active site means exactly one permitted ordinary data position, and a passive group has none. As before the distinguished right group has at least two inactive sites. Define
+\[
+ c(R)=\begin{cases}R-1&R\text{ even},\\R&R\text{ odd}.\end{cases}
+\]
+Let $F_*$ count full groups, $P_*$ count right groups with $1\le k_i\le R-2$, and $M=F_*+P_*$. Our target is simultaneous recovery on every pattern eligible in Theorem~\ref{thm:rev}.
+
+\begin{lem}[Direction count without assuming directions]\label{lem:packinglower}
+Necessarily
+\[
+              c(R) F_*+(R-1)P_* \le Q+1 .
+\]
+Replace $Q+1$ by $Q$ if there is a passive group, two groups with forced pairs, or a right group with a single active site.
+\end{lem}
+\begin{proof}
+Use the neighbors $N_e$ and unit $B$ of Theorem~\ref{thm:xornonlinear}. In a full group the edges through any particular neighbor form a matching by the triple test. The union thus has size at least $\binom R2 B/\lfloor R/2\rfloor=c(R)B$. In each partially active group use a star at an active site. Its $R-1$ edges have disjoint neighbor sets. All contributions are disjoint across groups. The available space outside the code is $(Q+1)B$.
+
+A forced edge in a passive group gives an additional unit. With two groups containing forced edges their forced sets coincide by the same fiber proof as for four sites, providing a representative outside each contributing group. Finally, if the unique group with forced edges has a single active site, erasing the whole group and erasing just its $R-1$ inactive sites both give ambiguity exponent $R-3$ by Theorem~\ref{thm:nonlinear}. Hence codewords agreeing outside that group agree at the active site. Its forced neighbors cannot coincide with any star neighbor.
+\end{proof}
+
+\begin{lem}[Packing punctured affine spaces]\label{lem:punctured}
+Let $r\ge2$, $s\mid r$, $s\mid m$ and $r\le m$. One can pack $\lfloor 2^m/(2^r-1)\rfloor$ disjoint affine spaces of binary dimension $r$, each with one point removed, in $\F_{2^m}$. The underlying vector spaces may be chosen linear over $\F_{2^s}$.
+\end{lem}
+\begin{proof}
+Split off an $r/s$-dimensional summand over the small field and use every coset, deleting its unique intersection with the complementary summand. Repeat in that complement. This is optimal by counting, since
+$\lfloor 2^m/(2^r-1)\rfloor=2^{m-r}+\lfloor 2^{m-r}/(2^r-1)\rfloor$.
+Here and below $r\ge2$, so the final smaller space has fewer than $2^r-1$ points.
+\end{proof}
+
+\begin{thm}[Sharp XOR alphabets for three types of groups]\label{thm:packing}
+Suppose every right group is passive, has a single active site, or is full. The exact criterion is
+\begin{equation}\label{eq:pack}
+                   c(R)F_*+(R-1)P_*\le Q
+\end{equation}
+in each of the following families:
+\begin{enumerate}
+\item $R=2^r$ or $2^r-1$, $r\ge2$, for arbitrary $m$.
+\item $c(R)$ divides $Q-1$ or $Q+1$.
+\end{enumerate}
+The inequality is necessary for every $R\ge3$. Whenever sufficient here it is attained by scalar linear checks. In particular for zero reverse budget the exact number of full left groups allowed is $\lfloor Q/c(R)\rfloor$, independently of the number of right groups.
+\end{thm}
+\begin{proof}
+Necessity follows from Lemma~\ref{lem:packinglower} and the distinguished right group. Under \eqref{eq:pack} one has $Q\ge R$ by $F_*\ge1$ and parity. We allocate disjoint sets of $c(R)$ finite slopes for the full groups.
+
+For the first family use Lemma~\ref{lem:punctured} with $s=1$. For a punctured block $a+(U\setminus\{0\})$, take
+\[
+                     (x,x^2+ax),\qquad x\in U .
+\]
+For odd $R$ omit one point. A pair has slope $a+x+y$. No triple is collinear. Each nonzero difference survives a deletion since it occurs on $2^{r-1}$ disjoint pairs.
+
+For the second family we use the classical hyperconic constructions reviewed in \cite[Thms.~5--6]{hyper}. Write $c=c(R)$. When $c\mid Q-1$, take a subgroup $T$ of $\F_Q^\times$ of order $c$. For each multiplicative coset $bT$ use the points $(u,b/u)$ for $u\in T$. Include the origin for even $R$. The chord slopes are $b/(uv)$ and the slopes to the origin are $b/u^2$. At a fixed vertex all are distinct, and all $c$ directions occur since any product in $T$ has a representation by two distinct factors. The odd integer $c\ge3$ does not divide $Q$, so there are enough cosets.
+
+When $c\mid Q+1$, identify the affine plane with $\F_{Q^2}$. The direction of a nonzero difference $w$ is $w^{Q-1}$ in the cyclic norm-one group of order $Q+1$, since the kernel is $\F_Q^\times$. Use its subgroup $T$ of order $c$, taking points $bu$ for $u\in T$ and adjoining zero for even $R$. Chords and radii have directions $b^{Q-1}/(uv)$ and $b^{Q-1}/u^2$ respectively. Again the vertex tests hold. By varying $b$ we obtain all direction cosets. Omit the coset containing the vertical direction. Exactly $\lfloor Q/c\rfloor$ others remain.
+
+For each single active site choose $R-1$ arbitrary unused finite slopes $u$. Use $(1,0)$ and the vertical points $(0,u)$. For passive groups use any $R$ distinct vertical points. In each right group place the anchor, and also its reserved site if present, among the inactive points. For a full right group the anchor is its unique inactive point. Translate anchors to zero and normalize the two reserved directions as in Theorem~\ref{thm:rev}. This preserves the mask. Every eligible triple and pair of pairs now passes.
+\end{proof}
+
+\begin{cor}[Intermediate permissions]\label{cor:packmask}
+For $R=2^r$, $r\ge2$, allow arbitrary mixtures of the preceding types and groups with $k_i=2^{s_i}-1$ where $1<s_i<r$. For the intermediate sizes assume either $r\mid m$, or every such $s_i$ divides both $r$ and $m$. Then the exact condition, even allowing nonlinear global checks, is
+\[
+                              M(R-1)\le Q .
+\]
+\end{cor}
+\begin{proof}
+The only gap in Lemma~\ref{lem:packinglower} would require equality $M(R-1)=Q+1$. For $r\ge3$ this is impossible since $2^{m\bmod r}+1<2^r-1$. When $r=2$ there are no intermediate sizes. If $r\mid m$, the construction of Theorem~\ref{thm:submask} suffices since $R-1$ divides $Q-1$.
+
+Otherwise use Lemma~\ref{lem:punctured} with $s$ the least common multiple of the intermediate $s_i$, taking $s=1$ for an empty list. Use the previous construction for full groups. In a block $a+(U\setminus\{0\})$ for an intermediate size first scale $U$ by the inverse of any nonzero member to contain $1$, obtaining $U'$. Put $L=\F_{2^{s_i}}\subseteq U'$. Use points
+\[
+ (1/t,t)\ (t\in L^\times),\qquad
+ (0,b)\ (b\in (U'\setminus L)\cup\{0\}).
+\]
+The slopes $tu$ between active points and $t(t+b)$ to inactive ones lie in $U'\setminus\{0\}$ by $L$-linearity. At an active point equality of these two slopes would require $b=t+u\in L^\times$. At an inactive point equality for distinct $t,u$ would require the same. Undo the scaling on slopes by scaling ordinates, then shear by $a$. Finish as in Theorem~\ref{thm:packing}.
+\end{proof}
+
+For byte symbols this permits 36 full groups of length seven or eight with an arbitrary positive number of passive right groups. The same field permits four nonpassive groups of length 64 including groups with three active sites. Neither 3 nor 6 divides 8. The cyclic case also covers lengths 17 and 18 over a byte. The script \file{packing.py} implements both cases including the norm-one group in a quadratic extension. It verified the normalized reserved columns, write masks, triple tests and cross-group direction tests on 197 configurations with 2,821 groups and 797,244 unordered local pairs. This includes a tight byte example of length seven with 34 full groups and three single active sites in separate groups, using all 256 finite slopes. These are alphabet guarantees. They do not assert a latency advantage or classify all masks.
+\subsection{Changing the local dimension without changing the direction test}\label{sec:dualpack}
+We return to \eqref{eq:pools} with $h_A=h_B=1$. Write $d=R-a\ge2$ for the number of free symbols in a local MDS group before the two global checks. Assume $a\ge1$. A full group now means a left group or a right group with all $d$ sites outside the local parities active. A single group in this subsection has one active site. The remaining right groups are passive. Denote the counts of full and single groups by $F_*,P_*$. In particular the distinguished right group is single or passive. The local codes may be designed. For nonlinear lower bounds require the code to be contained in a product of local MDS sets of size $Q^d$, each projecting bijectively on any $d$ coordinates.
+
+\begin{thm}[A packing obstruction for general local redundancy]\label{thm:johnson}
+For $d\le n$, put
+\[
+  J(n,d)=\frac{\binom{n}{d-1}}{A(n,4,d-1)},
+\]
+where $A(n,4,w)$ is the largest number of $w$-subsets with pairwise symmetric differences of size at least four. For arbitrary alphabets and possibly nonlinear local and global functions, maximal recovery requires
+\begin{equation}\label{eq:johnson}
+          F_* J(R,d)+P_*J(R-1,d)\ \le\ Q.
+\end{equation}
+In particular $J(n,2)=n$, $J(n,3)=c(n)$ for $n\ge3$, and $J(n,d)=J(n,n-d+2)$.
+\end{thm}
+\begin{proof}
+Inside the product of local sets, associate to an $(a+1)$-set $e$ in one group all neighbors obtained from codewords by changing just that group while keeping its $d-1$ coordinates off $e$ fixed. Each codeword gives $Q-1$ choices, all differing on every coordinate of $e$ by the local MDS property. Erasing $e$ is eligible, so the sets of choices for distinct codewords are disjoint. Their union has size $B=|C|(Q-1)$ and avoids $C$. As before, two different supports giving the same neighbor must have ineligible union.
+
+In a full group use every $e$. In a single group use those $e$ containing the active site. Their complements are all $(d-1)$-subsets of $n=R$ or $R-1$ positions, respectively. For a given neighbor these subsets have pairwise symmetric differences of size at least four. Otherwise the union of the two erased sets has size $a+2$ and is eligible, also in a single group since the active site belongs to the union. Counting incidences gives at least $J(n,d)B$ distinct neighbors. These contributions are disjoint across groups.
+
+One more unit $B$ comes from a support of size $a+1$ avoiding the active site in the distinguished right group. In a single group this unit is disjoint from the ones counted there. Indeed erasing the whole group or just its inactive sites gives exponent $d-2$ in \eqref{eq:pools}, so codewords agreeing off the group have the same active symbol by Theorem~\ref{thm:nonlinear}. Distinct groups again pass the union test for all counted supports. The available volume is $(Q+1)B$, proving \eqref{eq:johnson}. The evaluations of $J$ follow from singletons, matchings and complementation.
+\end{proof}
+
+\paragraph{Local linear description.}
+Use a linear $[n,d]$ MDS code $A$ and a surjective map $H:A\to\F_Q^2$ for the contribution to the global checks. Require its kernel $B_0$ to be $[n,d-2]$ MDS, with the zero code allowed for $d=2$. Each set $S$ of $d-1$ surviving positions leaves a line of undetermined local words. Its nonzero image under $H$ defines a direction. Write $V$ for the vertical direction. We call the set of directions the palette of this pair. The kernel condition is precisely injectivity on every residual plane after $d-2$ positions survive, since every such plane has dimension two.
+
+\begin{thm}[Deletion and duality]\label{thm:deletion}
+For $Q\ge R$ scalar linear maximal recovery is equivalent to the existence of pairs as above with mutually disjoint palettes avoiding $V$, of length $R$ for every full group and length $R-1$ for every single group, all of local dimension $d$. Passive groups cost no palette. In the palette problem any individual pair of length $n$ and dimension $d$ may be replaced by one of dimension $n-d+2$ with exactly the same directions.
+\end{thm}
+\begin{proof}
+In a full group every residual plane must be resolved. Every line must avoid $V$ by comparison with an inactive support in the distinguished right group. In a single group the first component $H_1$ must be a multiple of the active coordinate, by systematic elimination of the local checks. This multiple is nonzero since a plane obtained by erasing that site and $a+1$ others must be resolved. Scale that coordinate to equal $H_1$ and puncture it. This leaves dimension $d$, since $a\ge1$. With $d-2$ survivors among the remaining positions the original erased set was eligible. Thus the punctured kernel is MDS. Each residual line of the punctured pair has nonzero first component by the original MDS property. All stated disjointness conditions follow by erasing one line support in each of two groups.
+
+Conversely append $H_1$ as the active coordinate to each shorter pair. This gives an MDS code since on the line determined by any $d-1$ of the old positions, $H_1$ is nonzero. When the appended coordinate survives, a residual line maps to $V$ and is not killed by $H$, because the other $d-2$ survivors determine words of $B_0$. No plane with this coordinate surviving needs to be resolved. For a passive group evaluate polynomials of degree below $d$ at $R$ distinct labels, mapping just the coefficient of degree $d-1$ to the vertical direction. Every residual line has nonzero image. This also constructs passive groups when $Q=R$. All eligible planes and pairs of lines now pass. The reserved positions can be solved systematically since those erasures together with the local parity sites are eligible. In full right groups the first component is nonzero on each systematic unit by the palette condition.
+
+For duality use $A'=B_0^\perp$ with kernel $B'=A^\perp$. Both are MDS by complementary minors. The dot product gives a perfect pairing between $A/B_0$ and $A'/B'$. A word vanishing on $S$ pairs to zero with one vanishing on its complement. The latter complement has size $n-d+1$, the required survivor count in $A'$. Their two nonzero quotient directions are annihilators of each other. A fixed change $(x,y)\mapsto(y,-x)$ on the dual coordinates identifies these with the original directions. This proves equality of palettes.
+\end{proof}
+
+\begin{cor}[Two or three local degrees of freedom]\label{cor:smallD}
+The following alphabet tests are exact, with scalar linear attainment and the lower bounds of Theorem~\ref{thm:johnson}.
+\begin{enumerate}
+\item For $d=2$ and any prime power $Q$, all feasible right masks are allowed and the test is
+\[
+                       R F_*+(R-1)P_*\le Q.
+\]
+\item For $d=3$, $Q=2^m$ and $R=2^r\ge4$, the test is $(R-1)(F_*+P_*)\le Q$ for the three group types above. With $P_*=0$ the test is $c(R)F_*\le Q$ for every length in Theorem~\ref{thm:packing}.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+For dimension two assign arbitrary disjoint sets of $R$ or $R-1$ finite directions. Let $H$ be the identity on the two message symbols and use one coordinate form for each direction with that kernel. Distinct kernels give the MDS property. For dimension three, duality reduces each pair to dimension $n-1$. Use the XOR groups of Theorem~\ref{thm:packing} before reserved normalization. When $R=2^r$ the same punctured affine block serves either length $R$ or length $R-1$ by omitting one point in the latter. In all cases the inequality implies $Q\ge R$.
+\end{proof}
+
+\paragraph{Unrestricted comparison.}
+With two unrestricted global checks and all groups full there is no reserved vertical unit. The same count gives $gJ(R,d)\le Q+1$. For $d=2$ this recovers the linear bound in \cite[Cor.~4]{cai} and the projective line gives equality whenever $gR=Q+1$ over a field. For $d=3$ or $R-1$ and binary-extension alphabets the condition $gc(R)\le Q+1$ is exact in the families of Theorem~\ref{thm:packing}. If $gc(R)\le Q$ the construction already works. At equality with $Q+1$, use every norm-one coset including the one containing the vertical direction. No division by a zero abscissa is needed in the plane description. These comparisons assume positive data dimension.
+\subsection{Exact symbol width at arbitrary local redundancy}\label{sec:width}
+We keep the three permission types and both global checks. The next construction need not find extremal arcs or compute constant-weight packing numbers. It uses the two highest coefficients of ordinary evaluation polynomials.
+
+\begin{thm}[Binary width for every $2\le d<R$]\label{thm:width}
+Put $M=F_*+P_*$ and $b=2^{\lceil\log_2 R\rceil}$. For an alphabet of size $Q=2^m$ a necessary condition is
+\[
+       L:=F_*\max(d,R-d+2)+P_*\max(d,R-d+1)\le Q .
+\]
+A sufficient condition is $Mb\le Q$. In particular, when $R=2^r$ and $M=2^u$, the exact minimum is
+\[
+                          m_{\min}=r+u
+\]
+for \emph{every} local dimension $d$, even allowing nonlinear MDS sets and nonlinear checks. For $R=2^r$ and arbitrary $M$, the sufficient width exceeds the minimum by at most one bit. It is exact whenever $L>2^{\lceil\log_2(MR)\rceil-1}$.
+\end{thm}
+\begin{proof}
+For $w=d-1$ no two members of a distance-four family can contain the same $(w-1)$-set, nor can two be contained in a common $(w+1)$-set. Double counting gives $J(n,d)\ge\max(n-w+1,w+1)$, proving the lower bound by Theorem~\ref{thm:johnson}. In particular $L>MR/2$, including single groups.
+
+Choose an additive binary subspace $U\subseteq\F_Q$ of size $b$. Allocate a separate coset $a_i+U$ to every full or single group. In the length $n=R$ or $R-1$ problem of Theorem~\ref{thm:deletion}, evaluate
+$f(X)=\sum_{j=0}^{d-1} f_j X^j$ at $n$ distinct elements of $U$. Use the map
+\[
+                H_i(f)=(f_{d-1},\,f_{d-2}+a_i f_{d-1}) .
+\]
+The kernel is MDS. For $d-1$ surviving labels $S$ the remaining line is spanned by $\prod_{x\in S}(X-x)$, whose image has slope $a_i+\sum_{x\in S}x$. Thus all directions lie in the assigned coset. Append the leading coefficient at the single active site and complete passive groups as before. This proves sufficiency. For powers of two $M,R$, the strict lower bound excludes the next smaller binary alphabet. For arbitrary $M$ and $R$ a power of two, rounding the strict bound gives the remaining assertions.
+\end{proof}
+
+\begin{cor}[Unequal group lengths]\label{cor:hetero}
+Allow different lengths $R_i$ and local dimensions $2\le d_i<R_i$. For each full or single group put $n_i=R_i$ or $R_i-1$, respectively. Write $T=\sum_i 2^{\lceil\log_2 n_i\rceil}$ over those groups. It suffices that $Q\ge T$ and $Q\ge\max_i R_i$. It is necessary that $Q\ge\sum_i J(n_i,d_i)$. If each nonpassive length $R_i$ is a power of two, $T$ is a power of two and no passive group exceeds $T$, the exact minimum binary alphabet size is $T$.
+\end{cor}
+\begin{proof}
+Each group uses its own redundancy $a_i=R_i-d_i$ in the two sums $d(Z),v(Z)$. The projection-size proof of Theorem~\ref{thm:nonlinear} uses $d_i$ and $a_i$ independently in each factor, with total dimension $\sum_i d_i-2$. Its auxiliary linear realization still exists by the same finite list of determinant tests, since local shortenings are a direct sum. The neighbor count and the deletion proof are likewise local. For sufficiency write the field as $m$ binary coordinates. Assign aligned consecutive intervals of lengths $2^{\lceil\log_2 n_i\rceil}$ in nonincreasing order starting at zero. Every interval starts at a multiple of its length, so it is a coset of the subspace on the low bits. Use the preceding evaluation construction in each. In the final case $T=\sum_i R_i$ over nonpassive groups, while the lower bound is strictly above $T/2$.
+\end{proof}
+
+The exactness here concerns the smallest \emph{binary symbol width}, not equality of the unrounded counting and construction bounds. The local dimensions can differ. For example, nonpassive lengths $32,16,8,8$ require exactly six bits even when the four local dimensions are independently chosen in their admissible ranges. One may add any number of passive groups of lengths up to 64, respecting the reserved positions. These results require the stated group types. In particular an arbitrary number of intermediate permissions per group has not been treated by this argument.
+\subsection{Arbitrary numbers of permitted positions in a group}\label{sec:masks}
+We now remove the three-type restriction. All priority coordinates and precisely the permitted ordinary data coordinates are called active. In the right region $L$ is the inactive set, including all local and reserved parity positions. We use the systematic interpretation of \eqref{eq:pools}. The active priority coordinates include the local parity sites because a priority-only check may be changed by any linear combination of the local checks. Let $k_i$ denote the active count in the right group $i$, so $0\le k_i\le d_i=R_i-a_i$. Use $d(Z)$ for the aggregate local shortening dimension as before. The meaning of $d_i$ is local dimension, with $2\le d_i<R_i$ throughout.
+
+\begin{prop}[Necessary width with arbitrary masks]\label{prop:masklower}
+Take one extra parity in each region and allow nonlinear local MDS sets and nonlinear global checks. Omit passive groups. Set $n_i=R_i$ for left groups and for $k_i=d_i$, and $n_i=R_i-1$ otherwise. Then
+\[
+ \sum_i \max(d_i,n_i-d_i+2)\ \le\ \sum_i J(n_i,d_i)\ \le\ Q+\epsilon ,
+\]
+where $\epsilon=0$ if there is a passive right group, two right groups with $k_i<d_i$, or a right group with $k_i=1$. Otherwise $\epsilon=1$. If the nonpassive lengths are powers of two with sum $T$ also a power of two, a binary alphabet must still have size at least $T$.
+\end{prop}
+\begin{proof}
+For a partially active group choose one active position and count supports containing that position, exactly as in Theorem~\ref{thm:johnson}. Any union used in its distance-four argument is eligible. The neighbors from different groups are disjoint. This proves the $Q+1$ bound. The extra unit from a passive group or a group with $k_i=1$ works as before. If two groups each admit an entirely inactive $(a_i+1)$-set, choose one in each group. Their neighbor sets coincide. Indeed the joint erasure has $Q$ completions per observation by Theorem~\ref{thm:nonlinear}, and each of the two local choices specifies the other uniquely since either single erasure is eligible. Thus an off-code neighbor obtained by changing one group is also obtainable from another completion by changing the other group. Use the representative in a different group to separate this unit from any counted neighbor. Finally each summand in the first sum exceeds $R_i/2$ by at least one for even $R_i$. With two or more terms this excludes $Q=T/2$ even allowing $\epsilon=1$. A single term means only the left group contributes and a passive right group exists.
+\end{proof}
+
+The lower bound does not by itself show that intermediate masks attain $Q=T$. We give a separate construction. It permits several extra checks per region, may use larger alphabets, and can keep a prescribed set of unrestricted checks. In contrast to a direction test it only requires calculations on short local words over a base field.
+
+\begin{thm}[Completion with fixed unrestricted checks]\label{thm:mooremask}
+Let $h_A,h_B\ge1$, $h=h_A+h_B$. Use local linear MDS codes over $D=\F_q$ and fix $h_B$ unrestricted rows $B$ over $D$ that are maximally recoverable on the local product without permission restrictions, i.e., they resolve every $Z$ with $d(Z)\le h_B$. Let $k$ be the number of active coordinates, $P$ projection onto them, and $K=\F_{q^\ell}$. For each eligible $Z$ ($d(Z)\le h$, $v(Z)\le h_B$), define the $D$-space
+\[
+     E_Z=P\{x:\ x\text{ is locally valid},\ \operatorname{supp}x\subseteq Z,\ Bx=0\}
+     \ \subseteq D^k .
+\]
+Choose a $D$-linear map $\phi:D^k\to K$ with coefficient vector $\eta$. Append $h_A$ rows on the active coordinates with coefficients $\eta_j^{q^s}$, $0\le s<h_A$. This attains \eqref{eq:pools} simultaneously if and only if
+\begin{equation}\label{eq:avoidmask}
+                \ker\phi\cap E_Z=0\quad\text{for every eligible } Z .
+\end{equation}
+The least extension degree for these Moore completions is the minimum codimension over $D$ of a subspace meeting every $E_Z$ trivially. For $h_A=1$ this is the exact degree for \emph{all} linear completions keeping the specified $B$ and local checks, up to adding local rows.
+\end{thm}
+\begin{proof}
+On a local shortening of dimension $d(Z)$ the rank of $B$ is $\min(h_B,d(Z))$, by reducing the erasure one unit at a time to $h_B$ if needed. Projection $P$ is injective on its kernel since $v(Z)\le h_B$. Thus $\dim_D E_Z=(d(Z)-h_B)_+\le h_A$ for eligible $Z$. Passing to $K$ extends this kernel and projection without changing their dimensions. On a $D$-basis of the kernel the new checks form a Moore matrix on the images under $\phi P$. Full column rank is equivalent to \eqref{eq:avoidmask}. Theorem~\ref{thm:arbitrary} gives the simultaneous formula. Every subspace of codimension at most $\ell$ is the kernel of such a map. With one new row all possible active coefficients have this form. The systematization is valid because the reserved sites together with the local parity sites are eligible. In particular the $h_A$ rows can solve the left reserved block independently of the right reserved values.
+\end{proof}
+
+\paragraph{Short local maps.}
+For a local group with $a$ checks and labels $x_j\in D$ all distinct, use the local equations
+\[
+                   \sum_j x_j^p z_j=0,\qquad 0\le p<a.
+\]
+Suppose $h$ is fixed. We need a linear map on the active positions that detects the relevant words supported on at most $a+h$ positions. The output is a short vector over $D$. We give the precise lengths since a loss of one coordinate here can change the required alphabet substantially.
+
+\begin{lem}[Restricted moments]\label{lem:moments}
+Let $z$ satisfy the local equations over $D$, have weight at most $a+h$, and have a nonzero active part.
+\begin{enumerate}
+\item With no further assumptions, a map with $\min(k_i,h+\lfloor a/2\rfloor)$ outputs suffices in a partially active group. For a full group use $\min(d_i,h)$ outputs.
+\item Suppose in addition that when the weight is $a+h$ the moment of order $a$ vanishes. For a full group assume $q>R_i$ if $h=2$. Then $\min(d_i,h-1)$ outputs suffice. In a partially active group the length can be reduced to
+\[
+                w_i=\min(k_i,h-1+\lceil a/2\rceil).
+\]
+For odd $a$ this improves further to $\min(k_i,h-1+\lfloor a/2\rfloor)$ when the characteristic is two and $q\ge2R_i$, with a suitable choice of labels.
+\end{enumerate}
+In every case the map can be fixed independently of the erased positions.
+\end{lem}
+\begin{proof}
+In a full right group the $d_i$ active coordinates determine all entries. Thus any test on the whole group can be written on the active sites alone. In the proof treat full groups as having all positions active. Use the identity on the active positions for a partial group whenever the specified number is $k_i$, or output $d_i$ determining coordinates for a full group whenever the specified number is $d_i$.
+
+For the remaining cases put $b=h$ in part 1 and $b=h-1$ in part 2. Put $s=\lfloor a/2\rfloor$ in part 1, $s=\lceil a/2\rceil$ in part 2 or $s=\lfloor a/2\rfloor$ for the improved odd case, except that full groups take $s=0$. Take a monic polynomial $p(X)$ of degree $b$ nonzero at every active label. For full groups use an irreducible polynomial of degree $b$ when $b\ge2$, or a linear factor with a root outside the labels when $b=1$. For partial groups a power of $X-t$ for an inactive label $t$ suffices except in the improved odd case. Use the $b+s$ sums
+\[
+             \sum_{j\ {\rm active}}\frac{x_j^u z_j}{p(x_j)},
+             \qquad 0\le u<b+s .
+\]
+Suppose these vanish. Write $A,I$ for the sets of active and inactive labels in the support. Vandermonde independence forces $|A|\ge b+s+1$. The active moments of orders below $s$ vanish by multiplying by $p$. Hence the corresponding inactive moments vanish too, so either $I$ is empty or $|I|\ge s+1$.
+
+If $I$ is empty, the combined tests on $z_j/p(x_j)$ include polynomials of every degree below $a+b$, by division with remainder by $p$. These force zero unless in part 2 the weight equals $a+h$. Then the extra moment of order $a$ supplies the next degree and again forces zero. If $I$ is nonempty, $|A|+|I|\ge b+2s+2$, exceeding $a+h$ in both ordinary cases.
+
+In the improved odd case $a=2s+1$, the only possibility is $|A|=b+s+1$, $|I|=s+1$, weight $a+h$. Choose the labels in a binary hyperplane $U$ of $D$ and $p(X)=(X-\lambda)(X-t)^{b-1}$ for $\lambda\notin U$ and an inactive label $t$. Its coefficient $p_{b-1}$ is outside $U$. For $J=A,I$ set $P_J(X)=\prod_{x\in J}(X-x)$. By the two Vandermonde nullspaces,
+\[
+ z_x=c\,p(x)/P_A'(x)\quad(x\in A),\qquad
+ z_x=c'/P_I'(x)\quad(x\in I)
+\]
+with $c,c'\ne0$. On $n$ labels the weighted sum with weights $1/P_J'(x)$ extracts the degree $n-1$ coefficient of the interpolation remainder. Applied at orders $s$ and $s+1$ of $z$, this gives
+\[
+             c+c'=0,\qquad
+ c\left(p_{b-1}+\sum_{x\in A}x\right)+c'\sum_{x\in I}x=0 .
+\]
+Both moments vanish because $s+1\le a$ and the support has maximum weight. This contradicts $p_{b-1}\notin U$.
+\end{proof}
+\begin{thm}[Arbitrary masks with short local maps]\label{thm:compress}
+In Theorem~\ref{thm:mooremask} take the local moment checks of Lemma~\ref{lem:moments}. Use lengths $w_i$ from its part 1, or from part 2 if $B$ includes the sum over groups of the order-$a_i$ moments and the additional field conditions there hold. For $h_B=1$ this sum alone is always a valid unrestricted row. Omit passive groups, and let $M$ be the remaining count. Write $w_1\ge\cdots\ge w_M$ after sorting, $s_*=\min(h,M)$. The following extension degrees suffice:
+\begin{align*}
+ &\ell=\sum_{i=1}^{s_*}w_i
+                      &&\text{if } M\le q+1,\\
+ &\ell=\min\left(\sum_{i=1}^M w_i,\ w_1+(s_*-1)t\right),
+ \quad t=\max(w_1,\lceil\log_q M\rceil)
+                      &&\text{for any } M .
+\end{align*}
+When $h=2$ and all widths are one, any $\ell$ with $M\le(q^\ell-1)/(q-1)$ suffices. These bounds concern the degree over $D$, not the number of bits. They do not require a subfield of $K$ of degree $t$.
+\end{thm}
+\begin{proof}
+Choose injections $J_i:D^{w_i}\to D^\ell$ such that the images for any at most $h$ different groups sum directly. Apply these to the local outputs, sum, and identify $D^\ell$ with $K$ as a vector space. This gives $\phi$ on the active inputs. For a word in the kernel of $B$ supported in an eligible pattern, at most $h$ local words are nonzero, each of weight at most $a_i+h$. If one attains that weight it is the only nonzero group, so its order-$a_i$ moment vanishes when the specified sum is in $B$. The sum row itself handles every $d(Z)=1$ by the local Vandermonde test. A zero under $\phi$ now forces every active part to vanish by the lemma and directness. This proves \eqref{eq:avoidmask}.
+
+For the first degree work one output coordinate at a time. At level $j$ there are $m_j$ groups of width at least $j$. Give them columns of an extended Reed--Solomon check matrix of height $\min(h,m_j)$ with any that many independent. Use separate spaces at different levels. The sum of the heights is $\sum_{i\le s_*}w_i$. This is also the minimum possible degree under the stated directness requirement, by taking the $s_*$ largest spaces.
+
+For arbitrary $M$, separate spaces always work. Alternatively embed every output by zero padding in $D^{w_1}$ and then in $D'=\F_{q^t}$. Assign distinct labels $\gamma_i$ there. For output $y$, use the tuple
+\[
+                  (y,\gamma_i y,\ldots,\gamma_i^{s_*-1}y).
+\]
+The first component takes $w_1$ base coordinates and the others $t$ each. Vandermonde independence gives directness. Only the $D$-coordinates are needed in $K$. For two checks and width one use arbitrary distinct projective points instead.
+\end{proof}
+
+\paragraph{Sizes and limitations.}
+For $h_B=1$ and binary $q\ge2\max_i R_i$ one can always take $w_i\le h_A+\lfloor a_i/2\rfloor$, independently of how many sites receive permission. For $h_A=h_B=1$, a common $a$ and $M\le q+1$, the extension degree is at most $2+2\lfloor a/2\rfloor$. If $M$ grows with the local parameters fixed, the second formula gives $O(M^{h-1})$ alphabet size over a fixed base, conditional on the stated unrestricted rows existing there. For $h_B>1$ such rows may require a larger base. One can construct them starting with the specified sum and adding unrestricted rows by the stage argument of Theorem~\ref{thm:arbitrary} over a sufficiently large field. We do not assert optimality outside the directness condition. Even in that condition, different choices of local maps may change the widths. The use of direct sums and Moore checks follows \cite[Sec.~4]{liu}. The local tests here compress just the active portions, and \eqref{eq:avoidmask} refers to the residual spaces of fixed checks.
+
+\paragraph{Why the coefficient choice matters.}
+With $a=1$, $h=2$, four binary-extension labels $0,u,v,u+v$ for distinct nonzero $u,v$, allow just $u,v$ to be active. A tempting choice of the denominator for the improved odd construction is $p(X)=X$. Put value $x$ at each of the three nonzero labels and zero at label zero. The order-zero and order-one moments vanish, as does the active sum with weights $1/x$. These three losses are eligible. Thus the pole cannot be chosen arbitrarily even when it avoids the active labels. The outside-hyperplane choice prevents this cancellation.
+\subsection{Changing write permissions without rewriting the ordinary region}\label{sec:switch}
+Fix the data coordinates, reserved sites, and local MDS sets. Each region has one reserved symbol. A change of permissions keeps the payload fixed. Measure its cost by the number of stored symbols whose \emph{values} differ, including the local parity symbols. This metric excludes reads and control metadata. We compare only codes maximally recoverable for their respective masks. Section~\ref{sec:width} permits different local dimensions. Here we also allow changing the mask in multiple groups at once.
+
+\begin{lem}[Unavoidable rewrites]\label{lem:rewrite}
+Let $a_*$ be the local redundancy of the distinguished left group. Between codes for any two distinct masks, the maximum rewrite cost is at least $a_*+1$ and its mean for independent uniform data is at least
+\[
+                         (1-Q^{-1})(a_*+1).
+\]
+This applies even to nonlinear codes. In fact the contribution from the left region has exactly this mean. If the ordinary region is invariant, both bounds are attained. For an individual ordinary data update, the extra cost in the left region is exactly $a_*+1$ for a changed permitted symbol and zero for a forbidden symbol.
+\end{lem}
+\begin{proof}
+Fix a site where permission differs, and all data except its symbol. In the code allowing this site, the left reserved symbol is a bijective function of the remaining symbol. Indeed erase every local parity, the chosen data symbol and the right reserved site. This has $d(Z)=2$ and $v(Z)=1$, even if both erasures are in the same group. The left reserved symbol must distinguish all $Q$ possibilities. In the other code it is constant. The two values agree for exactly one choice of the remaining symbol. All other left groups are determined by their fixed data. The distinguished group, with only its reserved value varying among its determining positions, changes in exactly $a_*+1$ sites whenever that value changes, by local distance. This also proves the single-update assertion.
+\end{proof}
+
+\begin{thm}[One family for all write permissions]\label{thm:switch}
+Let $R=2^r\ge4$ be the common group length, $D=\F_R$, $K=\F_Q$ with $Q=R^{t+1}$. Local dimensions $2\le d_i<R$ may be chosen independently. Suppose there are $L_*$ left groups and $N$ right groups on which permissions may vary. Other right groups may remain passive without limit. Write $c_i$ for the number of ordinary data positions in group $i$, so $c_i=d_i$ except that the reserved group has $c_i=d_i-1$. Put
+\[
+ w=\max\left(\{2\}\cup
+    \{\min(c_i,1+\lceil (R-d_i)/2\rceil):i\text{ variable}\}\right)
+ \ \le\ \lceil R/3\rceil .
+\]
+Every permitted mask on those $N$ groups is supported by the same local codes, the same left check coefficients and the same encoding of the entire right region, under either of these sufficient conditions:
+\begin{align*}
+ & t\ge2w,\qquad N\le R^{t-w},\qquad
+    1\le L_*\le (R-1)R^{t-1}+1,\\
+ & t\ge w,\qquad N=1,\qquad
+    1\le L_*\le (R-1)R^{t-1}-(R-2).
+\end{align*}
+A mask may be chosen independently in every variable group. The right reserved position is always inactive. Each member attains \eqref{eq:pools}. Every transition between two members attains both bounds in Lemma~\ref{lem:rewrite}. The XOR change of the left reserved symbol can be computed from just the data symbols whose permission changes. If
+\begin{equation}\label{eq:switchsharp}
+            \sum_{i\ {\rm left}}\max(d_i,R-d_i+2)>Q/2 ,
+\end{equation}
+then $r(t+1)$ is also the minimum binary symbol width, even separately for each mask, allowing nonlinear alternatives. The first family's maximum $L_*$ always satisfies this test.
+\end{thm}
+\begin{proof}
+Use the local moment constraints on all $R$ labels in $D$. Denote the restricted and unrestricted global checks by $H_1,H_2$, respectively. Write
+$F_i(z)=\sum_x x^{a_i}z_x$ and $G_i(z)=\sum_x x^{a_i+1}z_x$.
+On a residual line (local support of size $a_i+1$), $F_i$ is nonzero and $G_i/F_i$ belongs to $D$ because the line is defined over $D$. On a residual plane the two forms give an isomorphism. Use direction $H_1/H_2$, assigning infinity to a nonzero column with zero second entry. The only repeated direction allowed across groups in our construction will be zero, for entirely inactive right supports.
+
+Fix a $D$-hyperplane $U\subset K$ of dimension $t$. Assign disjoint subspaces inside $U$ to the variable right groups, where disjoint means intersecting only in zero. Each needs dimension $w$. In the first family there is also a spare line in $U$ disjoint from them. Indeed identify $U$ with $W\oplus D'$ for $D'=\F_{R^{t-w}}$ and a $w$-dimensional $D$-subspace $W$ of $D'$. The graphs of multiplication by distinct elements of $D'$ on $W$ work, and the second summand supplies the spare line. In the second family choose just one $w$-space in $U$ and take a spare line $\rho D$ outside $U$. In either family denote the spare line by $\rho D$.
+
+For each right group always use $H_{2,i}=F_i$. Assign label zero to a local parity. Put $u_i=1+\lceil a_i/2\rceil$ and take $D$-independent coefficients $\beta_0,\ldots,\beta_{\min(c_i,u_i)-1}$ in the assigned space. Give each ordinary data site $x$ a fixed coefficient
+\[
+ \lambda_x=
+ \begin{cases}
+ \beta_j& c_i\le u_i,\quad j\text{ the zero-based data index of }x,\\
+ \displaystyle\sum_{j=0}^{u_i-1}\beta_j x^j/x& c_i>u_i .
+ \end{cases}
+\]
+The first contribution is $\sum_{x\ \mathrm{permitted}}\lambda_x z_x$, zero in a passive group. This is the identity or the restricted-moment test of Lemma~\ref{lem:moments} with $p(X)=X$. Use the same test even if all data are permitted or fewer than $u_i$ are permitted. Its proof for a partial group uses only a fixed inactive pole, the support counts, and the local moments, so it applies with the local parity sites always inactive. The bound on $w$ follows from $\min(d,1+\lceil(R-d)/2\rceil)\le\lfloor R/3\rfloor+1$ and $3\nmid R$.
+
+These right contributions have direction in the assigned space, nonzero precisely on the unforced residual lines. For a partial group this follows by applying the lemma to a $D$-generator of the line. On a residual plane involving an active erasure, the kernel of $F_i$ is spanned by a $D$-word of full support on the plane's $a_i+2$ positions, by Vandermonde independence. The lemma detects that word as well. Thus every eligible plane passes. These arguments apply over $K$ by extension of the one-dimensional kernels.
+
+In the distinguished left group let $c\in D$ be $G_i/F_i$ on the residual line of its local parity sites and the left reserved position. Use
+\[
+          H_{1,i}=\rho F_i,\qquad H_{2,i}=G_i-cF_i .
+\]
+Its directions are in $\rho D^\times\cup\{\infty\}$. In particular the reserved line maps to infinity. For each other left group take
+$H_{1,i}=G_i+b_i F_i$, $H_{2,i}=F_i$, with different cosets $b_i+D$ outside $U$. Here choose the hyperplane $U$ to contain $D$ (the line spanned by $1$). There are $(R-1)R^{t-1}$ such cosets. In the first family all are available. In the second exclude the $R-1$ cosets containing the nonzero elements of $\rho D$, which are distinct since $\rho D\cap U=0$. This proves the stated capacities. All left residual planes pass, and any two residual lines from different groups are independent unless both are forced. These are all the eligible tests.
+
+For systematic encoding, first set both reserved symbols to zero and fill the local parities. The left reserved line has zero second component. Hence $H_2=0$ determines the right reserved symbol from the payload without using the mask. The right reserved line has zero first component for every mask. Now solve $H_1=0$ for the left reserved symbol. All terms of this equation outside the variable right groups are fixed, and its other inputs on the right are precisely the permitted data after local elimination. The change in the first syndrome is precisely the sum of $\lambda_x z_x$ over the symmetric difference of the two masks. Divide by the fixed first component of the unit left reserved line to obtain its XOR correction, then adjust its local parities. The lemma proves rewrite optimality.
+
+Finally left neighbors alone cost $\sum_{i\ {\rm left}}J(R,d_i)$ units. An entirely inactive support in the distinguished right group provides a disjoint additional unit. Hence the left sum in \eqref{eq:switchsharp} cannot exceed the alphabet size. The displayed strict inequality excludes the next smaller binary width. At maximum $L_*$ in the first family use $(R/2+1)(R-1)>R^2/2$.
+\end{proof}
+
+The same comparison applies conditional on any fixed values of the data outside a permission change at one specified site, provided its value is uniform. If the switch itself depends on that value the mean guarantee need not apply. The construction specifies the resulting symbols. It does not implement an atomic update protocol or bound the reads needed to obtain a parity delta.
+\subsection{The alphabet cost of computing a change from raw data alone}\label{sec:toggle}
+All symbols are $m$-bit strings and $Q=2^m$. Across a family of codes indexed by subsets $S$ of variable ordinary sites, denote the left reserved symbol at a common payload by $p_S$. We require that $p_S\oplus p_T$ be computable by asking for raw data values only at sites of $S\triangle T$, given the two masks. There is no access to old parity values or auxiliary summaries in this computation. Applying the resulting correction is a separate operation. When the right encoding is invariant this isolates communication toward the left. The usual conversion metrics count accessed coordinates of the initial and final codes \cite{convert,lrconvert}. We fix both layouts and change the permission relation. Our value-change cost and raw-input restriction must be distinguished from those metrics.
+
+\begin{lem}[Exact raw input cost]\label{lem:raw}
+An algorithm computing the reserved XOR difference from raw data without side information has to inspect every site of $S\triangle T$ on every input, even adaptively. For the whole family, being able to use just these inputs is equivalent to the existence of permutations $f_j$ of the alphabet and constants $b_S$ such that
+\[
+                 p_S=p_\emptyset\oplus b_S\oplus\bigoplus_{j\in S} f_j(x_j),
+                  \qquad b_\emptyset=0 .
+\]
+Consequently Theorem~\ref{thm:switch} simultaneously attains the worst and mean rewrite bounds and the raw input bound for every pair of masks.
+\end{lem}
+\begin{proof}
+Holding other data fixed, a changed site's value determines the difference bijectively by Lemma~\ref{lem:rewrite}. Skipping that input on any path therefore gives an error on another payload agreeing at all queried sites. For the representation take $f_j=p_{\{j\}}\oplus p_\emptyset$, a permutation depending only on $x_j$. Express $p_S\oplus p_\emptyset$ by adding permissions one at a time. Each increment depends only on the newly added symbol. Put any selected $j\in S$ first, so dependence on $x_j$ is through $f_j$ plus a term independent of $x_j$. Subtracting all these functions leaves a constant. The reverse implication follows by cancellation.
+\end{proof}
+
+\begin{thm}[Bit lower bounds for simultaneous changes]\label{thm:togglelower}
+Assume the ordinary encoding is invariant across masks, local MDS sets are fixed, and every subset of the variable data positions is allowed. Write $c_i$ for the number of variable sites in right group $i$ and put
+\[
+      b_i=\min(c_i,a_i+1),\qquad b_i'=\min(c_i,a_i+2).
+\]
+With the raw input property of Lemma~\ref{lem:raw}, even nonlinear codes require
+\[
+  m\ge\max_i b_i',\qquad m\ge b_i+b_j\ (i\ne j),\qquad
+                  \sum_i(2^{b_i}-1)\le 2^m-1 .
+\]
+More precisely $\F_2^m$ must contain subspaces of dimensions $b_i$ intersecting pairwise only at zero.
+\end{thm}
+\begin{proof}
+Fix the priority data. For the empty mask, the whole left region is fixed. In the right local product the possible ordinary words form a subset of index $Q$ because there is one reserved site. Erasing any $a_i+1$ sites of one group is correctable, so projection outside those sites is injective. There are exactly as many ordinary words as possible projections of the local product, hence every such projection occurs.
+
+Take any word in the right local product outside this subset. In each group select a set $e_i$ of size $a_i+1$ containing $b_i$ variable sites. Correct just $e_i$ to obtain an ordinary codeword $y^{(i)}$. It differs from the outside word $y$ at all sites of $e_i$ by local distance. For each selected variable site $j$ form the nonzero binary vector $f_j(y_j)\oplus f_j(y^{(i)}_j)$. Compare the two corrected words for groups $i$ and $k$. They occur at their respective payloads for every mask, by right invariance. Any nonempty subset of the selected sites of these two groups as mask makes erasure of $e_i\cup e_k$ eligible. Outside the erasure the right words agree. The left regions must differ, hence their reserved symbols differ. By Lemma~\ref{lem:raw} this means the XOR of the vectors on that subset is nonzero. Thus the union of the two vector lists is independent. This proves the subspace and packing assertions when there are at least two right groups.
+
+For the remaining bound erase $a_i+2$ sites in one right group containing $b_i'$ variable sites. For the empty mask there are $Q$ completions of each possible observation by Theorem~\ref{thm:nonlinear}. Two different completions differ at every erased position since a single smaller support is correctable. Each nonempty subset of the selected variable sites now gives an eligible erasure on the same support. Repeating the XOR argument on these two completions gives $b_i'$ independent vectors. This covers the one-group case as well.
+\end{proof}
+
+\begin{thm}[Existence at every group length]\label{thm:toggleupper}
+Let $R=a+d$, $a\ge1$, $d\ge2$, with $M$ left and variable right groups in total. Arbitrarily many additional passive right groups are possible. Put
+\[
+ A=\binom{R}{a+1}2^{\min(a+1,d)},\qquad
+ B=\binom{R}{a+2}2^{\min(a+2,d)} .
+\]
+Over every binary field of size
+\[
+                 Q\ge R,\qquad Q>A+B+(M-1)A^2 ,
+\]
+a deterministic construction simultaneously attains \eqref{eq:pools} for every mask, keeps the ordinary encoding fixed, and meets both cost bounds. No subfield condition is needed.
+\end{thm}
+\begin{proof}
+Choose $R$ distinct field labels. Use the local moment checks and the same $H_2$ as in Theorem~\ref{thm:switch}. On the distinguished left group the restriction of $H_2=G_i-cF_i$ to every residual plane is nonzero and it kills the reserved line. Elsewhere $H_2=F_i$ does not kill any residual line. Give each left position and each variable ordinary data site its own unknown coefficient in $H_1$. In the right groups only terms with current permission are used.
+
+For each line support forbid zero first component whenever on the left or at least one erased right data site is permitted. For each eligible plane forbid a zero first component on the kernel of $H_2$ there. Each test forbids a proper hyperplane. In particular the kernel on a right plane has full support on its $a+2$ sites. For two residual lines in different groups with both first components required nonzero, forbid a zero determinant. The equation is nontrivial because at most one second component is zero and the first components involve disjoint variables. A pair with exactly one forced line already passes by the line tests. Two forced lines need not pass.
+
+On a support only the subset of permitted data within it matters, leaving at most $A$ line and $B$ plane tests per group. A coefficient appears in at most $A+B+(M-1)A^2$ tests. Assign coefficients in any fixed order, avoiding the forbidden values of tests for which the current coefficient is the last one with nonzero multiplier. These choices are always possible. The encoding argument of Theorem~\ref{thm:switch} now applies. The bound may be large and the number of tests can grow exponentially in $R$.
+\end{proof}
+
+\begin{cor}[Two regimes of optimal bit growth]\label{cor:regimes}
+Assume at least one variable right group and all its ordinary data positions may change permission. Under right invariance and the raw input property, if both $a$ and $d$ are bounded below by a fixed positive fraction of $R$, the minimum width over such families is
+$\Theta(R+\log_2 M)$. If either $a$ or $d$ remains bounded, it is $\Theta(\log_2 R+\log_2 M)$.
+\end{cor}
+\begin{proof}
+The single-group bound of Theorem~\ref{thm:togglelower} gives at least $\min(d-1,a+2)$ bits. Activate all variable sites. Proposition~\ref{prop:masklower} yields $2^m+1\ge M(R+1)/2$. These give the stated lower orders. Theorem~\ref{thm:toggleupper} gives the upper orders by $\binom{R}{j}\le2^R$ in the first case and by using the smaller of $j$ and $R-j$ in the second.
+\end{proof}
+
+These are family bounds. The linear lower growth in the balanced regime uses both right invariance and the specified raw XOR difference. It does not follow for a single predetermined mask, protocols reading parity blocks, or conversions allowed to replace the ordinary code.
+\subsection{When old parity symbols may also be read}\label{sec:oldreads}
+Consider two groups of length $R$ and local dimension $d$, one in each region. Use a linear family as in Theorem~\ref{thm:switch} or \ref{thm:toggleupper}. Write $J$ for the left reserved site and its $a$ local parity sites, and $p=|J|=a+1$. They all change by fixed nonzero multiples of the reserved-symbol difference. The unrestricted check kills the left reserved line, is independent of the mask and resolves every residual line on the right. The restricted check has a fixed left part and fixed nonzero weights on permitted data. All masks are supported.
+
+\begin{thm}[Read bounds for constructing the new symbols]\label{thm:oldreads}
+For $S\ne T$, let $\rho$ be the fewest old coordinates whose values suffice to generate the \emph{new values} on $J$ for every payload. This includes reads of any old values used in applying a difference. The worst-case adaptive cost has the same value. Put $b=|S\triangle T|$, $u=|S\cup T|$ and
+\[
+               C=\min\{\min(p,d)+b,\ d-1+|T|\}.
+\]
+Then
+\[
+                \min(C,\,2d-1-z)\ \le\ \rho\ \le\ C .
+\]
+Here $z=\min(b,|S|+1,|T|+1,\lfloor(2u+2)/3\rfloor)$. In particular the smaller of direct updating and recomputation is optimal whenever $C\le 2d-1-z$, including all transitions with $C\le d$.
+\end{thm}
+\begin{proof}
+Read a determining subset of $J$ and the $b$ changed data sites, or recompute from left data and the new permitted inputs. In a linear code the new values are functions of a read set precisely when their forms belong to the span of the read forms. Any adaptive procedure on the zero input must satisfy this condition on its zero path, since all inputs with the same zero observations follow that path. This proves the adaptive claim.
+
+Suppose a determining set reads $l$ left and $r'$ right symbols. We may assume $l,r'\le d$ by local recovery. Set $x=d-l$, $y=d-r'$. If no site in $J$ is read, the observations are unchanged by conversion, so work in the new code. Since some left site is unobserved and is determined, revealing it does not decrease the ambiguity $\max(0,x+y-2,v-1)$ of \eqref{eq:pools}, where $v\le y$ is the inactive residual. Thus either $x+y\le2$, giving at least $2d-2\ge C$ reads, or $x=1$ and $v=y>0$. In the latter case every site of $T$ is read, giving at least $d-1+|T|$.
+
+If a site in $J$ is read, the observations determine the difference and all old sites in $J$. For $l\le d-2$, the same ambiguity argument in the old code shows that either at least $2d-2$ sites are read or all $p$ sites in $J$ were read directly. In the latter case any local right perturbation vanishing on the reads can be balanced in both checks by a left residual plane. If $r'<d$ and a changed site is unread, take a right residual line through that site (a support of $a+1$ unread positions). The difference is nonzero there, since the restricted row for the mask $S\triangle T$ is nonzero on that line. Indeed it must distinguish the line from the left reserved line whose second component vanishes. This contradicts determinacy. Hence $r'\ge b$.
+
+Suppose $l\ge d-1$ and $l+r'<C$. Then $y\ge2$. Write $\Delta=S\triangle T$, $U_V$ for the weighted sum on right data in a mask $V$ and $F$ for the right unrestricted check. Work on the $y$-dimensional local right space vanishing at the reads. On any residual line $F$ is nonzero, and $U_V$ is nonzero if that line meets $V$, by comparison with the left reserved line. On any residual plane $F$ cannot be a scalar multiple of $U_V$. Indeed either the plane meets $V$ and both rows are independent, or $U_V=0$ and $F\ne0$ there.
+
+If $l=d-1$, the left residual line has nonzero first component by the empty-mask test. Denote the ratio of its second to first component by $c$. Eliminating its one unknown leaves the equation with form $F+cU_S$ on the right. If some member of $J$ is unread, old left determinacy forces $S$ to have been read entirely, by the ambiguity argument. Then $U_\Delta$ must be a multiple of $F$ on the right space. Since the new sum equals $U_\Delta$ there, an unread site of $T$ would give a plane where the two checks are independent. Hence $T$ is read, a contradiction. Thus all $p$ members of $J$ are read. Some changed site is unread by the strict cost assumption, so $U_\Delta\ne0$. Determinacy of the difference now gives
+\[
+                    F=cU_S+\alpha U_\Delta,\qquad \alpha\ne0 .
+\]
+Imposing zeros on $S$ or on $T$ leaves dimension at most one, since otherwise a residual plane would make $F$ a multiple of $U_\Delta$ or $U_S$, respectively. Imposing zeros on $\Delta$ leaves no residual line, since $F=cU_S$ there would give a dependent pair with the remaining left line for mask $S$. Thus $y\le |S|+1,|T|+1,b$. Adding these three inequalities gives $3y\le 2u+2$. This proves $y\le z$.
+
+If $l=d$, determinacy gives $U_\Delta=\alpha U_S+\gamma F$. When $\gamma\ne0$, imposing zeros on any one of $S,T,\Delta$ leaves dimension at most one, by the same plane argument. When $\gamma=0$ neither $\alpha=0$ nor $\alpha=1$ is possible, since then all changed sites or all sites of $T$ would have been read. The unread part of $S\cup T$ must have size at least $y$, since otherwise these remaining data are freely assignable by local MDS and no such nontrivial proportionality holds. Imposing zeros on any of the three masks leaves dimension at most one again. Otherwise fewer than $y-1$ unread positions are set to zero and some unread union site still remains. A residual line through that site makes one of $U_S,U_T,U_\Delta$ zero and the other two equal and nonzero, contradicting the proportionality. Consequently $y-1\le |S|,|T|,b$ and $3(y-1)\le2u$. Both cases yield $l+r'\ge 2d-1-z$.
+\end{proof}
+
+\begin{prop}[A strict improvement using old parity]\label{prop:readexample}
+There are such families over every $\F_{2^{12j}}$, $j\ge1$, with $R=8$, $d=5$ and a transition with $\rho=6<C=7$.
+\end{prop}
+\begin{proof}
+Here are details of a finite certificate over $\F_{4096}$. Use polynomial-basis integers modulo $X^{12}+X^6+X^4+X+1$, low bit first. In each group take the three moment rows on labels $(0,1,2,3,4,5,6,8)$. Local parity positions are $0,1,2$, the reserved position is 3. The two parts of $H_1$ before right masking, and then those of $H_2$, are
+\[
+\begin{array}{ll}
+ (0,0,0,1,1,2,5,1)&(0,0,0,0,3279,3074,2746,3537)\\
+ (0,1,16,17,256,257,272,83)&(0,1,8,15,64,85,120,512).
+\end{array}
+\]
+The tests below specify the calculation, implemented in \file{read_gate.py} with \file{check_switch.py}. For each four-set $E$ use the vector with entries $\prod_{j\in E\setminus\{i\}}(x_i-x_j)^{-1}$ on $E$ and zero elsewhere. Its two syndromes never vanish together. For the left group and all 16 right masks the first syndrome is zero exactly for a right set missing all permitted positions. For every five-set take the two four-sets obtained by deleting either of its last two elements. Their syndrome determinants are nonzero exactly when the five-set is eligible. The two groups' nonzero directions are disjoint, totaling 276 in their union. These 1,190 line tests and 952 plane tests certify all erasure conditions. The reserved left line has zero second component.
+
+Use masks $S=\{4,5\}$ and $T=\{5,6,7\}$ in right local coordinates. Read the old positions $0,1,2,3$ on the left and $0,1$ on the right. The six old generator columns have rank six also after adjoining the four new left columns in $J$. One can verify this by solving the displayed checks for both masks with positions $4$ through $7$ of each group as the eight unit inputs. All 4,368 old five-subsets fail to span the new columns, independently confirming the lower bound with $z=3$. All ranks are preserved by scalar extension.
+\end{proof}
+\subsection{One coefficient table for many permission patterns}\label{sec:universal}
+Give each extra site $p_j$ a list $T_j$ of authorized information sites. A policy is a tuple $T=(T_1,\ldots,T_h)$, selected from a nonempty family $\mathcal T$. A single table $B$ implements
+\[
+                     p_j(T)=\sum_{i\in T_j}B_{ji}x_i .
+\]
+Every policy must correct every erasure eligible under its own lists. Changing one list leaves all other reserved symbols fixed. This is related to static solutions under recoverable link failures \cite[Theorem 11]{kmnetwork}. The local product is fixed here and the goal includes a sharp cost for computing changes. The universality in \cite[Theorem 2]{mr} concerns variation of the local codes.
+
+\begin{thm}[Construction using restrictions of the policies]\label{thm:one-table}
+Write $d=R-a$, $w=\min(d,a+1)$ and $k=gd-h>0$. For stage $s$ let $\mathcal E_s$ consist of erasures $Z$ with $1\le d(Z)\le s$ and no group having between one and $a$ erasures. Set
+\[
+ L_s(Z)=|\{(T_1\cap Z,\ldots,T_s\cap Z):T\in\mathcal T\}|,
+ \qquad
+ D=\max_{s,i}\ \sum_{\substack{Z\in\mathcal E_s\\i\in Z}} L_s(Z),
+\]
+where $i$ ranges over information sites. Given linear local MDS codes over $\F_q$ with $q>D$, one can deterministically build a single table for this family. Each policy attains \eqref{eq:permissions} on all erasures. Even for all $2^{hk}$ policies the procedure takes polynomial time in $g$ for fixed $R,h$.
+
+In particular, defining $U=\sum_{j=1}^{\min(g,h)}\binom gj(2^R-1)^j$, binary symbol width
+\begin{equation}\label{eq:tablebits}
+ m=\left\lceil\log_2\big(1+\max\{R-1,U\min(|\mathcal T|,2^{h^2w})\}\big)\right\rceil
+\end{equation}
+suffices. If the only changes are a common subset of ordinary sites gated together in any number of rows, $2^{hw}$ may replace $2^{h^2w}$.
+\end{thm}
+\begin{proof}
+Use the induction of Theorem~\ref{thm:arbitrary} for every prefix policy at once. With previous rows already fixed, a set that is newly correctable has previous shortened space of dimension one. Let $v$ generate it. For each such test avoid
+\[
+                  v_{p_s}+\sum_{i\in T_s\cap Z} B_{si}v_i=0 .
+\]
+The expression is not identically zero by the dimension recursion. Nonzero constants require no work. The restrictions in $L_s(Z)$ determine both the previous space and the test. Charge to the last information variable with nonzero coefficient, allowing at most $D$ forbidden values at any step. Use a fixed ordering of the field and take the first permitted value. Only $D+1$ candidates ever need inspection. Empty local shortenings can be dropped and rigidity for each prefix gives the induction. The same argument works when one simply tests all one-dimensional spaces with nonzero variable part, without computing eligibility.
+
+At most $s$ groups contribute. A group with $a+t$ losses has at most $\min(d,a+t)\le tw$ lost data sites. Thus $L_s(Z)\le 2^{s^2w}$, or $2^{sw}$ in the common case. Independent switches can be enumerated directly on these sites. Counting sets containing a given site gives $O_{R,h}(g^{h-1})$ such sets. Counting all reduced sets instead gives the simpler $U$. Vandermonde local checks suffice for $q\ge R$. This proves \eqref{eq:tablebits}.
+\end{proof}
+
+\paragraph{Cost convention for converses.}
+The alphabet consists of $m$ bits, $Q=2^m$. Allow nonlinear extra checks and fixed nonlinear local MDS sets. For every row, the XOR of its two values under two policies must be computable from the two policies and the raw values at the symmetric difference of its own lists. In particular an unchanged list gives the same function up to a constant. Taking XOR with a constant has no effect on equality tests. The linear table satisfies this condition. A lower bound below need not hold when old parities or summaries are available.
+
+\begin{thm}[Width forced by one rectangular set of switches]\label{thm:rectangle}
+Let $b,c\ge1$, $h=b+c-1$. Reserve $h$ sites outside $c$ designated groups. Also place $b-1$ information sites $X$ outside those groups. In each designated group choose $a+1$ sites containing exactly $w=\min(d,a+1)$ data sites. Let $Y$ be their $cw$ data sites in total. The $c-1$ fixed checks use all of $Y$ and no $X$. The other $b$ checks use all of $X$. For each $y\in Y$, partition these $b$ rows into $\lambda_y$ nonempty classes. Switch the permission for $y$ on or off separately in each class. Other information sites may have arbitrary fixed permissions. There are $N=\sum_{y\in Y}\lambda_y$ independent switches.
+
+If every switch pattern attains maximal recoverability with the preceding cost convention, then
+\[
+            N\ \le\ m_{\min}\ \le\
+            \left\lceil\log_2\big(1+\max\{R-1,2^N U\}\big)\right\rceil .
+\]
+The upper bound comes from a scalar linear construction. The lower bound still applies when each designated set has a different positive number of data sites, with $Y$ and $N$ adjusted accordingly.
+\end{thm}
+\begin{proof}
+Erase $X$ and every local parity outside the designated groups. Inside them erase precisely the chosen sets of size $a+1$. All extra symbols survive. There are $b-1$ free data symbols outside and one local degree of freedom per designated group. Every nonempty switch pattern makes the erasure eligible. Indeed assign one active row to an authorized degree in its designated group, the other $b-1$ rows to $X$, and the fixed $c-1$ rows bijectively to the remaining groups. Each matched site is a determining coordinate for its degree. Equivalently, selecting the matched sites for any subset of rows reduces $d(Z)=h$ by at least the size of that subset, as required by \eqref{eq:permissions}.
+
+Fix the other information and fix compatible surviving local values inside the designated groups. Their local MDS property gives $Q^c$ possible tuples $y$ on $Y$. Two distinct tuples $y,y'$ give identical values on the $c-1$ fixed checks by counting. This equality persists for all choices of $X$ and policies. For switches all off write $A(x)$ for the vector of $b$ other checks at $x\in[Q]^{b-1}$. For a switch vector $s\in\F_2^N$ these checks have the form
+\[
+               A(x)\oplus d_s\oplus\bigoplus_{e:s_e=1} f_e(y_{i(e)}),
+\]
+where $d_s$ is constant and $i(e)$ is the data site controlled by $e$. To see this, change one switch at a time. In each affected row, turning that switch on first determines its univariate contribution. Turning on other switches afterward cannot change the dependence on that input. Subtracting these univariate terms leaves only a constant, as in Lemma~\ref{lem:raw}. Switches for the same site have disjoint row classes.
+
+Recovery under any nonempty policy at fixed $y$ implies $A$ is injective. Put $V=\im A$ and $\Delta_s=\bigoplus_{e:s_e=1}(f_e(y_{i(e)})\oplus f_e(y'_{i(e)}))$. For every $s\ne0$, the two sets $V$ and $V\oplus\Delta_s$ are disjoint. An intersection would give two messages with identical surviving symbols for that policy. Since $\Delta_s\oplus\Delta_t=\Delta_{s+t}$, all $2^N$ translates are pairwise disjoint. They have size $Q^{b-1}$ in a space of size $Q^b$. Thus $2^N\le Q$. Theorem~\ref{thm:one-table} gives the upper bound.
+\end{proof}
+
+\begin{cor}[Common and independent decisions]\label{cor:scaling}
+Suppose $b,c=\Theta(h)$, the layout in Theorem~\ref{thm:rectangle} fits, $g=O(h)$ and $R=O(w)$. Partition the $b$ rows into $\lambda$ classes per data site. Uniformly for $1\le\lambda\le b$,
+\[
+               \lambda cw\le m_{\min}\le\lambda cw+O(hw).
+\]
+One common decision per data site costs $\Theta(hw)$ bits per symbol. Independent decisions cost $\Theta(h^2w)$, with $m_{\min}/(bcw)\to1$ as $h\to\infty$. For a table supporting \emph{all} lists on this layout, including arbitrary changes to the fixed checks, one has
+\[
+ \left\lfloor (h+1)^2/4\right\rfloor w\le m_{\min}\le h^2w+O(hw)
+\]
+provided the layout fits $b=\lfloor(h+1)/2\rfloor$ and $c=h+1-b$.
+\end{cor}
+\begin{proof}
+Use $U\le 2^{gR}$ and specialize all lists to the rectangle for the lower bound. A sufficient placement condition is $(g-c)d\ge h+b-1$, with all reserved positions chosen outside the designated groups.
+\end{proof}
+
+\paragraph{Effect of the local rate.}
+The upper error term in the rectangle can also be bounded by
+\[
+ O\big(h\log_2(2+g/h)+hw\log_2(eR/w)\big).
+\]
+Indeed there are at most $2^h$ compositions of total residual at most $h$ into positive parts, and choosing the contributing groups costs at most $(e(1+g/h))^h$ possibilities by the binomial bound. When $w=d$, count a group's survivors by $\binom R{d-t}\le(eR/w)^w$. When $w=a+1$, count its erasures by $\binom R{a+t}\le(eR/w)^{tw}$. Multiply over groups. Thus the leading constant for independent switches in the rectangle persists for arbitrary local rates if $R,g$ grow at most polynomially in $h$ and $b,c=\Theta(h)$. The factor of four between the displayed leading bounds for all lists remains open.
+
+\paragraph{What the rectangle assumes.}
+The $c-1$ checks cannot depend on $X$. The packing proof uses this when varying $x$ and keeping the pair $y,y'$ fixed. It does not give the quadratic bound for a two-pool layout requiring all right checks to use priority data. For $w=1$ the same packing works on any $h$ rows with at least $h$ data columns by erasing all local parities and $h$ selected data sites. With scalar linear coefficients this special case asks for nonsingularity after any zeroing that leaves a perfect matching. The block sizes are $b$ and $c-1$ for rows, $b-1$ and $c$ for columns. Every matching uses exactly one entry of the switch block.
+\subsection{Changing a common list with arbitrary parity budgets}
+Return to \eqref{eq:pools}. Let $h_A,h_B\ge1$, with $h=h_A+h_B$, positive data dimension on both sides and fixed local MDS sets. All left rows use all priority data and the same selected subset of ordinary sites. All right rows use all information. A right site outside the variable set is always inactive. Let $r_i$ denote the number of reserved sites in group $i$, $c_i$ the number of variable ordinary sites there, and define
+\[
+             C=\sum_{\text{left }i:r_i>0}(a+r_i).
+\]
+\begin{thm}[Cost of changing the common list]\label{thm:pool-change}
+For any two distinct masks, the expected number of changed left symbols for independent uniform data is exactly $(1-1/Q)C$ for all maximally recoverable encoders with fixed local MDS sets. If $Q>C$ the worst case on the left is $C$. Over fields sufficient for Theorem~\ref{thm:one-table}, one table attains these mean and worst costs on the entire word, with worst cost $C$ even for $Q\le C$. The ordinary word is invariant and the raw change can be computed from precisely the data whose permissions change.
+
+With invariant ordinary words, all subsets allowed and the raw XOR requirement, nonlinear encoders also satisfy
+\begin{equation}\label{eq:common-width}
+ m\ \ge\
+ \max_{\substack{0\le u_i\le d,\ \sum_i u_i=h_B+1\\ i\ {\rm right}}}
+        \ \sum_{i:u_i>0}\min(c_i,a+u_i)
+\end{equation}
+for integral $u_i$. In particular $h_B+1$ right groups with at least $w$ variable data sites each force $m\ge(h_B+1)w$.
+\end{thm}
+\begin{proof}
+Choose a data site on which the masks differ and hold all other data fixed. In the active policy every reserved or local parity symbol of a left group containing a reserved site determines that input. Erase every nondata symbol except the tested symbol, and erase the input. This gives $d(Z)=h$ and $v(Z)=h_B$, so the pattern is eligible. Thus each tested symbol is a permutation of the input. In the inactive policy all these symbols are constant in that input. Every other left symbol agrees for both policies. This gives the expectation, and the union bound gives the worst case for $Q>C$. In the linear construction choose the changed input nonzero and all other inputs zero. Every tested symbol changes. Unchanged right lists and fixed local checks preserve the entire right word. The same permutation argument requires reading each changed input when the algorithm sees raw data only.
+
+For the width bound fix $u$ and in each contributing right group erase $a+u_i$ positions containing as many variable data as possible. Call this union $E$. At the empty mask, erasing just $E$ gives $\nu=1$ by \eqref{eq:pools}. Theorem~\ref{thm:nonlinear} supplies two distinct messages with equal priority data and identical observations outside $E$. They differ on every erased site because restoring any one makes the erasure eligible. The right words stay fixed across policies. Now additionally erase all left local parities and all but one left reserved symbol. For every nonempty subset of the variable data in $E$, activating exactly that subset gives $d(Z)=h$ and $v(Z)\le h_B$. The one surviving left check must distinguish the two messages. At the empty mask its difference between messages is zero. By the single-row decomposition in Lemma~\ref{lem:raw}, every nonempty XOR sum of the per-site differences is therefore nonzero. They are binary independent, proving \eqref{eq:common-width}.
+\end{proof}
+
+For $g=O(h)$, $R=O(w)$ and $h_B=\Theta(h)$, with enough such groups, the common-list upper bound in Theorem~\ref{thm:one-table} gives matching order $\Theta(hw)$. The bounds do not require the priority budget to be one. Large symbol widths and the number of offline tests can still make this construction unsuitable for a byte implementation.
+
+\paragraph{Independent check of the construction.}
+\file{src/universal.py} builds three tables over $\F_{256}$ using the local parity at the first position of each length-three group. It enumerates all policies and all erasures, compares the generator ranks to the subset maximum in \eqref{eq:permissions}, and verifies a full recovery matrix on a largest correctable erasure per policy. The two-pool test includes separate left-row changes and hence all common choices.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Lists & Policies & Policy and loss pairs & Correctable pairs\\\midrule
+Rectangle, $b=c=w=2$ &256&1,048,576&759,520\\
+All lists, $h=k=3$ &512&262,144&199,399\\
+Two pools, $h_A=2,h_B=1$ &64&262,144&191,920\\\bottomrule
+\end{tabular}
+\end{center}
+In the rectangle the information order is $(5,7,8,10,11)$, reserved sites are $(1,2,4)$ and indexing starts at zero. Before masking, the coefficient rows are $(1,1,2,1,2)$, $(2,5,8,7,9)$ and $(0,2,9,8,32)$ in the byte convention of \file{src/ff.py}. Thus the lower bound of eight bits is exact here. The table uses small coefficients found by avoidance. Equation~\eqref{eq:tablebits} alone would give a much larger sufficient width.
+\subsection{Placement and independently switched rows in the two pools}\label{sec:concentrate}
+Keep the two pools, including the unrestricted use of priority data by the right checks. Now allow each left check its own ordinary list. This removes the common-list assumption of Theorem~\ref{thm:pool-change}. Eligibility is evaluated by \eqref{eq:permissions}. Let $W$ denote the maximum on the right of \eqref{eq:common-width}. A local parity is XOR-linear if it is a sum of binary linear maps of its group's data and reserved symbols. In particular this holds over binary extension fields.
+
+\begin{thm}[The price of placing several checks together]\label{thm:concentrate-switch}
+Suppose the ordinary encoding is invariant, every left row uses all priority data, each row can independently select every subset of the variable ordinary sites and the raw XOR requirement holds row by row. For the rewrite claims, assume also that identical lists use identical row functions across policies. Assume the left local parities are XOR-linear, with $a\ge1$. Right local MDS sets and all reserved functions may be nonlinear. Then
+\[
+                m\ge W\max_{\text{left }i} r_i .
+\]
+For masks $S,T$, let $t_i$ count the rows with different lists in left group $i$. The expected total number of changed symbols for independent uniform data is exactly
+\[
+         (1-2^{-m})C_{S,T},\qquad
+         C_{S,T}=\sum_{i:t_i>0}(a+t_i).
+\]
+If $2^m>C_{S,T}$, the maximum equals $C_{S,T}$. In particular, when $W>0$ and $m$ is fixed, at least $\lceil h_A/\lfloor m/W\rfloor\rceil$ left groups are necessary, with impossibility if $m<W$.
+\end{thm}
+\begin{proof}
+Fix a left group with $r>0$ and retain just one of its local parities among all left nondata symbols. Use the right erasure $E$ and the two messages from the proof of Theorem~\ref{thm:pool-change}, choosing $E$ to meet the maximum. The case $W=0$ is immediate for the width bound. Activate any nonempty subset of the $rW$ links from the variable sites in $E$ to this group's rows. The combined erasure is eligible.
+
+To verify this last assertion, assign an active row to one linked site $y\in E$. Assign every other left row to its own reserved position. This determines the full left local shortening since in the tested group the surviving parity and the other $r-1$ reserved symbols together with its data determine the group. On the right, deleting $y$ from $E$ leaves $h_B$ local degrees. In each right group choose as many erased nonlocal-parity positions as its remaining local dimension. There are enough because at most $a$ positions are local parities. Assign each chosen reserved position to its own right row, then the chosen information sites to the remaining right rows. These assigned coordinates give $h$ independent determining positions in the original local shortening, one per row. This certifies \eqref{eq:permissions}.
+
+At the empty mask the surviving parity is identical for the two messages. Turning on a link adds a univariate term to its reserved symbol up to a policy constant. This follows by the same row decomposition as in Theorem~\ref{thm:rectangle}. Apply the local binary linear map to the difference of that term on the two messages. Every nonempty subset of the resulting $rW$ vectors must have nonzero sum by eligibility and ordinary invariance. They are independent. This proves the width bound without requiring the right checks to ignore priority data.
+
+For the mean, fix a group with a changed row and choose a variable site $y$ changed in at least one row there. Hold all other inputs fixed. In the XOR difference of a local parity between $S,T$, the dependence on $y$ is, up to a constant, its value under the policy activating $y$ precisely in the rows where its membership changed in this group and no other links. This uses binary linearity and cancellation of all common terms. This value is a permutation of $y$. Indeed erase all nondata symbols except this parity and erase $y$. Assign one active row to $y$, all other left rows to their reserved positions, and all right rows to their reserved positions. The same determining argument applies. A changed reserved symbol is itself a permutation in the difference by testing one of its changed inputs. The identical-list hypothesis fixes the unaffected rows and groups. Sum the probabilities of change and use the union bound for the maximum. The group count follows by summing the individual capacities $\lfloor m/W\rfloor$.
+\end{proof}
+
+\begin{cor}[Sharp leading term with full right permissions]\label{cor:full-right}
+Put all $h_A$ extra left sites in one group, so $d\ge h_A$. Suppose exactly $h_B+1$ right groups contain variable sites, each with exactly $w$ such sites. With independent row decisions let $N=h_A(h_B+1)w$. In the model of Theorem~\ref{thm:concentrate-switch},
+\[
+ N\le m_{\min}\le \ceil{\log_2(1+\max\{R-1,2^NU\})}.
+\]
+If $h_A,h_B=\Theta(h)$ and $R,g$ grow at most polynomially in $h$, then $m_{\min}/N\longrightarrow1$. With one common list, the corresponding bound is obtained by replacing $N$ by $(h_B+1)w$ in both inequalities. The common-list upper and lower bounds have the same order for $g=O(h)$ and $R=O(w)$.
+\end{cor}
+\begin{proof}
+Theorem~\ref{thm:concentrate-switch} gives the first lower bound. For a common list use Theorem~\ref{thm:pool-change}. Use the number of policies in Theorem~\ref{thm:one-table} for both upper bounds. For the limit use the refined count after Corollary~\ref{cor:scaling} in place of $U$.
+\end{proof}
+
+When all lists change, the mean rewrite cost increases with the number of occupied left groups. Yet the lower bound on width increases with the maximum occupancy. The capacity inequality is necessary only. A matching construction for every possible distribution of the reserved sites remains open.
+
+\paragraph{An exact byte case with unrestricted right checks.}
+Take $R=3$, $a=1$, $g=5$, the first two groups on the left. Reserve positions $1,2$ on the left and $7$ on the right, indexing from zero. Use priority sites $4,5$ and ordinary sites $8,10,11,13,14$, of which all except $8$ are variable. The right row is fixed and uses both priority sites. Theorem~\ref{thm:concentrate-switch} forces $m\ge 2\cdot4=8$. In the indicated data order the following byte coefficients attain equality, with rows for sites $7,1,2$, respectively, before switching:
+\[
+\begin{pmatrix}
+1&2&2&1&2&1&2\\
+1&3&0&4&1&6&9\\
+8&1&0&17&33&65&253
+\end{pmatrix}.
+\]
+The last four entries of each left row can be switched independently. The local parity is XOR. The fourth case in \file{src/universal.py} tests every policy and erasure as above and compares the change on every data basis vector with the predicted support for all $65\,280$ ordered distinct policy pairs. The row order matters in the greedy search. Processing both left rows first exhausted the byte alphabet on the last right input. Processing the right row first succeeds.
+\subsection{Using the other reserved symbols to strengthen the converse}\label{sec:distribution}
+For independently switched lists write $r=\max_{i\ {\rm left}} r_i$, $h=h_A+h_B$, and let $c_j$ count the variable sites in right group $j$. Define $F(k)$ as the sum of the $k$ largest entries in the following multiset, padded by zeros:
+\[
+ \biguplus_{j:c_j>0}\left(\{\min(c_j,a+1)\}\uplus
+                   \{\underbrace{1,\ldots,1}_{(c_j-a-1)_+}\}\right).
+\]
+This is a profile of the right layout. In particular $W=F(h_B+1)$ in Theorem~\ref{thm:concentrate-switch}.
+
+\begin{thm}[A bound with arbitrary distribution of the reserved positions]\label{thm:distribution}
+In the setting of Theorem~\ref{thm:concentrate-switch}, the minimum width satisfies
+\[
+ \max_{1\le t\le r}\ tF(h-t+1)
+ \ \le\ m_{\min}\ \le\
+ \ceil{\log_2(1+\max\{R-1,U\,2^{h_A F(h)}\})},
+\]
+where $U$ is as in Theorem~\ref{thm:one-table}. The lower bound $m\ge F(h)$ holds even with nonlinear left local MDS sets. No identical-list convention beyond the raw XOR requirement is needed.
+\end{thm}
+\begin{proof}
+A right erasure of local dimension $k$ can hide at most $F(k)$ variable sites in groups with positive local residual. For $u_j>0$ residual symbols in group $j$, lose $a+u_j$ positions, including as many variable sites as possible. The successive gains as $u_j$ increases from zero are precisely the displayed entries followed by zeros. Within the available right dimension one can simultaneously maximize $F(k)$ and
+\[
+               \sum_j\min(u_j,c_j)=\min(k,\sum_j c_j).
+\]
+Indeed each positive gain increases the second sum by one. After positive gains are exhausted, favor increments that still increase the second sum. In the construction of Theorem~\ref{thm:one-table}, at most $F(h)$ variable sites can occur in a reduced test. Only their $h_A$ incident switch bits per site matter. This proves the upper bound.
+
+For the lower bound suppose $C=\sum_j c_j>0$. Select $t$ rows in a common left group. Of the other rows on the left, use $b=\min(h_A-t,C-1)$ as helpers with the entire variable list enabled. Put
+\[
+                    k=h_B+b+1 .
+\]
+This fits since the right dimension before imposing its extra checks is at least $h_B+C$. Also $F(k)=F(h-t+1)$ since $F$ is constant from $C$ onward. Choose the maximizing right erasure $E$ above. Its erased variable sites $Y$ have size $F(k)$ and one can select at least $b+1$ of them independently in the local shortening, with at most $u_j$ per group. Any prescribed $y\in Y$ can be included in such a selection.
+
+Observe all left data, the $b$ helper symbols and the right symbols outside $E$. Fixing the priority message, there are at most $Q^{D-k+b}$ observations, where $D$ is the right dimension before extra checks. This follows by counting projections of the local product. There are $Q^{D-h_B}$ ordinary messages, so two messages coincide on those observations. The coincidence persists as the selected $t$ lists vary, by ordinary invariance and cancellation of any constants in unchanged rows.
+
+Reveal in addition just one left local parity in the selected group. Leave all unselected nonhelper rows off. Every nonempty subset of the $t|Y|$ switches now makes the pattern eligible. Indeed assign an activated row to its linked $y$, and the helpers to $b$ further independent variable sites in the right shortening. Assign all remaining left rows to their own reserved positions. Together with the surviving local parity and the observations, these positions determine the left groups. Complete the independent right positions by $h_B$ further nonlocal-parity sites, assigning any reserved positions to their own rows and assigning the remaining sites bijectively to the other right rows. This gives the required independent determining positions. In this assignment the helpers are observed, so their own positions do not need to be chosen. The argument remains valid when some helpers belong to the tested group.
+
+The single surviving parity must separate the two messages under every nonempty subset. At the empty subset it agrees since all left inputs to that local code agree. As in Theorem~\ref{thm:concentrate-switch}, binary linearity of this parity now gives $t|Y|$ independent vectors. When $t=1$, observe the tested reserved symbol itself instead of the local parity. The same assignment works, with no linearity needed anywhere. The case $C=0$ is vacuous.
+\end{proof}
+
+\begin{cor}[A capacity test and a leading term]\label{cor:distribution}
+If at least $h$ right groups each have at least $w=\min(d,a+1)$ variable positions, let $s=\min(r,\lfloor(h+1)/2\rfloor)$. Then
+\[
+                         m\ge w s(h-s+1).
+\]
+In particular, even one extra site per occupied left group requires $hw$ bits. For any $h_A,h_B$, if $r/h_A\to1$, $h_A/h\to0$ and $\log_2 U=o(h_Ahw)$ along such a family, the minimum width is $(1+o(1))h_Ahw$.
+\end{cor}
+\begin{proof}
+Here $F(k)=kw$ for $k\le h$. Maximize a quadratic on the integers and apply both bounds of Theorem~\ref{thm:distribution}. For the limit, $R\le U+1$.
+\end{proof}
+
+For example $h_A=3,h_B=1,w=2$ and four sufficiently populated right groups give an eight-bit lower bound with one reserved site per occupied left group. With two or three in one group the lower bound becomes twelve. The earlier $rW$ bound would give only eight for two in one group. These are necessary tests, and do not certify feasibility at the lower endpoint.
+\subsection{A packing test across different left groups}\label{sec:dirpack}
+We now give a test that adds contributions from different groups. Use the same independent switches. Assume $d(E)=h_B+2$ for a right erasure $E$ with only positive residual groups in its support. Within $E$ choose variable sites and divide them into classes as follows. In a group with one local degree put its chosen sites in one class. In a group with at least two degrees give each chosen site its own class. Omit empty classes. Let their sizes be $w_0,\ldots,w_{p-1}$ with $p\ge2$. Two chosen sites remove two local degrees exactly when in different classes.
+
+For each occupied left group $i$ test $t_i$ of its rows, $1\le t_i\le r_i$. Use a local XOR-linear parity as the output of that group. For $t_i=1$ one may use the chosen reserved symbol directly and allow arbitrary local MDS sets there. Put
+\[
+ \ell_i=t_i w_0,\qquad n_i=t_i\sum_{j=1}^{p-1}w_j,\qquad
+ B_i=\min\{v\in\mathbb N:v(v-1)\ge 2^{\ell_i}(2^{n_i}-1)\}.
+\]
+Class zero can be chosen arbitrarily.
+
+\begin{thm}[Packing by a graph and by projective directions]\label{thm:direction-packing}
+Under the ordinary invariance, maximal recovery and raw XOR assumptions above,
+\[
+ Q\ \ge\ (p-1)+\sum_i(B_i-p+1)_+ .
+\]
+In the scalar linear case over $\F_Q$, with a common coefficient table, one also has the test
+\[
+                 Q\ \ge\ (p-1)+\sum_i(2^{n_i}-p+1).
+\]
+In addition, if at least two left groups are occupied, then $m\ge n_i+\ell_i$ for each $i$, also in the first model.
+\end{thm}
+\begin{proof}
+Fix the priority data and a possible observation outside $E$ on the right. At the empty mask there are $Q^2$ messages with this observation by Theorem~\ref{thm:nonlinear}. Denote the set by $\Omega$. Each class defines a coordinate on $\Omega$ with $Q$ values, since all sites of a class determine each other. Any two distinct class coordinates determine the message, by the two-degree deletion property. They therefore run over all ordered pairs once.
+
+With just the chosen switches available, the variation of each tested output on $\Omega$ is an XOR sum of univariate terms, up to a constant. Denote the output for a nonempty mask by $f$. Its value together with the value of any class determines the message whenever at least one enabled link uses another class. Also, outputs in two distinct groups determine the message whenever their masks admit representatives from two different classes. For both assertions use the assignment in Theorem~\ref{thm:distribution}. Assign one enabled row per tested output to an erased variable, using two different classes for two outputs, or using a different class from the one revealed. The right rows can then cover the $h_B$ remaining degrees. Assign the other left rows to their own positions. Output comparisons can be made across policies since changes in disjoint groups preserve differences between messages. In particular any nonempty mask confined to one class is a permutation of that class value.
+
+Fix $o\in\Omega$ and one fiber $G$ of class zero different from the fiber of $o$, so $|G|=Q$. Each other class singles out one point of $G$ agreeing with $o$ on that class. These $p-1$ points are distinct. For group $i$ mark each $P\in G$ with $f(P)=f(o)$ for some nonempty mask. All groups mark those $p-1$ points. Any other point can be marked by at most one group, by the two-output property. Hence it remains to lower bound the number of marks per group.
+
+Consider the $n_i$ switches outside class zero. For each nonzero selection $s$ among them let $D_s(P)$ be the corresponding output difference from $o$. Each $D_s$ is bijective on $G$. The $\ell_i$ remaining switches contribute a constant difference on $G$ taking $2^{\ell_i}$ distinct values as their mask varies. Indeed each nonempty selection confined to class zero gives a permutation there, and addition of masks corresponds to XOR of differences. These constants form a binary space $L$. Fix $0\ne\alpha\in L$. For each $s\ne0$ pair the marked vertices $D_s^{-1}(z),D_s^{-1}(z+\alpha)$ for $z\in L$, giving $2^{\ell_i-1}$ unordered edges. No edge can recur for another $s'$. Otherwise $D_{s+s'}$ would agree at both endpoints, violating bijectivity. Counting edges of a simple graph gives the first bound.
+
+For the scalar assertion, identify $\Omega$ with an affine plane. Nonconstant linear parts of the masked outputs give projective directions. Each direction other than class zero marks one distinct point of $G$. The binary span of the $n_i$ outside coefficients and one class-zero coefficient has rank $n_i+1$. Indeed every nonempty outside combination gives a bijection on $G$, so cannot belong to the class-zero direction. That direction has binary weight one in the span. Also $n_i\le m$ by independence after restriction to the direction of $G$. If $n_i=m$, the span meets every projective point by dimension. Otherwise the weight-one theorem of De Beule and Van de Voorde \cite[Theorem 3.7]{dbvv} gives at least $2^{n_i}+1$ directions. Thus at least $2^{n_i}$ points of $G$ are marked. One may use the maximum of this bound and $B_i$ when class zero is large.
+
+Finally take a mask in another group using two different classes, one of them outside class zero. Its unique mark in $G$ cannot be one of the $p-1$ common points since the output together with any class determines the message. It cannot be marked by group $i$. The $n_i+\ell_i$ switch differences for $i$ at this point are therefore binary independent.
+\end{proof}
+
+\paragraph{A finite obstruction beyond both integer estimates.}
+Suppose $h_B=1$ and two left rows can be tested in distinct groups. Suppose $E$ consists of three groups with one residual each and class sizes $1,2,2$. For a scalar table, $Q=32$ passes the numerical packing test $Q\ge30$ and the five-bit independence test, yet is impossible. Normalize the three shared directions to $(1,1),(1,0),(0,1)$ by a common projectivity. Rescale each output to give coefficient $(1,1)$ for its first class. Its two other classes have coefficients spanning binary planes $A,B$ on the two axes. The planes avoid $1$ and have zero intersection. Otherwise a mask involving distinct classes could vanish or have a shared direction, contrary to the determining property above. The private directions, using first coordinate divided by second, are exactly
+\[
+ \left(\{a/b:a\in A^*,\, b\in B^*\}
+ \ \cup\ \{(1+a)/(1+b):a\in A,\,b\in B\}\right)\setminus\{1\},
+\]
+where a star removes zero. Two such sets have to be disjoint.
+
+The finite check in \file{src/distributed.py} enumerates the $140$ planes avoiding $1$ in the polynomial basis modulo $x^5+x^2+1$. Each is formed from an unordered pair of distinct nonzero elements and their sum, deduplicating triples. Of the $14\,000$ ordered disjoint-plane pairs there are $9\,680$ different private sets. They have sizes $14,16,18,20,22,24$. Testing all $113\,340$ unordered distinct pairs of sets of total size at most $30$ finds an intersection every time. Larger pairs intersect by counting and identical sets are nonempty. Thus $m\ge6$ for this entire scalar configuration, regardless of the other groups.
+
+\paragraph{A distributed byte certificate.}
+Take five local XOR triples, the first two on the left. Use reserved sites $7,1,4$ in that order and information sites $2,5,8,10,11,13,14$. All five ordinary data sites can be switched independently in each left row. The fixed right row and the two left rows before masking are
+\[
+\begin{pmatrix}
+150&150&150&150&63&150&63\\
+150&63&209&5&150&136&209\\
+150&136&63&209&139&250&222
+\end{pmatrix}.
+\]
+Here $E=\{7,8,10,11,13,14\}$. Theorem~\ref{thm:concentrate-switch} gives four bits, Theorem~\ref{thm:distribution} gives five, and the finite obstruction gives six in the scalar model. The table proves sufficiency of eight. We leave six and seven undecided. The code checks all $440$ reduced supports of positive dimension at most three for all $1\,024$ masks. It verifies full rank on all $408\,084$ eligible pairs after local elimination. Rigidity and removal of zero shortenings extend the certificate to all erasures. The two sets of directions have sizes $25,27$ and share exactly three points. The graph test is checked in all $255$ other fibers for each output, with the origin as base. A separate enumeration checks the profile and simultaneous selection formula on $26\,612$ small parameter choices. Data appear in \file{data/distributed.json}.
+\section{Verification and measurements}\subsection{Storage examples}
+\paragraph{Variable local redundancy.}
+The implementation \file{dualpack.py} checks the two- and three-dimensional constructions on seven configurations, covering 217,344 erasure patterns by generator rank and testing 1,156 full or priority recovery plans including impossibility checks. It verifies the complementary directions on 8,164 survivor sets over 65 length-dimension combinations. The program \file{width.py} implements the polynomial construction for different group lengths over binary extensions. Among 176 seeded observations in nine configurations, 142 allowed full data recovery and 151 allowed priority recovery. The code compared 2,136 individual recovery decisions to the predicted projection size, checking every uniquely determined symbol. The six-bit example has 74 positions including a passive group. These tests sample algorithm behavior under synthetic losses.
+
+The unrestricted two-check problem has prior linear-field-size constructions \cite[Thm.~4.4]{ggy} and a recent length-$Q+1$ construction \cite{haoms}. We used only the public abstract of the latter for this comparison. The distinctions examined here are the imposed update masks, simultaneous lower bounds for nonlinear functions, and the minimum integer bit width. We make no novelty claim for the basic use of polynomial evaluation or cosets.
+We fixed $I_A=(0,1,2,4,5)$ and $I_B=I_A+8$ with four consecutive XOR groups. Set $\beta_{4g+j}=j\,2^{2g}$ as byte integers. Write $p,s$ for linear checks with coefficients $\beta,\beta^2$ in the field. Split uses $p_A,s_B$ separately. One-way uses $p_A,s_A+s_B$. Two-way uses $p_A+p_B,s_A+s_B$. The difference sets are disjoint across groups. Two-way thus attains the full ceiling. Sparse replaces $s_A$ in one-way by the single symbol at position zero. Copy uses $p_A$ and sets position 14 equal to position zero, sacrificing the distance-three floor. All have the same rate and local XOR constraints. The reverse-three row is one of the certified Pareto points with three active ordinary sites.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Design & Reverse sites & Priority / 4368 & Full / 4368\\\midrule
+Split&0&3528&2688\\
+Sparse&0&3816&2976\\
+Copy&0&3843&1536\\
+One-way&0&4200&3360\\
+Reverse-three&3&4212&3600\\
+Two-way&5&4112&4032\\\bottomrule
+\end{tabular}
+\end{center}
+At five losses the one-way and two-way priority successes overlap on 4112 patterns. Weighting the probability of priority failure by $w$ and full failure by $1-w$, one-way beats two-way on these uniform patterns iff $88w>672(1-w)$, i.e.\ $w>84/95$. This comparison omits write cost. Replication of all five priority symbols on the right is impossible within this layout since the right parity slack after the local checks is one.
+
+For independent 1\% site loss, exact priority failure is $3.45\cdot10^{-8}$ versus $4.34\cdot10^{-8}$, but full failure is $8.32\cdot10^{-6}$ versus $6.88\cdot10^{-8}$ (one-way then two-way). With independent loss probabilities $(0.02,0.20)$ in the two regions, the corresponding full failures are 0.07727 and 0.01204. Losing the entire first region defeats both. Losing the second preserves the priority data in both. Losing a uniform whole group gives priority success $1/2$ and zero full success. Placing one site from each group in each of four racks handles a single rack loss by XOR. Two such aligned rack losses defeat both. These are models of placement, without a field estimate of their prevalence.
+
+For five losses conditioned on missing priority data and priority success, exhaustive minimization over survivor subsets gave mean input counts 5.43 and 7.94, including 1.08 and 3.52 remote inputs at minimum total reads. Ratios of total inputs to missing priority symbols were 3.15 and 4.59. The successful populations differ (3738 and 3650). The full-data input ratios were 3.00 and 3.15. These are reads for missing systematic data, excluding parity rebuild and aggregation. The three-region test in \file{three.json} checks all 4096 loss patterns against the suffix formula, with two data sites per group of four.
+
+\paragraph{Updates and payload.}
+For an individual update uniformly distributed within its class, one-way changes on average 4.6 parity blocks for priority data and 2.6 for ordinary data. Two-way changes 4.6 for either. For ordinary fraction $p$, the one-way mean is $4.6-2p$. At $p=0.9$ this saves 39.13\% of changed parity slots. There are two remote changes per crossing, yet only one delta block needs to cross if the destination computes both changes. For a batch the minimum number of transmitted field symbols for linear aggregation in one direction is the rank of the submatrix mapping the changed data to remote parity. Its image has that dimension and a basis attains it. We assume shared knowledge of positions, arbitrary net deltas and separate accounting by direction. With $b$ independent writes the expected payloads in block units are $1-p^b$ versus $2-p^b-(1-p)^b$. At $p=0.9$, $b=1,4,16$ the exact expectations are 0.100, 0.344, 0.815 versus 1.000, 1.344, 1.815. The 90\% reduction holds for individual writes. In 40 simulated batches per cell the corresponding mean serialized payloads were 512, 1126 and 3379 bytes versus 4096, 5222 and 7475 bytes with 4096-byte blocks. The simulation verified payload reconstruction and parity updates for 3600 batches across six designs. It excludes headers, retries, acknowledgment, durability and synchronization.
+
+\subsection{Changing the permission set}\label{sec:switchresults}
+\paragraph{Fixed unrestricted rows.}
+The binary reference \file{masks.py} implements Theorem~\ref{thm:compress} with level-wise Vandermonde columns, $h_B=1$ or 2. In the latter tests $H_2$ is supplemented by the next moment plus a group multiple of $H_2$ locally. The resulting line ratios are sums of erased labels translated into disjoint cosets. This follows by applying the interpolation identity of Lemma~\ref{lem:moments} to a support of $a+1$ positions. We checked 94,619 local supports, including 2,655 in the critical odd case. For the bad denominator example the three syndromes were $(0,0,0)$ and with the new pole $(0,0,4)$. On seven global configurations generator and check calculations verified every unit write, both ambiguity dimensions for all 119,552 patterns, and 1,008 individual data decisions with explicit recovery plans. This is an incremental test of fixed-check completion, not a benchmark of all possible check choices.
+
+\paragraph{Simultaneous masks.}
+The program \file{check_switch.py} checks directions over the union of masks separately in each group. For an unforced line it checks nonzero first component, then disjointness from every other group's unforced directions. For a plane it compares the directions of two line generators sharing the first $a$ sites. This suffices simultaneously, since the local choice never depends on a different group's mask. The total was 8,557 local configurations, 454,502 residual lines and 559,749 planes.
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$R$ & $Q$ & Left & Variable right & Data & $\log_2$ masks & Left lower bound\\\midrule
+4 &256&46&1&142&2&138\\
+4 &1024&193&16&625&47&579\\
+8 &512&50&1&304&5&300\\
+8 &4096&442&1&1994&4&2867\\
+8 &32768&3585&64&21892&383&21510\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every last-column entry exceeds $Q/2$. The first row also contains a passive right group. Across 88 seeded transitions, incremental updates equaled fresh encoding, all symbols outside the distinguished left group stayed fixed, and the decoder checked 355 erased data decisions against the projection formula. For $Q=256$ and 512 the program also swept a changed input through every alphabet value for each of 6 and 496 mask pairs respectively, testing the reserved difference. Exactly one value gave zero each time. The large mask counts refer to the structural test, not enumeration of all transitions.
+
+The separate greedy implementation \file{greedy_switch.py} succeeded over a byte at $(R,d)=(5,3),(6,4),(7,5)$ with left/right group counts $(1,2),(2,1),(1,1)$. For $(8,5)$ and one group on each side, the fixed ordering ran out of choices at eight and nine bits, then succeeded at ten. These failures below the sufficient bound do not prove impossibility.
+
+\paragraph{Reading existing parity and measuring the conversion.}
+For the byte case $(R,d)=(7,5)$, one group per region, the 16 masks give 240 directed changes. We enumerated all independent subsets of the 14 old generator columns up to dimension eight, retaining a minimum read set spanning the three new outputs. Theorem~\ref{thm:oldreads} gives the exact answer in all 240 cases. In 203 the difference method itself attained the minimum. In the remaining 37, recomputation read fewer blocks. Proposition~\ref{prop:readexample} shows why this conclusion about the two candidate methods cannot be assumed at other lengths.
+
+The single-threaded AVX2 experiment \file{switch_bench.cpp} used the host and CPU pinning of the processor study below. It compared three precomputed plans. The difference method computes the reserved correction once and updates three old values. Rebuilding combines systematic data directly into the three new values. The minimum-read plan breaks ties by the recorded number of nontrivial scalar products, retaining the difference method on equal counts when available. A fused loop processes 32 bytes at a time. All 720 directed method outputs were checked at 256 bytes against polynomial multiplication on separately encoded words. Table setup and matrix input took 4.45 ms and the exhaustive plan search took 163 ms once, outside the timing windows.
+
+Use all 120 unordered mask pairs, shuffled each round. Reverse direction order across rounds and rotate method order within pairs. After two warmup rounds use 15 rounds of 32 round trips at 4 KiB and six rounds of one round trip at 1 MiB. Check the three original values after each window. Report microseconds per transition averaged over both directions in a window, with medians, median absolute deviations and empirical window p95 across 1,800 or 720 windows per method.
+\begin{center}\small
+\begin{tabular}{llrrr}
+\toprule
+Block & Method & Median & MAD & p95\\\midrule
+4 KiB & Difference &1.30&0.26&2.54\\
+&Rebuild &3.75&0.52&6.92\\
+&Minimum reads &1.49&0.45&3.37\\
+1 MiB & Difference &403&62&669\\
+&Rebuild &1269&200&2037\\
+&Minimum reads &424&117&988\\
+\bottomrule
+\end{tabular}
+\end{center}
+With 4 KiB blocks the difference medians rose from 0.99 to 1.86 microseconds as the number of toggled sites rose from one to four. Optimizing the number read did not minimize median CPU time. These are warm repeated memory operations with dense vector stores, even on zero byte deltas. Neither metadata synchronization nor physical device or network time is included. The mathematical rewrite average counts scalar values that differ. It does not predict the fraction of whole storage blocks written.
+
+\subsection{Processor measurements}
+A single process pinned to logical CPU 2 in Ubuntu 22.04 on WSL2 used a Ryzen 5 5600H, 6 cores, 12 threads, 32 KiB L1 data, 512 KiB L2 per core and 16 MiB L3. GCC 11.4 used \file{-O3 -mavx2 -std=c++17}. The same sparse matrix evaluator applies byte multiplication by two nibble tables and AVX2 shuffles. Coefficients one use XOR. Fixed tower multipliers are expanded into byte-plane matrices, with planar inputs already available. The gates compare polynomial products, scalar lookup and AVX2 outputs byte for byte on 277-byte buffers including remainders. All 89 plans passed. Python checks recovery maps on generator rows and plane expansion against tower products. Lookup initialization took 0.915 ms and text parsing 45.38 ms for all plans. Plane expansion for encoding took 7.63 and 38.01 ms for 64 and 128 bits. Plans, allocation and format conversion are outside the hot loop.
+
+Job order was shuffled in every round with two warmup rounds, 41 AVX2 rounds and 11 lookup rounds at 4 KiB. Each timing window repeats a job for at least 300 microseconds (lookup 100), with 100 fixed-class-mix updates per batch in the mixed jobs. No explicit cache flush was used. Separate first calls record latency before each window, with mixed jobs cycling through the shuffled sequence. Reported p95 is the nearest-rank percentile of these first calls, not a service-level tail estimate. GiB/s counts input data for encoding, the supplied delta for updates, and reconstructed blocks for repair. It excludes original-data reads for delta formation. The 1 MiB storage working set is close to the L3 capacity.
+
+\begin{center}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Block & Task & Split & One-way & Two-way & One-way p95 ($\mu$s)\\\midrule
+4 KiB & Encode &4.05&2.97&2.35&15.70\\
+&90\% ordinary &4.19&3.95&2.44&2.10\\
+&10\% ordinary &4.47&2.57&2.46&2.64\\
+&Local XOR &4.90&4.55&4.97&1.60\\
+&Recover 0,1 &1.99&1.98&1.05&4.82\\
+&Recover 0,1,2 &---&1.11&1.11&13.31\\
+&Recover 0,1,8,9 &1.99&1.33&1.04&60.58\\
+1 MiB & Encode &3.70&2.70&2.07&5491\\
+&90\% ordinary &4.76&4.38&2.55&399\\
+\bottomrule
+\end{tabular}
+\end{center}
+Throughput entries are payload GiB/s at the median window time. At 4 KiB and 90\% ordinary writes the one-way and two-way medians $\pm$ median absolute deviations were $0.965\pm0.109$ and $1.562\pm0.264$ microseconds. Lookup medians were 12.28 and 24.07 microseconds. For full recovery of four missing symbols, one-way had a 60.58 microsecond first-call p95 versus 17.17 for two-way despite its higher median throughput. Local XOR uses the same arithmetic in each scheme. Variations between those rows illustrate timing noise.
+
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{thebibliography}{99}
+\bibitem{km} J. Kurihara, R. Matsumoto and T. Uyematsu.
+\bibitem{mr} U. Mart\'inez-Pe\~nas and F. R. Kschischang. Universal and dynamic locally repairable codes with maximal recoverability via sum-rank codes. \ax{1809.11158}.
+\bibitem{ggy} S. Gopi, V. Guruswami and S. Yekhanin. Maximally recoverable LRCs: a field size lower bound and constructions for few heavy parities. \ax{1710.10322}.
+\bibitem{hyper} P. DeOrsey, S. G. Hartke and J. Williford. A classification of hyperfocused 12-arcs. \ax{2105.08300}.
+\bibitem{nwf} G. L. Nemhauser, L. A. Wolsey and M. L. Fisher. An analysis of approximations for maximizing submodular set functions, I. Mathematical Programming 14 (1978), 265--294.
+\bibitem{karp} R. M. Karp. Reducibility among combinatorial problems. Complexity of Computer Computations (1972), 85--103.
+\bibitem{almost} Q. Chen, M. Cheng and B. Bai. Matroidal entropy functions: a quartet of theories of information, matroid, design, and coding. Entropy 23 (2021), 323.
+\bibitem{cai} H. Cai and M. Schwartz. \href{https://www.ece.mcmaster.ca/~schwam10/publications/MSjrnl65.pdf}{A bound on the minimal field size of LRCs, and cyclic MR codes that attain it}. IEEE Transactions on Information Theory 69(4), 2023.
+\bibitem{haoms} J. Hao, C. Ma and K. W. Shum. \href{https://doi.org/10.1109/ISIT62367.2026.11653966}{Constructions of maximally recoverable codes with two global parities and length $q+1$}. ISIT, 2026.
+\bibitem{liu} S. Liu and C. Xing. Maximally recoverable local reconstruction codes from subspace direct sum systems. \ax{2111.03244}.
+\bibitem{convert} F. Maturana and K. V. Rashmi. Convertible codes: efficient conversion of coded data in distributed storage. \ax{1907.13119}.
+\bibitem{lrconvert} S. Ge, H. Cai and X. Tang. Locally repairable convertible codes: improved lower bound and general construction. \ax{2504.06734}.
+\bibitem{kmnetwork} R. Koetter and M. M\'edard. \href{https://web.mit.edu/~medard/www/mpapers/aaatnetworkcoding.pdf}{An algebraic approach to network coding}. IEEE/ACM Transactions on Networking 11(5), 782--795, 2003.
+\bibitem{dbvv} J. De Beule and G. Van de Voorde. The minimum size of a linear set. \ax{1804.07388}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,543 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathbb F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\xx}{\boldsymbol x}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\sig}{\sigma}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dg}{\deg_q}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title{Nested optimal codes with rank locality\\ from linearized interpolation}
+\author{Research note on the generator matrix construction}
+\date{}
+\begin{document}
+\maketitle
+\section{One set of local equations at several rates}
+\subsection{Notation and the dimension bound}
+
+Let $F=\F_q$, $K=\F_{q^m}$, $\sigma(x)=x^q$ and $x^{[j]}=\sigma^j(x)$. We use $\sigma^j$ also for the formal polynomial $X^{q^j}$, with multiplication given by composition. Formal polynomial identities will be distinguished from equalities on $K$. Let $U_1,\ldots,U_\ell\subset K$ be $R$-dimensional $F$-spaces in direct sum. Write $\xx_i$ for an ordered basis of $U_i$ and $\xx$ for their concatenation, of length $n=\ell R\le m$. For $1\le r<R$ put
+\[
+ \M_j(\xx)=\Span_K\{\xx^{[a]}:0\le a<j\},\qquad
+ \PP_r=\prod_{i=1}^\ell \M_r(\xx_i),\qquad
+ H_{t,r}=\PP_r\cap\M_{tR+r}(\xx).
+\]
+The product is on disjoint coordinate blocks. A full layer at $t$ means
+\begin{equation}\label{eq:full}
+ \dim_K H_{t,r}=(t+1)r,\qquad 0\le t<\ell .
+\end{equation}
+At $t=0$ equality holds automatically. In fact, if one starts with arbitrary fixed local spaces of dimension at most $r$, containing $\M_r(\xx)$ in their product forces the product to be $\PP_r$.
+
+For $k=tr+u$, $1\le u\le r$, let
+\begin{equation}\label{eq:dist}
+ d(k)=n-tR-u+1=n-k+1-(\lceil k/r\rceil-1)(R-r).
+\end{equation}
+This is the rank-local Singleton bound in the present setting \cite{kadhe}. Indeed, forcing a codeword to vanish on any $t$ groups and $u-1$ further positions costs at most $tr+u-1$ dimensions. A nonzero solution has at most $n-tR-u+1$ nonzero coordinates. Its rank weight, the $F$-dimension of the span of its entries, is at most this number.
+
+For $S\subseteq\{1,\ldots,\ell\}$ let $A_S$ be the monic subspace polynomial of $\bigoplus_{i\in S}U_i$, with $A_\varnothing=X$. Its $q$-degree is $|S|R$. To adjoin one independent vector $v$ to a root space with subspace polynomial $A$, replace $A$ by
+\begin{equation}\label{eq:update}
+ A^{[1]}-A(v)^{q-1}A .
+\end{equation}
+This polynomial vanishes on the enlarged space and has the required degree. Uniqueness follows by subtraction, since a nonzero polynomial of $q$-degree $D$ has at most $q^D$ roots. For the same reason, evaluation at $\xx$ is injective for $D<n$, and
+\[
+ \wt_F(f(\xx))=n-\dim_F\bigl(\ker f\cap\Span_F(\xx)\bigr)\ge n-D
+ \quad (f\ne0,\ \dg f\le D).
+\]
+
+\begin{lemma}\label{lem:scalar}
+One has $\dim_K H_{t,r}\le(t+1)r$. Under equality, for every $S$ of size $t$ and every $i\notin S$, the restriction of $A_S$ to $U_i$ is multiplication by a nonzero scalar.
+\end{lemma}
+\begin{proof}
+The projection on the blocks in $S$ has rank at most $tr$. In the ambient $\M_{tR+r}(\xx)$ its kernel has dimension $r$, since the restriction has rank $tR$ by the Moore determinant. A basis of that kernel consists of the evaluations of $A_S^{[a]}$ for $0\le a<r$, by their successive degrees. Equality forces all these rows to belong to $\PP_r$.
+
+Write $y=A_S(\xx_i)=\sum_{j=0}^{r-1}b_j\xx_i^{[j]}$. If the last nonzero coefficient has index $j>0$, then $y^{[r-j]}$ has a nonzero coefficient at $\xx_i^{[r]}$ and all remaining terms have smaller indices. This contradicts $y^{[r-j]}\in\M_r(\xx_i)$, since $r+1\le R$. Thus $y=b_0\xx_i$. Directness gives $b_0\ne0$.
+\end{proof}
+
+\begin{proposition}\label{prop:newton}
+If for one ordering each $A_{\{1,\ldots,j\}}$ is scalar on every remaining group, all layers are full for every $r$. More generally, suppose $F_j$ is scalar on each group (zero allowed), $\dg F_j=jR$, and $F_0=X$. For fixed $r$, order the rows
+\begin{equation}\label{eq:gen}
+ \bigl(F_j(\xx)\bigr)^{[a]},\qquad 0\le j<\ell,\quad 0\le a<r,
+\end{equation}
+lexicographically by $(j,a)$. The first $k$ rows generate an optimal code of distance $d(k)$. Its local restrictions have dimension $\min(k,r)$ and distance $R-\min(k,r)+1$.
+\end{proposition}
+\begin{proof}
+The rows lie in $\PP_r$ and have distinct $q$-degrees. For the first $k$ rows the largest degree is $tR+u-1<n$. Injectivity and the root bound give dimension $k$ and distance at least $d(k)$. Equation~\eqref{eq:dist} gives the reverse inequality. The first $\min(k,r)$ Moore rows already supply the whole local restriction. On a group, the same root bound and the ordinary Singleton bound give the stated distance. Taking $u=r$ proves fullness. For the first assertion take $F_j=A_{\{1,\ldots,j\}}$.
+
+There is also a direct witness for these latter rows. Adjoin the first $u-1$ basis elements of $U_{t+1}$ to the first $t$ groups by \eqref{eq:update}. The resulting polynomial is a linear combination of the first $u$ shifts of $A_{\{1,\ldots,t\}}$. Its kernel on the node span has dimension exactly $tR+u-1$. For arbitrary $F_j$ as above, the same witness belongs to the code because fullness implies Lemma~\ref{lem:scalar}, and $\PP_r\cap\M_{tR+u}$ has dimension at most $tr+u$ by the same projection argument.
+\end{proof}
+
+\section{Four layers determine all the others}
+
+\begin{theorem}\label{thm:four}
+Assume $\ell\ge4$. The following conditions are equivalent.
+\begin{enumerate}
+\item For some $1\le r<R$, equality \eqref{eq:full} holds at $t=0,1,2,3$.
+\item For every $r$ and every $t$, equality \eqref{eq:full} holds.
+\item For every $r$ there is a nested sequence of optimal codes as in Proposition~\ref{prop:newton}, using the same prefix subspace polynomials for all $r$.
+\end{enumerate}
+There is a test using only the individual group polynomials, described below. The assertion is about a fixed local product at the different layers.
+\end{theorem}
+
+\subsection{The first two nontrivial layers}
+
+Write $B_i=A_{\{i\}}$. The scalar property for all singletons is equivalent to
+\begin{equation}\label{eq:common}
+ B_i=D-\lambda_i X,\qquad D=\sigma^R+\sum_{j\in J}b_j\sigma^j,\qquad
+ J\subseteq\{1,\ldots,R-1\},\quad b_j\ne0 .
+\end{equation}
+Indeed, if $B_z|_{U_i}=cX$, the monic polynomial $B_z-cX$ must equal $B_i$. Conversely \eqref{eq:common} gives $B_z|_{U_i}=(\lambda_i-\lambda_z)X$. The $\lambda_i$ are distinct and nonzero, since the $U_i$ are disjoint off zero and the $B_i$ are separable. Put
+\begin{equation}\label{eq:fields}
+ s=\gcd\bigl(m,\{R-j:j\in J\}\bigr),\quad E=\F_{q^s},\quad
+ \rho=\sigma^R|_E,\quad E_0=E^\rho=\F_{q^g},\quad g=\gcd(s,R),
+\end{equation}
+taking $s=m$ for $J=\varnothing$. Then $D(cx)=\rho(c)D(x)$ for $c\in E$ and $U_i$ is an $E_0$-space.
+
+To remove one group $U_z$, replace the others by $V_i=B_z(U_i)$, $i\ne z$. These spaces are in direct sum, since the kernel on the original sum is exactly $U_z$. If $A'_S$ denotes a subspace polynomial for the new groups, monicity and the degree give
+\begin{equation}\label{eq:short}
+ A_{S\cup\{z\}}=A'_S\circ B_z.
+\end{equation}
+As $B_z$ acts by a nonzero scalar on each remaining group, the scalar condition on the left is equivalent to the corresponding one for $A'_S$. A simultaneous rescaling of all groups also preserves this condition, because the polynomial for $cU$ is $c^{q^{\dim_F U}}A_U(X/c)$.
+
+In particular $V_i=(\lambda_i-\lambda_z)U_i$. For $c_i\ne0$ the coefficient of $\sigma^j$ in the polynomial of $c_iU_i$, $j\in J$, is $b_j c_i^{q^R-q^j}$. These coefficients agree for $i$ and $h$ precisely when $c_i/c_h\in E$. Thus the scalar condition for all pairs implies, for fixed distinct $z,h$,
+\begin{equation}\label{eq:line}
+ \lambda_i=a+b\mu_i,\qquad a=\lambda_z,\quad b=\lambda_h-\lambda_z,\quad
+ \mu_i\in E,\qquad \mu_z=0,\quad\mu_h=1.
+\end{equation}
+Conversely \eqref{eq:line} implies the pair condition by the same calculation for any removed group.
+
+\subsection{The third nontrivial layer}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+Assume (1). Lemma~\ref{lem:scalar} gives the scalar conditions through triples, so \eqref{eq:common} and \eqref{eq:line} hold.
+
+\emph{Case 1.} If $a/b\in E$, put $T=b^{-1}D$. Each $U_i$ is an eigenspace with eigenvalue $\theta_i=\lambda_i/b\in E$. The operator is $\rho$-semilinear over $E$. For $x\in U_i$,
+\[
+ T^{\circ j}(x)=\theta_{i,j}x,\quad
+ \theta_{i,0}=1,\quad \theta_{i,j+1}=\rho(\theta_{i,j})\theta_i .
+\]
+Now $\dg T^{\circ j}=jR$, so Proposition~\ref{prop:newton} gives (2).
+
+\emph{Case 2.} Suppose $a,b$ are independent over $E$. Remove $U_z$ and divide the image spaces by $b$. The new spaces $\mu_i U_i$ have the same $D$ and the new slopes
+\[
+ \lambda'_i=a\,\frac{\rho(\mu_i)}{\mu_i}+b\,\rho(\mu_i),\qquad i\ne z.
+\]
+By \eqref{eq:short}, the original triple condition gives the pair condition for these spaces. Applying \eqref{eq:line} to the new slopes puts their coefficient pairs on an affine $E$-line in $E^2$. Since the second coordinates are distinct, the first coordinate is an affine function of the second. Dividing by $\rho(\mu_i)$ gives
+\begin{equation}\label{eq:inverse}
+ \nu_i=A+B\rho(\nu_i),\qquad \nu_i=\mu_i^{-1},\quad A,B\in E,\quad B\ne0.
+\end{equation}
+Here $B=0$ would make all $\nu_i$ equal. The ratio of any two nonzero differences of solutions of \eqref{eq:inverse} is fixed by $\rho$. Hence $\nu_i=\nu_*+v t_i$ for $\nu_*,v\in E$, $v\ne0$, and $t_i\in E_0$.
+
+Set $w_i=(t_i,1)$ for $i\ne z$, $w_z=(1,0)$, and use the linear forms
+\[
+ L(X,Y)=vX+\nu_*Y,\qquad P(X,Y)=aL(X,Y)+bY .
+\]
+We have $\lambda_i=P(w_i)/L(w_i)$ with every denominator nonzero. To see why this description persists, remove \emph{any} group $U_j$. For $i\ne j$,
+\[
+ \lambda_i-\lambda_j=
+ \frac{\det\!\left(\begin{smallmatrix}P_X&P_Y\\L_X&L_Y\end{smallmatrix}\right)}
+ {L(w_j)}\,\frac{\det(w_i,w_j)}{L(w_i)},
+\]
+where subscripts denote coefficients. The first factor is common and nonzero. The numerator of the second is in $E_0^\times$ and stabilizes $U_i$. Up to common scaling the new spaces are therefore $L(w_i)^{-1}U_i$. For $x\in U_i$,
+\[
+ D\bigl(L(w_i)^{-1}x\bigr)
+ =\frac{P(w_i)}{L^\rho(w_i)}\, L(w_i)^{-1}x ,
+\]
+where $\rho$ acts on the coefficients of $L$. These new slopes are distinct, since the spaces are direct and the kernel for one slope has dimension at most $R$. Thus we have the same representation with denominator $L^\rho$. Repeating the removal and using \eqref{eq:short} proves the scalar condition for every prefix. Proposition~\ref{prop:newton} gives (2).
+
+Finally (2) gives (3) by Lemma~\ref{lem:scalar} and Proposition~\ref{prop:newton}, and (3) gives (1) by the dimension bound.
+\end{proof}
+
+\paragraph{Test on given groups.}
+First check directness. Compute the $B_i$ and reject if \eqref{eq:common} fails. Accept if all $\lambda_i/\lambda_1$ belong to $E$. Otherwise form \eqref{eq:line} for $z=1,h=2$ and require all $\mu_i\in E$. Accept exactly when
+\[
+ \frac{\nu_i-\nu_2}{\nu_3-\nu_2}\in E_0\quad (i\ne1).
+\]
+The two cases in the proof show sufficiency, including when there are exactly four groups. Given independent nodes, \eqref{eq:update} updates both coefficients and remaining evaluations in $O(R^2)$ operations per group. Subfield membership uses $x^{[s]}=x$ or $x^{[g]}=x$. Counting a field operation and one $q$-power as unit costs gives $O(\ell R^2+\ell m)$ operations, apart from integer gcd computations. Checking directness separately costs $O(mn^2)$ base-field operations by elimination. Selecting nodes is a different problem, addressed in Section~\ref{sec:binary}.
+
+\begin{example}[Three layers do not suffice]\label{ex:sharp}
+Take $q=2$, $R=3$, $\ell=4$ and $K=\F_2[z]/(z^{12}+z^7+z^6+z^5+z^3+z+1)$. Use $D=X^8+X^2$ and take $U_i=\ker(D-\lambda_i X)$ for the hexadecimal coefficient masks
+\[
+ \mathtt{174},\quad\mathtt{175},\quad\mathtt{c56},\quad\mathtt{c57}
+\]
+(bit $j$ denotes $z^j$). The four kernels have dimension three and form a direct sum, as certified in \texttt{sharp.json}. The slopes form a coset of $E=\F_4$ different from $E$ itself. Thus the singleton and pair conditions hold. As $E_0=\F_2$, three distinct finite reciprocals cannot lie on an affine $E_0$-line. The last layer fails. Direct intersection ranks for $t=0,1,2,3$ are $(1,2,3,3)$ at $r=1$ and $(2,4,6,7)$ at $r=2$.
+\end{example}
+
+\section{How many groups can one operator supply?}
+
+Fix $s\mid m$, $E=\F_{q^s}$, $\rho=\sigma^R|_E$, $E_0=\F_{q^g}$ with $g=\gcd(s,R)$, and $h=s/g$. Let $T$ be a linearized polynomial of $q$-degree $R$ whose nonzero terms have positive indices congruent to $R$ modulo $s$. Then $T$ is $\rho$-semilinear over $E$. For $\mu\in E_0^\times$ write
+\[
+ W_\mu=\ker_K(T^{\circ h}-\mu X),\qquad
+ \mathcal N_T=\{\mu\in E_0^\times:\dim_F W_\mu=hR\}.
+\]
+The products of conjugates below also occur in skew polynomial evaluation \cite{mp}. Here we count full $R$-dimensional groups in a prescribed ambient field.
+
+\begin{theorem}\label{thm:capacity}
+The largest number of $R$-dimensional $F$-spaces in direct sum on which $T$ acts by scalars in $E^\times$ equals $h|\mathcal N_T|$. For every number of groups up to this maximum, \eqref{eq:gen} with $F_j=T^{\circ j}$ gives all dimensions.
+\end{theorem}
+\begin{proof}
+Suppose $T(x)=\theta x$ on an $R$-space $U$, $\theta\in E^\times$. By the root bound $U$ is the whole kernel, hence an $E_0$-space. It is fixed pointwise by $S=\theta^{-1}T$. An $E_0$-basis of $U$ remains independent over $E$. Otherwise take a shortest dependence over $E$, normalize one coefficient to one, apply $S$ and subtract. Minimality forces every coefficient to be fixed by $\rho$, a contradiction. Thus $\dim_F EU=sR/g=hR$. Also $T^{\circ h}$ is $E$-linear and equals $\mu\,\id$ on $EU$, where $\mu=\Nm_{E/E_0}(\theta)$. The root bound gives $EU=W_\mu$. At most $h$ independent groups fit per norm.
+
+Conversely let $\mu\in\mathcal N_T$. Choose $\theta$ with norm $\mu$ by surjectivity of finite-field norms. On $W_\mu$, $S=\theta^{-1}T$ satisfies $S^h=\id$. Indeed $T$ preserves $W_\mu$ because $\rho(\mu)=\mu$. For $w\in W_\mu$ and $c\in E$ the vector
+\[
+ \sum_{j=0}^{h-1} S^j(cw)=\sum_{j=0}^{h-1}\rho^j(c)S^j(w)
+\]
+is fixed by $S$. As $c$ runs over an $E_0$-basis of $E$, the coefficient matrix is invertible. Its columns are a permutation of those of a Moore matrix for $q^g$, since $\gcd(R/g,h)=1$. Thus $w$ lies in the $E$-span of the fixed space $U$. By the independence argument above $\dim_{E_0} U=\dim_E W_\mu=R/g$. For an $E_0$-basis $c_1,\ldots,c_h$ of $E$ we obtain
+\[
+ W_\mu=\bigoplus_{i=1}^{h} c_i U,\qquad
+ T(c_i x)=\theta\frac{\rho(c_i)}{c_i}\,c_i x\quad (x\in U).
+\]
+Distinct norms give independent eigenspaces of $T^{\circ h}$. This attains the upper bound. The scalar recurrence in the proof of Theorem~\ref{thm:four} proves the final assertion.
+\end{proof}
+\section{Binary fields at the smallest possible positive gap}\label{sec:binary}
+
+In this section $q=2$, $\ell\ge4$ and $\gcd(m,R)=1$. We ask for groups satisfying Theorem~\ref{thm:four}. All restrictions on parameters in this section refer to this question.
+
+\begin{proposition}\label{prop:gap}
+Necessarily $\ell<R$ and $m\ge\ell(R+1)$. If $0<m-\ell R<R$, then $\ell\mid m$.
+\end{proposition}
+\begin{proof}
+Use the notation of \eqref{eq:fields}. Now $g=1$. Case 2 in Theorem~\ref{thm:four} permits only $|E_0|+1=3$ groups. In Case 1 the set $J$ cannot be empty. Otherwise the ratios of all nonzero elements of one group would be fixed by $\sigma^R$, hence in $\F_2$, contrary to $R>1$. Thus $s\le R-1$. There is only one possible norm, so Theorem~\ref{thm:capacity} gives $\ell\le s$ and $m\ge sR$. As $s\mid m$ and $m\ne sR$ by coprimality, $m\ge s(R+1)\ge\ell(R+1)$. If $m<(\ell+1)R$, we must have $s=\ell$.
+\end{proof}
+
+\begin{theorem}\label{thm:binary}
+Let $4\le\ell<R$, $\gcd(\ell,R)=1$, $m=\ell(R+1)$ and $R=2^a b$ with $b$ odd. Groups satisfying Theorem~\ref{thm:four} exist if and only if
+\begin{equation}\label{eq:arith}
+ \ell\mid 2^a-1,\qquad
+ \ell\mid\ord_p(2)\quad\text{for every odd prime }p\mid b .
+\end{equation}
+The first test is automatic for odd $R$. The second is empty for a power of two. Whenever these tests pass, a deterministic construction uses polynomially many binary operations in $m$, given a presentation of $K$.
+\end{theorem}
+
+\subsection{Why the coefficients descend to a small field}
+
+\begin{proof}[Proof of Theorem~\ref{thm:binary}, necessity of a polynomial norm]
+Proposition~\ref{prop:gap} and its proof force $s=\ell$. In Case 1 take $T$ as there. Its support has positive indices congruent to $R$ modulo $s$. By Theorem~\ref{thm:capacity}, $W_1$ is an $E$-hyperplane of $K$ of binary dimension $sR$. By nondegeneracy of the trace pairing, $W_1=\beta\ker \Tr_{K/E}$ for some $\beta\ne0$. Replace $T$ by $x\mapsto\beta^{-1}T(\beta x)$, which preserves the support. Then $T^{\circ s}-X$ and the formal trace polynomial
+\[
+ H=\sum_{j=0}^{R}\sigma^{sj}
+\]
+have the same $2^{sR}$ roots and the same ordinary degree. Their coefficients at $X$ are both one in characteristic two, since $T$ has no term in $X$. Consequently as \emph{formal polynomials}
+\begin{equation}\label{eq:trace}
+ T^{\circ s}=X+H=\sum_{j=1}^{R}\sigma^{sj}.
+\end{equation}
+If the lowest index of $T$ is $i_0$, the lowest index of its $s$-fold composition is $si_0$ with nonzero coefficient. Hence $i_0=1$, $s\mid R-1$, and
+\[
+ T=\sum_{i=0}^d a_i\sigma^{1+si},\qquad d=(R-1)/s.
+\]
+Commutation with $T^{\circ s}$ in \eqref{eq:trace} implies commutation with $H$. At index $1+s(i+1)$, for $0\le i\le d$, the coefficients of $TH$ and $HT$ give
+\[
+ \sum_{j=0}^{i+1}a_{i+1-j}=\sum_{j=0}^{i+1}a_{i+1-j}^{[sj]},
+ \qquad a_{d+1}=0 .
+\]
+Here $d+1\le R$. After cancelling $j=0$, induction cancels $j\ge2$ and yields $a_i=a_i^{[s]}$. Thus all coefficients belong to $E$.
+
+Write $A(Y)=\sum_{i=0}^d a_iY^i\in E[Y]$. The operator $\sigma^s$ commutes with its coefficients, while $\sigma$ squares them. Since $T=A(\sigma^s)\sigma$, comparison in \eqref{eq:trace} gives
+\begin{equation}\label{eq:norm}
+ \prod_{j=0}^{s-1} A^{[j]}(Y)=B_R(Y)=1+Y+\cdots+Y^{R-1}.
+\end{equation}
+The superscript on $A$ acts only on coefficients. This proves necessity of \eqref{eq:norm}.
+\end{proof}
+
+\subsection{The arithmetic test and the converse}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:binary}]
+A monic binary irreducible factor $f$ of degree $e$ and multiplicity $v$ in $B_R$ splits over $E$ into $c=\gcd(s,e)$ irreducibles permuted transitively by coefficient squaring. The product of all $s$ coefficient conjugates of any one of these irreducibles equals $f^{s/c}$. By unique factorization \eqref{eq:norm} is soluble exactly when
+\begin{equation}\label{eq:val}
+ s/\gcd(s,e)\mid v\qquad\text{for every such } f.
+\end{equation}
+For sufficiency choose one of the $c$ factors to the power $vc/s$ for each $f$.
+
+Now
+\[
+ B_R=(Y-1)^{2^a-1}
+ \left(\frac{Y^b-1}{Y-1}\right)^{2^a}.
+\]
+The polynomial in parentheses is squarefree and coprime to $Y-1$. The linear factor requires $s\mid 2^a-1$. For every other factor, $\gcd(s,2^a)=1$ by coprimality, so \eqref{eq:val} requires $s\mid e$. A root of order $v'>1$ dividing $b$ has degree $\ord_{v'}(2)$. This includes roots of each prime order $p\mid b$, and conversely $\ord_p(2)\mid\ord_{v'}(2)$ whenever $p\mid v'$. This proves equivalence with \eqref{eq:arith}. In particular $s\mid R-1$, since every odd prime divisor is $1\bmod s$ by Fermat's theorem.
+
+Choose $A$ as above. Its constant coefficient is nonzero and $\deg A=(R-1)/s$. With $T=A(\sigma^s)\sigma$, the norm identity gives \eqref{eq:trace}. Hence $\ker_K(T^{\circ s}-X)=\ker\Tr_{K/E}$ has binary dimension $sR$. Theorem~\ref{thm:capacity} with $\theta=1$ gives $s$ direct groups. The algorithm below proves the complexity claim.
+\end{proof}
+
+\paragraph{Construction given a binary field presentation.}
+For $(\ell,R,r,k)$ as above, put $s=\ell$.
+\begin{enumerate}
+\item Test \eqref{eq:arith}. Find a binary basis $c_1,\ldots,c_s$ of $E$ by solving $\sigma^s(x)=x$ in $K$.
+\item Factor $B_R$ over $\F_2$ and form $A$ as in \eqref{eq:val}. The linear factor contributes $(Y-1)^{(2^a-1)/s}$. For each nonlinear $f$ take one irreducible factor over $E$ to the original multiplicity.
+\item Solve $T(w)=w$ over $\F_2$ for a basis $w_1,\ldots,w_R$ of the fixed space. Set $x_{iv}=c_iw_v$. For $jr+a<k$ and $0\le a<r$, the entry in row $jr+a$ (numbered from zero) is
+\begin{equation}\label{eq:entry}
+ G_{jr+a,(i,v)}=(c_i^{[jR]}w_v)^{[a]} .
+\end{equation}
+This follows by semilinearity and $T(w_v)=w_v$. Only the two bases and their Frobenius conjugates are needed to form the entries.
+\end{enumerate}
+
+For a deterministic factor selection, note that $s\mid e$ for each nonlinear $f$ here. The ring $E[Y]/(f)$ is a product of $s$ copies of $\F_{2^e}$. On the binary basis $c_iY^j$, $0\le j<e$, compute
+\[
+ \sum_{v=0}^{e-1}(c_iY^j)^{2^v}\pmod f .
+\]
+In each component this is its binary trace. Any two components are separated by some basis element, since their trace maps are distinct binary linear forms on the product. Taking gcds with these polynomials therefore isolates one factor of degree $e/s$. For the initial binary factorization one may separate the factors of the squarefree part by gcds using a basis of the kernel of $z\mapsto z^2-z$ in the binary quotient ring, whose components are independent binary constants.
+
+Trial division and the order tests cost polynomial time in $R$, measured against the matrix size. With schoolbook arithmetic the trace splits take $O(sR^4)$ operations in $E$ (at most $se$ basis elements per factor, $e$ modular squarings per element). Elimination costs $O(m^3)$ binary operations after matrix assembly. Tabulating the first $m$ conjugates of each basis element costs $O((R+s)m)$ squarings, after which \eqref{eq:entry} takes $O(kn)$ multiplications in $K$. All costs are polynomial in $m$ with a polynomial basis. The supplied implementation uses FLINT's binary factorization routine and deterministic trace splits over $E$. The proof does not depend on FLINT's internal algorithm.
+
+\begin{corollary}\label{cor:edge}
+For $R\ge5$, $\ell=R-1$ and $m=R^2-1$, the required groups exist precisely when $R$ is a power of two or $R$ is an odd prime for which $2$ is primitive modulo $R$.
+\end{corollary}
+\begin{proof}
+If $R$ has an odd prime divisor $p$, then $R-1\mid\ord_p(2)\le p-1\le R-1$. Hence $p=R$ and $\ord_p(2)=R-1$. The converse, including powers of two, follows from \eqref{eq:arith}.
+\end{proof}
+For the prime case take $A=Y+\alpha$ with $\alpha$ of order $R$ in $E$. Its conjugates exhaust the nonidentity $R$th roots, so \eqref{eq:norm} holds and $T=X^{[R]}+\alpha X^{[1]}$. For a power of two take $\alpha=1$. Linearized trinomials with large kernels have been studied in \cite{sz}. Here the necessity argument starts from arbitrary groups for a common sequence of local constraints.
+
+\begin{corollary}
+For every fixed $\ell\ge4$ infinitely many $R$ with $\gcd(\ell,R)=1$ attain $m=\ell(R+1)$.
+\end{corollary}
+\begin{proof}
+By Zsigmondy's theorem \cite{zs}, $2^{2\ell}-1$ has a primitive prime divisor $p$, since $2\ell\ge8$. Then $\ord_p(2)=2\ell$ and every $R=p^j$, $j\ge1$, satisfies \eqref{eq:arith}. Also $p\equiv1\bmod\ell$ and $p>\ell$.
+\end{proof}
+
+\section{The question and the range of the results}
+Let $F=\F_q$, $K=\F_{q^m}$, $\sigma(x)=x^q$, $x^{[a]}=\sigma^a(x)$. Fix $R>1$ and $\ell$ independent $R$-dimensional $F$-spaces $U_i\subset K$, meaning their sum is direct. Write $\xx_i$ for their bases and $\xx$ for the concatenation, $n=\ell R$. Let $\M_j$ denote the span over $K$ of the first $j$ Moore rows with indices starting at zero. We ask for
+\begin{equation}\label{flag}
+ \dim_K\left(\M_{tR+r}(\xx)\cap\prod_i\M_r(\xx_i)\right)=(t+1)r
+ \quad (0\le t<\ell)
+\end{equation}
+for one $1\le r<R$. The product is taken on disjoint blocks. This condition is stronger than solving the interpolation problem separately for each dimension \cite{p1}. In particular the local equations do not change with $t$.
+
+Here is the connection to distance. A sequence with the first $k=tr+u$ rows in $\M_{tR+u}$, $1\le u\le r$, and local row spaces contained in $\M_r(\xx_i)$ has, if independent, minimum rank distance
+\[
+ d=n-tR-u+1.
+\]
+Indeed, the span of the entries of a nonzero evaluated linearized polynomial has dimension at least $n-(tR+u-1)$ by the root bound. For the opposite inequality impose zeros on $t$ groups and $u-1$ further positions, costing at most $tr+u-1$ dimensions. The local distances are at least $R-r+1$. We call \eqref{flag} a common flag. The term refers only to this sequence of Moore spaces and fixed local constraints.
+
+\begin{theorem}\label{main}
+Suppose $\gcd(m,R)=1$ and $\ell>q+1$. A common flag requires
+\[
+ m-n\ \ge\
+ \begin{cases}
+ \ell,&q=2,3,4,\\
+ \min\{\ell,\,2\lceil\ell/(q-2)\rceil\},&q\ge5.
+ \end{cases}
+\]
+If $q=2,3,4$, the first bound is sharp for every fixed $\ell>q+1$ along infinitely many group sizes.
+\end{theorem}
+
+\section{Reduction to an operator}
+We give the necessary reduction to make the lower bound independent of a particular choice of nodes. A linearized polynomial is treated formally in this proof, even when it is evaluated on $K$. Multiplication of such polynomials denotes composition. Its index $a$ refers to the term $\sigma^a$.
+
+\begin{lemma}\label{reduce}
+Let $D_0=\gcd(m,R)$, $R\nmid m$ and $\ell>q^{D_0}+1$. Under \eqref{flag} there exist $s\mid m$, $1\le s\le R-1$, $E=\F_{q^s}$ and an operator $T$ of $q$-degree $R$ supported on positive indices congruent to $R$ modulo $s$, such that $T(x)=\theta_i x$ on $U_i$, with $\theta_i\in E^\times$.
+\end{lemma}
+\begin{proof}
+For $t$ groups indexed by $S$ let $A_S$ be the monic subspace polynomial of their sum. Projection onto these groups has rank at most $tr$ in \eqref{flag}, and its kernel in the ambient Moore code has dimension $r$ by the Moore determinant. Thus the $r$ independent evaluations $A_S^{[a]}(\xx)$, $0\le a<r$, all lie in the product. If $A_S(\xx_i)$ has highest Moore index $j>0$ in its local expansion, shifting by $r-j$ contradicts independence of the first $r+1$ Moore rows. Hence $A_S$ acts by a scalar on each group, nonzero off $S$.
+
+Write $B_i=A_{\{i\}}$. For $z\ne i$, subtracting a scalar times $X$ from $B_z$ yields $B_i$ by monicity and the roots on $U_i$. Thus
+\[
+ B_i=D-\lambda_i X,\qquad D=\sigma^R+\sum_{j\in J}b_j\sigma^j,\quad
+ J\subseteq\{1,\ldots,R-1\},\quad b_j\ne0.
+\]
+The slopes are distinct and nonzero by directness and separability. If $J$ were empty, nonzero ratios within one group would belong to $\F_{q^{D_0}}$, impossible since $D_0<R$. Put $s=\gcd(m,\{R-j:j\in J\})$, $\rho=\sigma^R|_E$. Then $D(cx)=\rho(c)D(x)$ for $c\in E$.
+
+Removing $U_z$ by $B_z$ replaces every other group by $(\lambda_i-\lambda_z)U_i$. Subspace polynomials after removal composed with $B_z$ give the corresponding original subspace polynomials, by degree and monicity. The scalar tests therefore persist. The coefficient at $j\in J$ for a scaled group $c_iU_i$ is $b_j c_i^{q^R-q^j}$. Equality across the remaining groups forces all ratios $c_i/c_h$ to lie in $E$. Hence
+$\lambda_i=a+b\mu_i$ with $a=\lambda_z$, $b=\lambda_h-\lambda_z$, $\mu_i\in E$, $\mu_z=0$, $\mu_h=1$.
+
+If $a/b\notin E$, divide the remaining groups by the common scalar $b$. Their new slopes for $D$ are
+\[
+ a\,\rho(\mu_i)/\mu_i+b\,\rho(\mu_i)\quad(i\ne z).
+\]
+The same pair test applies by the original triple test. It puts these slopes on an affine $E$-line. As $a,b$ are independent over $E$ and the second coordinates are distinct, the first coordinates are affine functions of the second. Thus $\nu_i=1/\mu_i$ satisfy $\nu_i=A+B\rho(\nu_i)$ for common $A,B\in E$. Ratios of nonzero differences are fixed by $\rho$. There are at most $q^{\gcd(s,R)}$ such $\nu_i$, contradicting the group count. We conclude that $T=b^{-1}D$ has the required eigenvalues.
+\end{proof}
+
+Set
+\[
+ g=\gcd(s,R),\quad Q=q^g,\quad h=s/g,\quad B=R/g,\quad
+ \tau=\sigma^g,\qquad \gcd(h,B)=1.
+\]
+Then $E=\F_{Q^h}$, $h<B$, and $T$ is a polynomial in $\tau$ of degree $B$ in the composition ring. Each $U_i$ is a full kernel of $T-\theta_i X$, hence a $B$-space over $\F_Q$. Let $\mathcal C$ be the set of norms $\Nm_{E/\F_Q}(\theta_i)$ actually used, and $c=|\mathcal C|$.
+
+\begin{lemma}\label{norm}
+For each $\mu\in\mathcal C$ the kernel of $T^{\circ h}-\mu X$ has dimension $B$ over $E$. The kernels for distinct $\mu$ are independent. Consequently
+\begin{equation}\label{budget}
+ \ell\le ch,\qquad m=s(cB+j),\quad j\ge1,\qquad
+ m-n=(ch-\ell)R+sj .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The map $\theta_i^{-1}T$ fixes $U_i$ pointwise and is semilinear for the generator $\tau^B|_E$ of $\operatorname{Gal}(E/\F_Q)$. A shortest $E$-dependence among an $\F_Q$-basis, normalized to start with coefficient one, gives a shorter one by application of this map and subtraction unless every coefficient is fixed. Thus the basis remains independent over $E$. Its $E$-span belongs to the stated kernel and the root bound gives equality. Distinct eigenspaces of the $E$-linear map $T^{\circ h}$ are independent. Each kernel accommodates at most $h$ direct groups. Equality $m=scB$ would imply $R\mid m$.
+\end{proof}
+
+
+\section{Several norms cannot fill a hyperplane}
+The difference between $j=1$ and $j\ge2$ in \eqref{budget} matters when several norms are used. We first isolate the ordinary polynomial argument. Write $H_N(Y)=1+Y+\cdots+Y^{N-1}$.
+
+\begin{lemma}\label{composition}
+Let $B\ge3$, $2\le h<B$, $c>1$, $N=cB+1$ and $ch>Q+1$. There is no identity
+\begin{equation}\label{comp}
+ H_N(Y)=G(L(Y)),\quad
+ G(Z)=\prod_{\mu\in\mathcal C}(1-Z/\mu),\quad
+ L(Y)=Y\prod_{i=0}^{h-1} A^{(Q^i)}(Y)
+\end{equation}
+where $\mathcal C\subseteq\F_Q^\times$ has size $c$, $A\in\F_{Q^h}[Y]$, $\deg L=B$, and the superscripts act on coefficients only.
+\end{lemma}
+\begin{proof}
+Let $p$ be the characteristic. The linear coefficient gives $G'(0)L'(0)=1$. We first show $p\mid cB$. Otherwise $G'$ has degree $c-1$ and a root $\xi$ in the algebraic closure. The value $v=G(\xi)$ is nonzero since $G$ is squarefree. Every root of $L-\xi$ is a multiple root of
+\[
+ (Y-1)(H_N-v)=Y^N-vY+v-1 .
+\]
+If $p\mid N$ the derivative is the nonzero constant $-v$. Otherwise a multiple root satisfies $NY^{N-1}=v$ and $(1- N)vY+N(v-1)=0$. There is at most one and it has multiplicity exactly two since $N(N-1)Y^{N-2}\ne0$ there. This is impossible because $(L-\xi)^2$ divides the displayed polynomial and $\deg L=B$.
+
+Now $p\mid cB$ gives $Y(1-Y)H_N'=H_N-1$. Therefore
+\[
+ \frac{G(L)-1}{G'(L)}=Y(1-Y)L'.
+\]
+A reduced rational function which becomes a polynomial after substitution of a nonconstant polynomial must itself be a polynomial, by coprimality. Its degree here is at most $(B+1)/B<2$. The expansion at zero begins with $Z$, so
+\begin{equation}\label{deriv}
+ G-1=ZG',\qquad Y(1-Y)L'=L .
+\end{equation}
+In particular $c\equiv1\bmod p$ and $L(1)=0$. Write $P=p^{v_p(B)}$. In
+\[
+ G(L)-1=Y\,\frac{Y^{cB}-1}{Y-1}
+\]
+the multiplicity at $1$ is $P-1$. Since $G'(0)\ne0$, this is the multiplicity of $1$ in $L$. The coefficient norm in \eqref{comp} implies $h\mid P-1$. For any nonzero root $\eta$ of $G-1$, a preimage under $L$ avoids $0,1$ and has $L'\ne0$ by \eqref{deriv}. Thus the multiplicity of $\eta$ is $P$. Counting all roots gives $c\equiv1\bmod P$, so $h\le P-1<c$.
+
+It remains to use the splitting of $G$. All the $N$th roots of unity except $1$ map into $\mathcal C$, and $L(1)=0$. They are distinct because $p\nmid N$. Thus
+\[
+ L(Y)^Q\equiv L(Y)\pmod{Y^N-1}.
+\]
+The exponents on the left remain distinct modulo $N$. Since the terms of degrees $1$ and $B$ occur, the least residues of $Q$ and $QB$ are both in $[1,B]$. Now $Q<ch<N$, whence $Q\le B$. Write $Q=ac+b$, $0\le b<c$. The second residue is congruent to $bB-a$. Since $a<B$, $b=0$ would give a residue larger than $B$, and $b\ge2$ would also exceed $B$. Hence $c\mid Q-1$.
+
+Finally each $L-\mu$ has $B$ distinct roots among the $N$th roots of unity. Their product is a fixed nonzero constant times $\mu$. Taking ratios shows $d=\gcd(N,Q-1)\ge c$. But $\gcd(c,d)=1$ since $N=cB+1$. Thus $d\ge c+1$ and $Q-1\ge cd\ge c(c+1)$, contradicting $Q<ch$ and $h<c$.
+\end{proof}
+
+\begin{proposition}\label{obstruct}
+Under Lemma~\ref{reduce}, if $c>1$ then $j\ge2$. If $c=Q-1$ then $j\ge c$.
+\end{proposition}
+\begin{proof}
+Write $G$ as in \eqref{comp}. The formal polynomial $S=G(T^{\circ h})$ has degree $hcB$ in $\tau$, coefficient one at the identity, and kernel the direct sum of the indicated eigenspaces by Lemma~\ref{norm}. Its indices are multiples of $h$.
+
+If $j=1$, the kernel is an $E$-hyperplane. The trace pairing allows a conjugation $T(x)\mapsto\beta^{-1}T(\beta x)$ so that the hyperplane becomes $\ker\Tr_{K/E}$. This preserves the support. Equality of degree, roots and linear coefficient gives the formal identity
+\begin{equation}\label{trace}
+ S=\sum_{v=0}^{cB}\tau^{hv}.
+\end{equation}
+If $i$ is the smallest index of $T$ and $b$ the first positive exponent of $G$, the smallest positive index in $S$ is $hib$. Thus $i=b=1$. In particular $h\mid B-1$. Write $T=\sum_{a=0}^{(B-1)/h} t_a\tau^{1+ha}$. The operators $S,T$ commute formally since $G$ has coefficients in $\F_Q$. At index $1+h(a+1)$ in $TS=ST$ the coefficient identity is
+\[
+ \sum_{v=0}^{a+1} t_{a+1-v} =
+ \sum_{v=0}^{a+1} t_{a+1-v}^{Q^{hv}},
+\]
+with unavailable coefficients zero. The term $v=0$ cancels and induction gives $t_a\in E$ (here $a+1\le cB$). Hence $T=A(\tau^h)\tau$ and $T^{\circ h}=L(\tau^h)$ with $L$ as in \eqref{comp}. Comparing \eqref{trace} gives exactly \eqref{comp}. If $c>1$, we have $ch\ge\ell>q^{D_0}+1\ge Q+1$, and $h\ge2$ because $c\le Q-1$. Lemma~\ref{composition} is a contradiction.
+
+For the last assertion, if $c=Q-1$, then $S=1-T^{\circ hc}$, with no positive index below $hc$. The image of $S$ has $E$-dimension $j$. Its monic subspace polynomial over $E$, normalized to have coefficient one at the identity, has the form $V=1+\sum_{a=1}^j v_a\tau^{ha}$. Since $VS$ vanishes on $K$, degree and linear coefficient give $VS=1-\tau^{m/g}$. If $j<c$, comparison at index $hj$ gives $v_j=0$, impossible.
+\end{proof}
+
+\begin{proof}[Proof of the bounds in Theorem~\ref{main}]
+Now $g=1$, $h=s$, $Q=q$. If $c=1$ then $sj\ge s\ge\ell$. If $c=q-1$, then $sj\ge sc\ge\ell$. In the remaining range $2\le c\le q-2$ we get $sj\ge2\lceil\ell/(q-2)\rceil$, which is at least $\ell$ when $q=4$. Use \eqref{budget}. Sharpness follows from Corollary~\ref{infinite} below.
+\end{proof}
+
+\paragraph{Why the range matters.}
+Over $\F_{64}$ one has $H_{21}=G(L)$ for $L=Y(Y-1)^3$ and $G=1+Z+Z^5$. Here $h=3$, $B=4$, $c=5$, and $G$ splits with distinct roots as verified in the accompanying calculations. Thus the polynomial identity itself can occur when $ch\le Q+1$.
+
+\section{An exact boundary test over arbitrary finite fields}
+
+Let $\ell=s<R$, $\gcd(s,R)=1$, $m=s(R+1)$ and $E=\F_{q^s}$. A single norm in the following theorem means that the $s$ groups arise from one operator with positive indices congruent to $R$ modulo $s$, with all eigenvalues in $E^\times$ having the same norm to $F$.
+
+\begin{theorem}\label{test}
+Write $q=p^f$ and $R=p^a b$ with $p\nmid b$. A single-norm construction exists precisely when
+\begin{equation}\label{arith}
+ s\mid p^a-1,\qquad s\mid\ord_l(q)\quad
+ \text{for each prime }l\mid b.
+\end{equation}
+If $s>q+1$ and $s$ has no divisor in $[2,q-1]$, the same criterion is necessary and sufficient for \emph{any} common flag at these parameters.
+\end{theorem}
+\begin{proof}
+Normalize the common norm to one by multiplying the operator by an element of $E^\times$ of inverse norm. The kernel and trace argument of Proposition~\ref{obstruct} with $g=1$, $c=1$ gives
+\[
+ T=A(\sigma^s)\sigma,\qquad
+ \prod_{i=0}^{s-1}A^{(q^i)}(Y)=-H_R(Y).
+\]
+The minus sign follows from $1-T^{\circ s}=\sum_{j=0}^R\sigma^{sj}$. The norm on constants is surjective. For an irreducible factor of $H_R$ of degree $e$ and multiplicity $v$, the $s$ conjugates of any one monic factor over $E$ multiply to its $s/\gcd(s,e)$th power over $F$. Unique factorization therefore gives the exact test $s/\gcd(s,e)\mid v$ for every factor. Now
+\[
+ H_R=(Y-1)^{p^a-1}H_b^{p^a}.
+\]
+The factors of $H_b$ have multiplicities $p^a$ coprime to $s$. Their degrees are $\ord_d(q)$ for orders $d>1$ dividing $b$. A prime divisor $l$ of $d$ satisfies $\ord_l(q)\mid\ord_d(q)$. This gives \eqref{arith} in both directions.
+
+Conversely choose $A$ by taking one factor from each orbit with exponent $v\gcd(s,e)/s$, and multiply by a constant of norm $-1$. The identity shows $s\mid R-1$. For $T=A(\sigma^s)\sigma$, $\ker(T^{\circ s}-1)=\ker\Tr_{K/E}$ has $E$-dimension $R$. On this kernel the vectors $\sum_{i=0}^{s-1}T^{\circ i}(cw)$ are fixed by $T$. As $c$ runs over a basis of $E/F$, the coefficient matrix $(c^{[i]})$ is Moore and invertible. Thus the fixed vectors span the kernel over $E$. The independence argument in Lemma~\ref{norm} shows that $W=\ker(T-1)$ has $F$-dimension $R$ and an $F$-basis of $W$ is independent over $E$. If $c_i$ is an $F$-basis of $E$, the $s$ groups $c_iW$ are direct and have norm-one eigenvalues. The rows in \eqref{entries} below give a common flag. Finally under the extra divisor condition the short-length refinement forces $c=1$ and $h=\ell$ for every flag, so the first assertion applies.
+\end{proof}
+
+\begin{corollary}\label{infinite}
+For every fixed $q$ and $s>q+1$, infinitely many $R$ admit single-norm constructions with $m=s(R+1)$, $\gcd(m,R)=1$.
+\end{corollary}
+\begin{proof}
+By Zsigmondy's theorem \cite{zs}, $q^{2s}-1$ has a primitive prime divisor $l$, since $2s\ge8$. Thus $\ord_l(q)=2s$, $l\equiv1\bmod s$ and $R=l^e$ works for every $e\ge1$.
+\end{proof}
+\section{Where small coefficients are possible}\label{encoding}
+
+Fix a single-norm construction at the boundary of Theorem~\ref{test}, with $s\ge2$. Although the group multipliers lie in $E$, the entire local code cannot be described by a matrix over a smaller field.
+
+\begin{theorem}\label{local}
+For every full eigengroup $U$ in this construction, with ordered $F$-basis $\boldsymbol x$, and every $1\le r<R$, the code $\M_r(\boldsymbol x)$ has no generator or full parity-check description over a proper intermediate field $F\subseteq L\subsetneq K$. This holds for every $F$-basis of $U$.
+\end{theorem}
+\begin{proof}
+Suppose $L=\F_{q^b}$ works. Either type of matrix implies invariance of the local code under the $q^b$-power map. Thus $\boldsymbol x^{[b]}$ and its first $r-1$ shifts belong to $\M_r(\boldsymbol x)$. The highest-index argument of Lemma~\ref{reduce} gives $\boldsymbol x^{[b]}=\lambda\boldsymbol x$. Dividing by the first entry puts the whole group in $L$.
+
+Write $V$ for this rescaled group. Conjugate the operator by the same scaling and divide by its eigenvalue to get $S$ fixing $V$. The support of $S$ is still positive with indices $1\bmod s$, since $s\mid R-1$. The monic normalization of $S-1$ is the subspace polynomial of $V$, so its coefficients lie in $L$ by uniqueness. The linear coefficient of $S-1$ is $-1$, hence $S$ itself has coefficients in $L$.
+
+Put $d=\gcd(b,s)$. The basis of $V$ is independent over $E$ by semilinearity, so also over $E\cap L=\F_{q^d}$. Thus $b/d\ge R$. Since $b\mid s(R+1)$ and $\gcd(b/d,s/d)=1$, we have $b/d\mid R+1$. Therefore $b=d(R+1)$ and $d<s$. Over $L$, $S^{\circ d}-1$ kills the entire $\F_{q^d}$-span of $V$, of dimension $R$ over that field. The root bound gives equality. This is a hyperplane, so after a scalar conjugation the trace argument gives
+\[
+ 1-S^{\circ d}=\sum_{i=0}^R\sigma^{di}
+\]
+for the conjugated operator. The term at index $2d$ is nonzero, but every index of $S^{\circ d}$ is congruent to $d\bmod s$. This would force $s\mid d$, a contradiction.
+\end{proof}
+
+The result concerns a complete local description in the fixed coordinate model. For example, all formulas expressing the last $R-r$ symbols in terms of the first $r$ cannot simultaneously have coefficients in one proper intermediate field. It does not exclude a cheaper individual repair, a change of storage representation or a different code.
+
+\newpage
+\subsection{Systematic encoding at every dimension}
+Take $W,c_i$ from Theorem~\ref{test}. Write $w_v$ for a basis of $W$ and put $H_{av}=w_v^{[a]}$, $C_{ji}=c_i^{[jR]}$, with indices starting at zero. The generator is
+\begin{equation}\label{entries}
+ G_{jr+a,(i,v)}=(c_i^{[jR]})^{[a]}H_{av},\qquad
+ 0\le a<r,\quad jr+a<k.
+\end{equation}
+Indeed $T^{\circ j}(c_i w_v)=c_i^{[jR]}w_v$. These rows evaluate polynomials of distinct $q$-degrees $jR+a<n$ and the local restrictions lie in the first $r$ Moore rows of $H$. They are independent and optimal by the opening argument. The bound in \eqref{flag} follows by projecting onto $t$ groups as in Lemma~\ref{reduce}, so all layers attain equality.
+
+For the algorithm use $k=tr+u$, now with $0\le u<r$. At a complete layer $t$ counts all information groups. Set $d_a=t+\mathbf1_{a<u}$. A word has the form
+\[
+ y_{iv}=\sum_{a<r}z_{ia}H_{av},\qquad
+ z_{ia}=\sum_{j<d_a}m_{ja} C_{ji}^{[a]} .
+\]
+For each $a$, knowing the first $d_a$ values of $z_{ia}$ determines all others by a matrix over $E$. The leading $d_a$ columns of the first $d_a$ rows of $C$ form an invertible Moore matrix for the generator $\sigma^R|_E$ of the cyclic Galois group. For clarity, the general Moore criterion follows by dividing each node by the first one and subtracting consecutive rows. Expansion along the first column reduces to the differences $\sigma^R(v)-v$ of the other normalized nodes, independent over the fixed field because the normalized list starts with one. This proves the assertion by induction.
+
+\begin{proposition}\label{cost}
+Use the first $r$ symbols in each of the first $t$ groups and, if $u>0$, the first $u$ symbols in the next group as information symbols. After precomputation, systematic encoding needs at most
+\[
+ \begin{aligned}
+ nr&\quad\text{products with coefficients in }K,\\
+ (r-u)t(s-t)+u(t+1)(s-t-1)&\quad\text{products with coefficients in }E.
+ \end{aligned}
+\]
+The latter multiply $K$-valued data by $E$-scalars.
+\end{proposition}
+\begin{proof}
+Invert the leading $r$-square block of $H$ on each complete information group, at cost $tr^2$. Extend the columns $a\ge u$ from their $t$ known entries, using zero columns if $t=0$. If $u>0$, subtract $\sum_{a=u}^{r-1}z_{ta}H_{av}$ from the $u$ given symbols and invert the leading $u$-square block of $H$. This costs $u(r-u)+u^2=ur$. Extend each column $a<u$ from its $t+1$ entries. Finally evaluate only the $n-k$ missing symbols at cost $r(n-k)$. All local inverses exist by the ordinary Moore determinant. Adding gives $nr$ products. Each intergroup extension uses $d_a(s-d_a)$ products with coefficients in $E$, giving the second count. The procedure works for every information vector, proving systematicity.
+\end{proof}
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{p1} X. Chen, Optimal codes with rank locality from linearized interpolation, \href{https://arxiv.org/abs/2612.25939}{arXiv:2612.25939}, 2026.
+\bibitem{kadhe} S. Kadhe, S. El Rouayheb, I. Duursma and A. Sprintson, Codes with locality in the rank and subspace metrics, \emph{IEEE Trans. Inform. Theory} 65 (2019), 5454--5468.
+\bibitem{mp} U. Mart\'inez-Pe\~nas, Skew and linearized Reed--Solomon codes and maximum sum rank distance codes over any division ring, \href{https://arxiv.org/abs/1710.03109}{arXiv:1710.03109}.
+\bibitem{sz} P. Santonastaso and F. Zullo, Linearized trinomials with maximum kernel, \href{https://arxiv.org/abs/2012.14861}{arXiv:2012.14861}.
+\bibitem{zs} K. Zsigmondy, Zur Theorie der Potenzreste, \emph{Monatsh. Math. Phys.} 3 (1892), 265--284.
+\end{thebibliography}
+\end{document}

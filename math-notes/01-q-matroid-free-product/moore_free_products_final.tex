@@ -1,0 +1,260 @@
+% Compile twice with pdflatex.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=2.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\newcommand{\FP}{\mathbin{\square}}
+\newcommand{\bt}[3]{\begin{pmatrix}#1&#2\\0&#3\end{pmatrix}}
+\DeclareMathOperator{\rank}{rank}
+\setlength{\emergencystretch}{2em}
+\title[A completion for the free product]{A matrix completion for the free product of $q$-matroids}
+\subjclass[2020]{05B35, 94B05, 11T71}
+\keywords{$q$-matroid, free product, representability, Moore matrix}
+\date{}
+
+\begin{document}
+\begin{abstract}
+Let \(G_1,G_2\) represent two \(q\)-matroids over \(E\). We construct a
+matrix for the free product with \(G_1,G_2\) as its diagonal blocks.
+If the rank \(d\) of \(G_1\) and the nullity \(c\) of \(G_2\) are both
+positive, relative extension degree \(d+c\) suffices. For every
+coefficient field \(E\) this bound is attained by some prescribed pair.
+\end{abstract}
+\maketitle
+
+\section{The block that has to be chosen}
+
+Alfarano, Byrne and Fulcher introduced the free product \(M_1\FP M_2\)
+of two \(q\)-matroids \cite{ABF}. Their Proposition~76 shows that a
+representation of the product can be put in the form
+\[
+                  \bt{G_1}{X}{G_2}.
+\]
+The diagonal blocks represent \(M_1\) and \(M_2\). Fulcher asked whether
+representability of the factors implies representability of their
+product \cite[\S1]{Fulcher}. We will keep the given diagonal matrices
+and choose \(X\).
+
+For an example, take \(G_1=(1)\), \(G_2=(1\ \ 0)\) over \(\F_2\). The
+third coordinate lies in the kernel of the bottom row. So does its
+sum with the first coordinate. Both give rank one in the free product.
+If the last entry of the top row is \(z\), the top outputs on those two
+vectors are \(z\) and \(1+z\). We need both nonzero. One can see the
+entire calculation on this kernel by writing its elements as
+\((a,0,b)\) and its top output as \(a+zb\). A choice
+\(z\in\F_4\setminus\F_2\) gives rank one on every nonzero subspace of
+the kernel. The middle entry of the top row can be zero.
+
+From now on \(F=\F_q\). The inputs to \(G_i\) lie in \(V_i=F^{n_i}\),
+while its entries are in a finite extension \(E\) of \(F\).
+To calculate the rank \(r_i(U)\) of \(U\le V_i\), put an \(F\)-basis of
+\(U\) in the columns of a matrix and multiply it by \(G_i\). Take the
+rank over \(E\). We write \(U_E\) for the span of the basis over \(E\),
+so this rank is \(\dim_E G_i(U_E)\). We use the same convention for
+extension to \(K\supseteq E\). Assume \(G_i\) has \(k_i\) independent rows.
+
+For \(T\le V_1\oplus V_2\), write \(S=T\cap V_1\), using \(V_1\) as
+the first coordinate space, and \(U=\pi_2 T\). A completion has to
+give the following rank for each \(T\) \cite[Thm.~23]{ABF}.
+\begin{equation}\label{eq:target}
+        r_{M_1\FP M_2}(T)
+        =r_2(U)+\min\{k_1,r_1(S)+\dim_F U-r_2(U)\}.
+\end{equation}
+
+\begin{theorem}\label{th:complete}
+Put \(d=k_1\) and \(c=n_2-k_2\). Keep any \(k_2\) independent columns
+of \(G_2\) as pivot columns and use \(P\) to select the other \(c\)
+coordinates. If \(d,c>0\) and \(K/E\) is finite of degree at least \(d+c\), there is an
+\(H\in K^{d\times c}\) with
+\[
+                       \bt{G_1}{HP}{G_2}
+\]
+representing \(M_1\FP M_2\). The matrix \(H\) depends only on \(d,c\)
+and a choice of field generator for \(K/E\). If \(d=0\) or \(c=0\),
+the two blocks on the diagonal suffice over \(E\).
+\end{theorem}
+
+\section{Eliminating the lower rows}
+
+Fix \(T\) and a choice of pivot columns. Write \(G_2=[B\ C]\) in
+the order pivot columns, then the others. If \(y=(u,v)\) and
+\(G_2y=0\), then \(u=-B^{-1}Cv\). Thus \(Py=v\) identifies
+\(\ker G_2\) with \(E^c\).
+
+Restrict \((x,y)\mapsto G_2y\) to \(T_E\). Its image is \(G_2(U_E)\),
+of dimension \(r_2(U)\). On its kernel, send \((x,y)\) to
+\((G_1x,Py)\). Denote the image of this second map by
+\[
+       W=\{(G_1x,Py):(x,y)\in T_E,\ G_2y=0\}.
+\]
+If \((G_1x,Py)=0\) on the lower kernel, then \(y=0\) by the pivot
+calculation. The vectors lost in the second map are precisely
+\((x,0)\) with \(x\in S_E\cap\ker G_1\). Count the dimensions lost
+in the two maps in order.
+\begin{equation}\label{eq:W}
+    \begin{aligned}
+       \dim_E W
+       &=\dim_F T-r_2(U)-\bigl(\dim_F S-r_1(S)\bigr)\\
+       &=r_1(S)+\dim_F U-r_2(U).
+    \end{aligned}
+\end{equation}
+
+Here \(\dim_F T=\dim_F S+\dim_F U\) by projection to the right
+coordinates. The only part of the upper output that contributes
+extra rank is its restriction to \(G_2y=0\). Since
+\(G_1x+HPy=[I_d\mid H]\binom{G_1x}{Py}\),
+the rank of the completion on \(T\) is
+\begin{equation}\label{eq:measurement}
+    r_2(U)+\dim_K [I_d\mid H]W_K.
+\end{equation}
+The kernel of \(G_2y\) on \(T_K\) is obtained from its kernel on
+\(T_E\) by extending a basis. The same is true of the image \(W\),
+which explains the use of \(W_K\) in \eqref{eq:measurement}.
+By \eqref{eq:target} and \eqref{eq:W}, we need the rank on \(W_K\)
+to be \(\min(d,\dim_E W)\). It suffices to check the spaces of
+dimension \(d\). Any smaller space can be extended to one of
+dimension \(d\), and any larger space contains one.
+
+Here is the row-space form of that test. Let \(A\) be a
+full-row-rank \(d\times(d+c)\) matrix over \(K\). For a word
+\(w\) in its row space the \(E\)-linear map \(v\mapsto wv\)
+from \(E^{d+c}\) to \(K\) has image spanned by the entries of \(w\).
+A \(d\)-dimensional \(E\)-subspace \(W\) lies in the kernel of one
+such nonzero word precisely when \(AW_K\) has rank less than
+\(d\). Rank--nullity gives the equivalence
+\begin{equation}\label{eq:test}
+\begin{split}
+&\dim_K AW_K=d\text{ for all \(d\)-dimensional }W\le E^{d+c}\\
+&\qquad\Longleftrightarrow
+\text{every nonzero word in the row space of \(A\)
+has \(E\)-rank at least \(c+1\)}.
+\end{split}
+\end{equation}
+
+\begin{proof}[Construction of \(H\) and proof of Theorem~\ref{th:complete}]
+For \(d,c>0\), take \(K=E(z)\), \(Q=|E|\), and the Moore matrix
+\(A=(z^{jQ^i})_{0\le i<d,\ 0\le j<d+c}\). For a nonzero row of
+coefficients \((a_0,\ldots,a_{d-1})\) over \(K\), the resulting
+word in \(A\) consists of evaluations of
+\(f(X)=\sum_{i=0}^{d-1}a_iX^{Q^i}\) at the powers \(z^j\).
+These powers span an \(E\)-space of dimension \(d+c\), and \(f\)
+is \(E\)-linear on that space. A nonzero \(f\) has at most
+\(Q^{d-1}\) roots since that is its degree bound. The kernel
+therefore has dimension at most \(d-1\), so the span of the
+evaluations has dimension at least \(c+1\) \cite{Gab}.
+In particular the rows of \(A\) are independent.
+
+By \eqref{eq:test}, \(A\) has rank \(d\) on every \(d\)-dimensional
+space over \(E\). The first \(d\) coordinate vectors give a test
+space of this kind, so the first \(d\) columns \(A_0\) are
+invertible. Set \([I_d\mid H]=A_0^{-1}A\). This changes no
+rank on \(W_K\), and \eqref{eq:measurement} gives
+\eqref{eq:target}. When \(d=0\), \eqref{eq:target} is the rank
+of the lower rows. When \(c=0\), \(G_2\) is invertible and
+the lower kernel on \(T_E\) is \(S_E\times\{0\}\). Its upper
+contribution is \(r_1(S)\), giving \eqref{eq:target} with
+the block diagonal matrix.
+\end{proof}
+
+Representations over two distinct finite extensions of \(F\) can
+first be put over their compositum. It follows that representable
+\(q\)-matroids are closed under the free product. Proposition~76 of
+\cite{ABF} gives the converse for the factors of a representable product.
+Associativity gives the same closure for any finite ordered list.
+
+\section{An obstruction over each coefficient field}
+
+For the first example, \(\F_4\) already suffices if the two input
+matrices are viewed over \(\F_4\). Change the inputs to
+\(G_1=G_2=(1\ \alpha)\), where \(E=\F_4=\F_2(\alpha)\).
+Given any two upper-right entries \(p,q'\in E\), pick \(x\in F^2\)
+with \(G_1x=\alpha p+q'\). Let \(f_1,f_2\) be the two coordinate
+vectors on the right. The two vectors \((0,f_1),(x,f_2)\)
+have output columns \((p,1)^\top,(\alpha p,\alpha)^\top\),
+which span a line. On their span, \eqref{eq:target} gives rank two:
+\(S=0\), \(\dim_F U=2\), \(r_2(U)=1\). So this pair needs an
+extension. The calculation uses the fact that \(G_1x\) can be any
+element of \(E\) even with \(x\) restricted to \(F^2\).
+
+\begin{theorem}\label{th:sharp}
+For each finite extension \(E/F\) and each \(d,c>0\), some full-row-rank
+matrices \(G_1,G_2\) over \(E\) with left rank \(d\) and right nullity
+\(c\) require \([K:E]\ge d+c\) in every representation
+\(\bt{G_1}{X}{G_2}\) of their free product.
+\end{theorem}
+
+\begin{proof}
+We want a pair for which \(W\) can be any \(E\)-subspace of \(E^{d+c}\).
+Let \(s=[E:F]\) and choose a basis \(\xi_1,\ldots,\xi_s\) of \(E\) over \(F\)
+with \(\xi_s=1\). Use
+\[
+     G_1=[\,\xi_1 I_d\mid\cdots\mid \xi_s I_d\,],
+     \qquad
+     N=\begin{pmatrix}\xi_1 I_c\\\vdots\\\xi_s I_c\end{pmatrix}.
+\]
+Write \(N=\binom{B}{I_c}\), let \(G_2=[I_{(s-1)c}\mid -B]\), and
+take \(P=[0\mid I_c]\). A column of \(\ker G_2\) has the form
+\(\binom{Bv}{v}=Nv\).
+
+Fix \(W\le E^{d+c}\). Let \(D=W\cap(E^d\times\{0\})\), regarded
+as a subspace of \(E^d\), and let \(V\le E^c\) be the projection
+of \(W\). Choose an \(E\)-linear section of \(W\to V\).
+Write this section as \(v\mapsto(Jv,v)\), extending \(J\) to
+all of \(E^c\). Thus the columns of \(W\) are exactly
+\(\binom{u+Jv}{v}\) with \(u\in D\) and \(v\in V\).
+
+The columns of \(G_1\) give an isomorphism \(F^{sd}\to E^d\)
+of \(F\)-vector spaces. Write \(\iota\) for its inverse.
+Take \(S_0=\iota(D)\), and let \(R\) be the matrix over \(F\)
+of \(v\mapsto\iota(Jv)\) on \(F^c\). Then
+\(G_1((S_0)_E)=D\) and \(G_1R=J\).
+
+For the right side, take \(U_0\le F^{sc}\) cut out by every
+row \(b\in F^{1\times sc}\) for which \(bNV=0\). These equations
+have coefficients in \(F\), so they also define \((U_0)_E\)
+inside \(E^{sc}\). They give \(Nv\in(U_0)_E\) for \(v\in V\).
+If \(v\notin V\), there is a row over \(E\) which vanishes on
+\(V\) but takes a nonzero value at \(v\). It has the form \(bN\)
+with \(b\) over \(F\), since the rows of \(N\) are an \(F\)-basis
+of \(E^{1\times c}\). Its equation excludes \(Nv\).
+
+Use the \(F\)-subspace
+\[
+       T=\{(x+RPy,y):x\in S_0,\ y\in U_0\}.
+\]
+In the lower kernel on \(T_E\) one has \(y=Nv\) for \(v\in V\),
+and \(x\) ranges freely over \((S_0)_E\). The pairs
+\((G_1x+G_1Rv,v)\) therefore give exactly \(W\).
+
+An arbitrary upper-right block \(X\) acts here by
+\((u,v)\mapsto u+XNv\). Formula \eqref{eq:target} requires
+\([I_d\mid XN]\) to have rank \(d\) on every such \(W_K\) with
+\(\dim_E W=d\). By \eqref{eq:test}, its row space \(C\)
+has minimum nonzero \(E\)-rank at least \(c+1\).
+In particular \(h=[K:E]>c\). If \(L\le K\) has dimension \(c\)
+over \(E\), reduction of each coordinate modulo \(L\) is
+injective on \(C\). Indeed, a word in the kernel would have
+all its coordinates in \(L\). Thus the \(E\)-dimension \(hd\) of
+\(C\) is at most \((h-c)(d+c)\), the dimension of
+\((K/L)^{d+c}\). This gives \(h\ge d+c\).
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{ABF} G.~N. Alfarano, E.~Byrne and A.~Fulcher,
+\emph{The free product of \(q\)-matroids}, Electron. J. Combin.
+\textbf{32} (2025), no.~3, P3.52.
+\href{https://doi.org/10.37236/13647}{doi:10.37236/13647}.
+\bibitem{Fulcher} A.~Fulcher,
+\emph{A cyclic flat embedding theorem for transversal \(q\)-matroids},
+preprint, 2026.
+\href{https://arxiv.org/abs/2603.13550}{arXiv:2603.13550}.
+\bibitem{Gab} E.~M. Gabidulin,
+\emph{Theory of codes with maximum rank distance}, Probl. Inf. Transm.
+\textbf{21} (1985), no.~1, 1--12.
+\end{thebibliography}
+\end{document}
