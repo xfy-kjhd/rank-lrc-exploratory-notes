@@ -6,7 +6,7 @@ authors:
   - family-names: Chen
     given-names: Xiaofeng
     # orcid: "https://orcid.org/XXXX-XXXX-XXXX-XXXX"
-version: "v0.1.0-exploratory"
+version: "v0.1.1-exploratory"
 license:
   - MIT
   - CC-BY-4.0

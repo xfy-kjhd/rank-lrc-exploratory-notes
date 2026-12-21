@@ -1,0 +1,19 @@
+{
+  "creators": [
+    {
+      "name": "Chen, Xiaofeng"
+    }
+  ],
+  "title": "Rank-LRC exploratory notes and storage-coding prototypes",
+  "version": "v0.1.1-exploratory",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "mit",
+  "description": "<p>This collection contains AI-assisted exploratory notes on q-matroid free products, binary i-clubs and nested rank-local codes, together with a one-way dynamic storage code prototype. The README describes the checks and limitations of each module. The binary i-club classification awaits independent review. The benchmarks measure in-memory arithmetic.</p><p>The MIT license applies to source code and build scripts. Manuscripts, documentation, certificates and measurement data are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). Third-party material retains its own terms. See LICENSE for details.</p>",
+  "keywords": [
+    "rank locality",
+    "finite geometry",
+    "erasure coding",
+    "AVX2"
+  ]
+}
